@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>DLC_Number_Registration_Webhook_Opp</name>
+        <label>DLC Number Registration Webhook Opp</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <actionName>04k5b000000oLovNotFound</actionName>
+        <actionType>outboundMessage</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+    </actionCalls>
+    <apiVersion>58.0</apiVersion>
+    <environments>Default</environments>
+    <interviewLabel>DLC Register Sync Webhook {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>DLC Register Sync Webhook</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>DLC_Number_Registration_Webhook_Opp</targetReference>
+        </connector>
+        <filterFormula>AND(
+OR(
+AND(
+ISCHANGED({!$Record.Onboard_Status__c}),
+ ISPICKVAL({!$Record.StageName}, &apos;Finalize&apos;),
+NOT({!$Record.SMB_Self_Serve_Flow__c})
+),
+AND(
+ISCHANGED({!$Record.StageName}),
+ ISPICKVAL({!$Record.StageName}, &apos;Closed Won&apos;),
+{!$Record.SMB_Self_Serve_Flow__c}
+)
+),
+ ISPICKVAL({!$Record.Type}, &apos;New Business&apos;),
+ OR (ISPICKVAL({!$Record.Pilot_Type__c}, &apos;null&apos;),
+ ISPICKVAL({!$Record.Pilot_Type__c}, &apos;No Pilot&apos;)
+ ),
+ ISPICKVAL({!$Record.Account.Birdeye_Entity__c}, &apos;Birdeye US&apos;),
+ OR(NOT(ISBLANK({!$Record.Account.ABN_NZBN_VAT_Number__c})),NOT(ISPICKVAL({!$Record.Account.No_Texting_Registration__c},&apos;&apos;)))
+ )</filterFormula>
+        <object>Opportunity</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Obsolete</status>
+</Flow>

@@ -1,0 +1,15 @@
+@isTest
+global class ZoomInfoRestCalloutCtrlTest implements HttpCalloutMock {
+    // Implement this interface method
+    global HTTPResponse respond(HTTPRequest request) {
+        // Create a fake response
+        HttpResponse response = new HttpResponse();
+        response.setHeader('Content-Type', 'application/json');
+       // response.setBody('{"address": ["majestic badger", "fluffy bunny", "scary bear", "chicken", "mighty moose"]}');
+       // response.setBody('{"address": {"AnnualRevenue": "931", "subIndustry": "B", "ErrorInfo": {}},"address1":{"AnnualRevenue":"100","sunIndustry":"C","ErrorInfo":{}}}');
+         response.setBody('{"companyMatchResponse":{"inputParameters":{"parameter":{"name":"outputFieldOptions","value":"companyPhone,companyFax,companyRevenueNumeric,companyEmployeeRange"}},"matchResults":{"companyMatchResults":{"companyMatchResult":{"matchCompanyInput":{"uniqueInputId":"Zoom-1"},"companyMatches":{"companyRecord":[{"zoomCompanyUrl":"http://www.zoominfo.com/s/#!search/profile/company?companyId=56164531&targetid=profile","companyDetailXmlUrl":"https://partnerapi.zoominfo.com/partnerapi/v4/company/detail?CompanyID=56164531&pc=birdeye.client&key=c4896a42-7f2c-495c-b188-c7884560f3e8","companyName":"WoodburyCommonPremiumOutlets","companyPhone":"(845)344-3743","companyWebsite":"www.premiumoutlets.com","companyAddress":{"zip":10917,"country":"UnitedStates","city":"CentralValley","street":"498RedAppleCt.","state":"NewYork"},"companyDescription":"ConvenientlyaccessedfromNYCviatheNewYorkStateThruwayatexit16,Harriman,WoodburyCommonPremiumOutletsfeatures250ofthemostsoughtafter,high-endfashionanddesignerretailbrandsintheworldstoresincludingToryBurch,Nike,Celine,BottegaVeneta,PoloRalphLauren,MichaelKors,Burberry,Coach,TheNorthFaceandmoreallatsavingsof25%to65%everyday.ThenewlyrenovatedMarketHalloffersavarietyofgrab-and-gooptionsincludingChipotle,PretAManger,andPinkberryordineinatYO!Sushi,ShakeShack,andLePainQuotidien.AdditionalamenitiesarealsoofferedsuchasfreeWi-Fi,moreseating,andashoppertrolleytotransportyouaroundtheproperty.SurroundingareaincludesBearMountainStatePark,WestPoint,theNewburghWaterfront,MansionRidgeGolfCourse,StormKingArtCenter,AngryOrchardBrewery,andmore.FromtheentireteamatWoodburyCommonPremiumOutlets.WoodburyCommonPremiumOutletsislocatedinCentralValley,NewYorkat498RedAppleCtCentralValley,NY10917-6619andisopenMonday-Sunday,9AMto9PM.","companyEmployeeCount":49,"companyEmployeeCountRange":"20-50","companyIndustry":["Retail","DepartmentStores,ShoppingCenters&Superstores","Apparel&AccessoriesRetail"],"companyRevenueIn000s":9800,"companyRevenue":"$9.8Million","beIndustry":"Retail","beSubIndustry":"Retail","matchConfidence":100,"companyId":56164531,"companySIC":[513,51,5311,531,53],"companyNAICS":[452,45,4521,42,45211,424]}]}}}}}}');
+
+        response.setStatusCode(200);
+        return response; 
+    }
+}

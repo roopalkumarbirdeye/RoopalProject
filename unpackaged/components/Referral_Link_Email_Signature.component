@@ -1,0 +1,4 @@
+<apex:component access="global" controller="ReferralLinkSignatureController">
+
+<apex:outputText value="{!userName}" escape="false"></apex:outputText>
+</apex:component>

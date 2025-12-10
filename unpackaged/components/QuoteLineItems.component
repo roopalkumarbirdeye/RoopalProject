@@ -1,0 +1,99 @@
+<apex:component controller="QuoteLineItemsCtrl" access="global">
+    <apex:attribute name="quoteId" type="Id" description="Id of the quote" assignTo="{!quoteRecId}"/>
+    
+    <apex:outputPanel layout="none" rendered="{!QuoteLinesList != null}">
+        <table border = "1" cellspacing = "0">
+            
+            <tr>
+                <td><b>BirdEye Services</b></td>
+                <td><b>Quantity</b></td>
+                <td><b>Monthly Unit List Price ({!QuoteLinesList[0].CurrencyIsoCode})</b></td>
+                <!--<td><b> List Price ({!QuoteLinesList[0].CurrencyIsoCode})</b></td>-->
+                <td><b>Bundle Discount</b></td>
+                <td><b>Additional Disc. (%)</b></td>
+                <td><b>Monthly Unit Sell Price ({!QuoteLinesList[0].CurrencyIsoCode})</b></td>
+                <!--<td><b> Sell Price ({!QuoteLinesList[0].CurrencyIsoCode})</b></td>-->
+                <td><b>Net Total ({!QuoteLinesList[0].CurrencyIsoCode})</b></td> 
+            </tr>
+            
+            <apex:repeat value="{!quoteLinesRecList}" var="qLineRec">
+                
+                <tr>
+                    <apex:outputPanel layout="none" rendered="{!(qLineRec.SBQQ__ProductCode__c)!='OTS-SET-UP'}">
+                        <td>{!qLineRec.SBQQ__Product__r.Name}</td>
+                        
+                        <td>{!qLineRec.Net_Quantity__c}</td>
+                        
+                        <td>
+                            <apex:outputText value="{0,number,0.00}"><apex:param value="{!qLineRec.Monthly_Unit_List_Price__c}" /></apex:outputText>
+                        </td>
+                        
+                        <!--<apex:outputPanel layout="none">
+<td>
+<apex:outputText rendered="{!qLineRec.SBQQ__ProductCode__c!='PY-CRT-CARD-P' && qLineRec.SBQQ__ProductCode__c!='PY-CHR-BACK-FEES' && qLineRec.SBQQ__ProductCode__c!='PY-DBT-CARD-P' && qLineRec.SBQQ__ProductCode__c!='PY-ACH'}">
+<apex:outputText value="{0,number}" rendered="{!(qLineRec.Monthly_Unit_List_Price__c*qLineRec.SBQQ__ProrateMultiplier__c)!=0}">
+<apex:param value="{!qLineRec.Monthly_Unit_List_Price__c*qLineRec.SBQQ__ProrateMultiplier__c}" />
+</apex:outputText>
+<apex:outputText rendered="{!(qLineRec.Monthly_Unit_List_Price__c*qLineRec.SBQQ__ProrateMultiplier__c)=0}">
+0.00
+</apex:outputText>
+</apex:outputText>
+<apex:outputText rendered="{!qLineRec.SBQQ__ProductCode__c='PY-CRT-CARD-P' || qLineRec.SBQQ__ProductCode__c='PY-CHR-BACK-FEES' || qLineRec.SBQQ__ProductCode__c='PY-DBT-CARD-P' || qLineRec.SBQQ__ProductCode__c='PY-ACH'}">
+{!qLineRec.Transaction_Fee__c}  
+</apex:outputText>
+</td>
+</apex:outputPanel>-->
+                        
+                        <apex:outputPanel layout="none">
+                            <td>
+                                <apex:outputText rendered="{!qLineRec.Bundle_Discount__c = null}">
+                                    0.00 %
+                                </apex:outputText>
+                                <apex:outputText rendered="{!qLineRec.Bundle_Discount__c != null}">
+                                    <apex:outputText value="{0,number,0.00}"><apex:param value="{!qLineRec.Bundle_Discount__c}" /></apex:outputText>%
+                                </apex:outputText>
+                            </td>
+                        </apex:outputPanel>
+                        
+                        <apex:outputPanel layout="none">
+                            <td>
+                                <apex:outputText rendered="{!qLineRec.SBQQ__Discount__c = null}">
+                                    0.00 %
+                                </apex:outputText>
+                                <apex:outputText rendered="{!qLineRec.SBQQ__Discount__c != null}">
+                                    <apex:outputText value="{0,number,0.00}"><apex:param value="{!qLineRec.SBQQ__Discount__c}" /></apex:outputText>%
+                                </apex:outputText>
+                            </td>
+                        </apex:outputPanel>
+                        
+                        
+                        <td>
+                            <apex:outputText value="{0,number,0.00}"><apex:param value="{!qLineRec.Blended_rate__c}" /></apex:outputText>
+                        </td>
+                        
+                        <!--<apex:outputPanel layout="none">
+<td>
+<apex:outputText rendered="{!qLineRec.SBQQ__ProductCode__c!='PY-CRT-CARD-P' && qLineRec.SBQQ__ProductCode__c!='PY-CHR-BACK-FEES' && qLineRec.SBQQ__ProductCode__c!='PY-DBT-CARD-P' && qLineRec.SBQQ__ProductCode__c!='PY-ACH'}">
+<apex:outputText value="{0,number}" rendered="{!(qLineRec.Blended_rate__c*qLineRec.SBQQ__ProrateMultiplier__c)!=0}">
+<apex:param value="{!qLineRec.Blended_rate__c*qLineRec.SBQQ__ProrateMultiplier__c}" />
+</apex:outputText>
+<apex:outputText rendered="{!(qLineRec.Blended_rate__c*qLineRec.SBQQ__ProrateMultiplier__c)=0}">
+0.00
+</apex:outputText>
+</apex:outputText>
+<apex:outputText rendered="{!qLineRec.SBQQ__ProductCode__c='PY-CRT-CARD-P' || qLineRec.SBQQ__ProductCode__c='PY-CHR-BACK-FEES' || qLineRec.SBQQ__ProductCode__c='PY-DBT-CARD-P' || qLineRec.SBQQ__ProductCode__c='PY-ACH'}">
+{!qLineRec.Transaction_Fee__c}  
+</apex:outputText>
+</td>
+</apex:outputPanel>-->
+                        
+                        <td>
+                            <apex:outputText value="{0,number,0.00}"><apex:param value="{!qLineRec.SBQQ__NetTotal__c}" /></apex:outputText>
+                        </td>
+                    </apex:outputPanel>
+                </tr>
+            </apex:repeat>
+        </table>
+    </apex:outputPanel>
+    <br/><br/>
+</apex:component>

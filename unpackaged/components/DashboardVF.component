@@ -1,0 +1,4 @@
+<apex:component access="global" controller="DashboardVFController">
+<apex:attribute name="idDashb" type="String" assignTo="{!idDashboard}" description="Dashboard ID"/>
+<apex:outputText value="{!outputText}"  escape="false"></apex:outputText>  
+</apex:component>

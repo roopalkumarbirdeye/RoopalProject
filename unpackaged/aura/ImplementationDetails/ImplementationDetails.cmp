@@ -1,0 +1,274 @@
+<aura:component controller="CPQ_ImplementationDetailsController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickActionWithoutHeader" access="global" >
+	<aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:attribute name="cpqWrapper" type="CPQCommonWrapper"/>
+    <aura:attribute name="showImplementationSection" type="boolean" default="false"/>
+    <aura:attribute name="showSpinner" type="boolean" default="false"/>
+    <aura:attribute name="options" type="List" default=""/>
+    <aura:attribute name="intgerationOption" type="List" default=""/>
+    <aura:attribute name="versionOption" type="List" default=""/>    
+    <aura:attribute name="mapofCRMNameId" type="map"/>
+    <aura:attribute name="Integrationmap" type="map"/>
+    <aura:attribute name="Versionmap" type="map"/>
+    <aura:attribute name="isVersionReq" type="boolean" default="true"/>
+    <aura:attribute name="isIntegrationReq" type="boolean" default="true"/>
+    <aura:attribute name="crmName" type="String" default=""/>
+    <aura:attribute name="crmId" type="String" default=""/>
+    <aura:attribute name="optionsNoText" type="List" default=""/>
+    <aura:attribute name="textingType" type="String" default=""/>
+    <aura:attribute name="dlcType" type="String" default=""/>
+    <aura:attribute name="azbnNumber" type="String" default=""/>
+    <aura:attribute name="showContractModal" type="boolean" default="false"/>
+    <aura:attribute name="isOldDisabled" type="Boolean" default="false" />
+    <aura:attribute name="isNewDisabled" type="Boolean" default="false" />
+    <aura:attribute name="smbSelfServeOpp" type="boolean" default="false"/>
+    <aura:attribute name="oppId" type="Id"/>
+      
+    <aura:html tag="style">
+        .slds-p-around–medium {
+        	padding: 0rem !important;
+        }
+        .slds-modal__content{
+            overflow-y:hidden !important;
+            height:unset !important;
+            max-height:unset !important;
+        }
+        .cuf-content {
+        	padding: 0 0rem !important;
+        }
+    </aura:html>
+	
+    <aura:if isTrue="{!v.showImplementationSection}">
+        
+    <div class="modal-header slds-modal__header slds-size_1-of-1">
+    	<h2 class="title slds-text-heading–medium">Implementation Details</h2>
+    </div>
+        
+        <lightning:layout pullToBoundary="small">
+            <table style="margin-top:5%">
+                <aura:if isTrue="{!v.showSpinner}">
+                <lightning:spinner variant="brand" alternativeText="Loading" size="large" />
+            </aura:if>                        
+            <br/>
+                <aura:if isTrue="{!and(v.cpqWrapper.objAcc.Birdeye_Entity__c == 'Birdeye US',and(v.cpqWrapper.objOpp.Type=='New Business',v.cpqWrapper.objOpp.RecordType.Name!='Channel'))}">
+                    <tr>
+                        <td>
+                            <span class="slds-grid " style="width:100%;">
+                                <div class="inputContainer">
+                                    <lightning:layoutItem flexibility="auto" padding="horizontal-medium">
+                                        <div class="custom-box" style="width:100%">
+                                            <span class="labelName">10DLC Registration Type (US)</span>
+                                            <lightning:combobox aura:id="NoTextingRegistration" name="general" label="" value="{!v.dlcType}" placeholder="Select an Option" options="{!v.optionsNoText}" variant="label-hidden" disabled="{!v.cpqWrapper.objOpp.X10DLC_Texting_Type__c=='Disable Texting'}" onchange="{!c.handleDlcTypeChange }"/>
+                                        </div>
+                                    </lightning:layoutItem> 
+                                </div>
+                            </span>
+                        </td>
+                        <td style="width: 50%;">
+                            <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                                <div class="inputContainer">
+                                    <lightning:layoutItem flexibility="auto" padding="horizontal-small">
+                                        <div class="custom-box" style="width:100%">
+                                            <div style="display: inline-flex;">
+                                                <span class="labelName">Business/Tax Registration Number</span>
+                                                <lightning:helptext content="ABN (AU), NZBN(NZ), VAT(UK), EIN(US), CBN (Canada)" />
+                                            </div>
+                                            <aura:if isTrue="{!v.cpqWrapper.objAcc.BillingCountry=='United States'}">
+                                                <lightning:input type="text" aura:id="ABN_NZBN_VAT" name="ABN_NZBN_VAT" placeholder="xx-xxxxxxx" pattern="^\d{2}-\d{7}$" messageWhenPatternMismatch="Please enter number in xx-xxxxxxx format" value="{!v.azbnNumber}"  maxlength="10" messageWhenTooLong="You have exceeded the limit of 10 characters" onblur="{!c.handleBlur}"/>
+                                                <aura:set attribute="else">
+                                                    <lightning:input type="text" aura:id="ABN_NZBN_VAT" name="ABN_NZBN_VAT" value="{!v.azbnNumber}" minlength="5" maxlength="25" messageWhenTooShort="Minimum 5 characters needed" messageWhenTooLong="You have exceeded the limit of 25 characters" onblur="{!c.handleBlur}"/>
+                                                </aura:set>
+                                            </aura:if>
+                                            
+                                        </div>
+                                    </lightning:layoutItem> 
+                                </div>
+                            </span>
+                        </td>
+                    </tr>
+                </aura:if>
+                
+                <tr>
+                    <td>
+                        <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                            <div class="inputContainer">
+                                <lightning:layoutItem flexibility="auto" padding="horizontal-small">
+                                    <div class="custom-box" style="width:100%">
+                                        <span class="labelName">CRM Name</span><lightning:combobox aura:id="crmName" name="general" label="" value="{!v.crmName}" placeholder="Select an Option" options="{!v.options}" onchange="{!c.handlechangeCRM}" variant="label-hidden" required="true"/>
+                                    </div>
+                                </lightning:layoutItem> 
+                            </div>
+                        </span>                                    
+                    </td>
+                    <td>
+                        <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                            <div class="inputContainer">
+                                <lightning:layoutItem flexibility="auto" padding="horizontal-small">
+                                    <div class="custom-box" style="width:100%">
+                                        <span class="labelName">CRM Version</span><lightning:combobox aura:id="selectedVersion" name="general" label="" value="{!v.cpqWrapper.objAcc.CRM_Version__c}" placeholder="Select an Option" options="{!v.versionOption}" required="{!v.isVersionReq}" variant="label-hidden"/>
+                                    </div>
+                                </lightning:layoutItem> 
+                            </div>
+                        </span>
+                    </td>
+                    <!--<td>                                    
+                        <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                            <div class="inputContainer">
+                                <lightning:layoutItem flexibility="auto" padding="horizontal-medium">
+                                    <div class="custom-box" style="width:100%">
+                                        <span class="labelName">Payment System</span>  
+                                        <lightning:input type="text" aura:id="paymentSystem" name="paymentSystem"  value="{!v.cpqWrapper.objAcc.Payment_System_Acc__c}"/>
+                                    </div>
+                                </lightning:layoutItem> 
+                            </div>
+                        </span>
+                    </td>-->
+                </tr>
+                <aura:if isTrue="{!or(equals(v.crmName,'Others'))}">
+                <tr>
+                        <td>
+                            <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                                <div class="inputContainer">
+                                    <lightning:layoutItem flexibility="auto" padding="horizontal-medium">
+                                        <div class="custom-box" style="width:100%">
+                                            <span class="labelName">CRM(Other)</span>
+                                            <lightning:input name="input2" aura:id="crmOther" label="" value="{!v.cpqWrapper.objAcc.Other_CRM__c}"/>
+                                        </div>
+                                    </lightning:layoutItem> 
+                                </div>
+                            </span>
+                        </td>
+                </tr> 
+            </aura:if>                   
+                <tr>
+                    <!--<td>
+                        <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                            <div class="inputContainer">
+                                <lightning:layoutItem flexibility="auto" padding="horizontal-small">
+                                    <div class="custom-box" style="width:100%">
+                                        <span class="labelName">CRM Version</span><lightning:combobox aura:id="selectedVersion" name="general" label="" value="{!v.cpqWrapper.objAcc.CRM_Version__c}" placeholder="Select an Option" options="{!v.versionOption}" required="{!v.isVersionReq}" variant="label-hidden"/>
+                                    </div>
+                                </lightning:layoutItem> 
+                            </div>
+                        </span>
+                    </td>-->
+                    <!--<td>                                   
+                        <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                            <div class="inputContainer">
+                                <lightning:layoutItem flexibility="auto" padding="horizontal-small">
+                                    <div class="custom-box" style="width:100%">
+                                        <span class="labelName"> Billing System</span>
+                                        <lightning:input type="text" aura:id="billingSystem" name="billingSystem"  value="{!v.cpqWrapper.objAcc.Billing_System_Acc__c}"/>
+                                    </div>
+                                </lightning:layoutItem> 
+                            </div>
+                        </span>
+                    </td>-->
+                </tr>
+                <tr>                       
+                    <td>
+                        <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                            <div class="inputContainer">
+                                <lightning:layoutItem flexibility="auto" padding="horizontal-small">
+                                    <div class="custom-box" style="width:100%">
+                                        <span class="labelName">Integration Type</span>
+                                        <lightning:combobox aura:id="intType" name="general" label="" value="{!v.cpqWrapper.objAcc.Integration_Type__c}" placeholder="Select an Option" options="{!v.intgerationOption}"  required="true" variant="label-hidden"/>
+                                    </div>
+                                </lightning:layoutItem> 
+                            </div>
+                        </span>
+                    </td>                    
+                        <td>
+                            <span class="slds-grid slds-grid_align-spread" style="width:100%;">                                        
+                                <div class="inputContainer">
+                                    <lightning:layoutItem flexibility="auto" padding="horizontal-medium">
+                                        <div class="custom-box" style="width:100%">
+                                            <span class="labelName">New patients every month</span>                                             
+                                            <lightning:input type="number" title="Estimated number of new check-ins every month" aura:id="expectedCheckin" name="expectedCheckin" value="{!v.cpqWrapper.objAcc.Number_of_New_Customers_Month__c}"/>
+                                        </div>
+                                    </lightning:layoutItem> 
+                                </div>
+                            </span>
+                        </td>                         
+                </tr>
+                
+                <tr>                        
+                    <aura:if isTrue="{!or(equals(v.cpqWrapper.objAcc.Integration_Type__c,'Manual Check-in'))}">
+                        
+                        <td>
+                            <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                                <div class="inputContainer">
+                                    <lightning:layoutItem flexibility="auto" padding="horizontal-medium">
+                                        <div class="custom-box" style="width:100%">
+                                            <span class="labelName">Onboarding Plan</span>
+                                            <lightning:input name="input2" aura:id="implementationPlan" label="" value="{!v.cpqWrapper.objAcc.Implementation_Plan__c}"/>
+                                        </div>
+                                    </lightning:layoutItem> 
+                                </div>
+                            </span>
+                        </td>
+                        <td>
+                            <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                            </span>
+                        </td>
+                    </aura:if>
+                </tr>                
+                <tr>
+                    <td>
+                        <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                            <div class="inputContainer">
+                                <lightning:layoutItem flexibility="auto" padding="horizontal-medium">
+                                    <div class="custom-box" style="width:100%">
+                                        <span class="labelName">Website</span>  
+                                        <lightning:input type="url" pattern="^(https?:\/\/)?([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)*\/?$" aura:id="website" name="website" value="{!v.cpqWrapper.objAcc.Website}"/>
+                                    </div>
+                                </lightning:layoutItem> 
+                            </div>
+                        </span>
+                    </td>
+                    <td>
+                        <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                            <div class="inputContainer">
+                                <lightning:layoutItem flexibility="auto" padding="horizontal-medium">
+                                    <div class="custom-box" style="width:100%">
+                                        <span class="labelName">Desired Outcome</span>  
+                                        <lightning:input type="text" aura:id="desiredOutCome" name="desiredOutCome"  value="{!v.cpqWrapper.objAcc.Desired_Outcome__c}"/>
+                                    </div>
+                                </lightning:layoutItem> 
+                            </div>
+                        </span>
+                    </td>                        
+                </tr>
+            </table>
+        </lightning:layout>
+        <br/>
+        <div class="modal-footer slds-modal__footer slds-size_1-of-1 slds-align_absolute-center">
+            <lightning:button variant="brand" label="Save" title="Brand action" onclick="{! c.handleSave}"/>
+            <lightning:button variant="Neutral" class="slds-button" label="Cancel" onclick="{!c.handleExit}"/>
+        </div>
+    </aura:if>
+
+    <aura:if isTrue="{!v.showContractModal}">
+        <div class="modal-header slds-modal__header slds-size_1-of-1">
+            <h2 class="title slds-text-heading–medium">Send Contract</h2>
+            <br/>
+            <!--aura:if isTrue="{!v.cpqWrapper.purchasedQTY>0}">
+            <div class="slds-notify slds-notify_alert slds-alert_warning" role="alert">
+                 <span class="slds-assistive-text">warning</span>
+                 <h2 style="color: white;">If the customer requires separate invoices for child locations, send them via DocuSign and use the location-level payment option at the Opportunity Finalize stage.</h2>
+             </div>
+            <br/>
+                <br/>
+            </aura:if-->
+            
+            <div class="slds-text-align_center">
+                <button class="slds-button slds-button_neutral" 
+                        onclick="{!c.sendDocument}" 
+                        disabled="{!v.isOldDisabled}">Send through Docusign</button>
+                <button class="slds-button slds-button_neutral" 
+                        onclick="{!c.sendSbWebFlowInfo}" 
+                        disabled="{!v.isNewDisabled}">Send via WebCheckout</button>
+            </div>
+        </div> 
+    </aura:if>
+    
+</aura:component>

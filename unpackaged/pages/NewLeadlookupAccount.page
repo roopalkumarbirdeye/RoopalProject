@@ -1,0 +1,52 @@
+<apex:page controller="LookupPage2Controller" title="Child Page" showHeader="false" lightningStylesheets="true">
+    <apex:slds /> 
+<apex:form title="Business Name Lookup">
+<apex:pageBlock title="Business Name Lookup">
+<apex:pageBlockSection >
+<apex:pageBlockSectionItem >
+<apex:inputText value="{!searchvalue}">
+<apex:actionSupport event="onkeyup" action="{!onkeyupAction}" reRender="one"/>
+<apex:actionSupport event="onchange" action="{!onkeyupAction}" reRender="one"/></apex:inputText>
+<apex:commandButton value="Search" action="{!searchAction}"/>
+</apex:pageBlockSectionItem>
+</apex:pageBlockSection>
+</apex:pageBlock>
+</apex:form>
+<apex:form title="Child Page" id="one">
+<apex:pageBlock title="Details" rendered="{!render1}">
+<apex:pageMessages ></apex:pageMessages>
+<apex:pageBlockTable value="{!Records}" var="record">
+<apex:column headerValue="Account Name">
+<apex:outputLink value="#" onclick="fillIn('','','{!record.Name}','{!record.id}','')">{!record.Name}</apex:outputLink> </apex:column>
+
+</apex:pageBlockTable>
+</apex:pageBlock>
+</apex:form>
+ <script type="text/javascript">
+function fillIn(name, email,account , accountid,id) { 
+    	var winMain=window.opener; 
+    	if (null==winMain) { 
+    		winMain=window.parent.opener; 
+    	} 
+    	var ele=winMain.document.getElementById('{!$CurrentPage.parameters.accountfield}'); 
+    	ele.value=account;
+        ele=winMain.document.getElementById('{!$CurrentPage.parameters.accountidfield}'); 
+    	ele.value=accountid;
+    ele=winMain.document.getElementById('{!$CurrentPage.parameters.namefield}'); 
+    	ele.value=name;
+    ele=winMain.document.getElementById('{!$CurrentPage.parameters.emailfield}'); 
+    	ele.value=email;
+    ele=winMain.document.getElementById('{!$CurrentPage.parameters.idfield}'); 
+    	ele.value=id;
+    	winMain.closeLookupPopup(); 
+    } 
+    function CloseWindow() { 
+    	var winMain=window.opener; 
+    	if (null==winMain) { 
+    		winMain=window.parent.opener; 
+    	} 
+    	winMain.closeLookupPopup(); 
+    }
+    </script>
+ 
+</apex:page>

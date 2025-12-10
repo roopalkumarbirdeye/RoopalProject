@@ -1,0 +1,1746 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>56.0</apiVersion>
+    <assignments>
+        <name>Assign_Length_of_Opp_Product</name>
+        <label>Assign Length of Opp Product</label>
+        <locationX>627</locationX>
+        <locationY>539</locationY>
+        <assignmentItems>
+            <assignToReference>OpportunityProductCount</assignToReference>
+            <operator>AssignCount</operator>
+            <value>
+                <elementReference>Opportunity_Product</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Get_Dated_Conversion_Rate</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Channel_Acc_New_Business_Or_Reactivation</name>
+        <label>Channel Acc - New Business Or Reactivation</label>
+        <locationX>1073</locationX>
+        <locationY>1463</locationY>
+        <defaultConnector>
+            <targetReference>Upsell_Acc_New_Business_Or_Reactivation</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>False</defaultConnectorLabel>
+        <rules>
+            <name>Channel_True</name>
+            <conditionLogic>(1 AND 2 AND 3 AND 4 AND (NOT(5)))</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.IsWon</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Channel</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>New Business</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Free_Trial_LT_Lead_Campaign_KW__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>FT_Dashboard_Onboarding_Booked</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_Onboard_Case_Channel</targetReference>
+            </connector>
+            <label>True</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Social_Product</name>
+        <label>Check Social Product</label>
+        <locationX>182</locationX>
+        <locationY>1679</locationY>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Social_Product_Present</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>OpportunityProductCount</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <numberValue>0.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Social_Content_Case</targetReference>
+            </connector>
+            <label>Social Product Present</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Social_Product_for_EB</name>
+        <label>Check Social Product for EB</label>
+        <locationX>1238</locationX>
+        <locationY>1787</locationY>
+        <defaultConnector>
+            <targetReference>CheckIfUpsellRenewalHasPaymentProduct</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Social_Product_Present_for_EB</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>OpportunityProductCount</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <numberValue>0.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Social_Content_Case_for_EB</targetReference>
+            </connector>
+            <label>Social Product Present for EB</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>This decision will decide to create Payment Onboard case or not</description>
+        <name>CheckIfUpsellRenewalHasPaymentProduct</name>
+        <label>CheckIfUpsellRenewalHasPaymentProduct</label>
+        <locationX>1238</locationX>
+        <locationY>2087</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>CheckIfUpsellProductIncludesPayment</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Prioritized_Requirements__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Payments</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Existing Business</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Renewal</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_Upsell_Payment_Case</targetReference>
+            </connector>
+            <label>CheckIfUpsellProductIncludesPayment</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Copy_1_of_Check_Social_Product</name>
+        <label>Copy 1 of Check Social Product</label>
+        <locationX>710</locationX>
+        <locationY>1787</locationY>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Copy_1_of_Social_Product_Present</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>OpportunityProductCount</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <numberValue>0.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_1_of_Social_Content_Case</targetReference>
+            </connector>
+            <label>Copy 1 of Social Product Present</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Direct_Acc_New_Business_Or_Reactivation</name>
+        <label>Direct Acc - New Business Or Reactivation</label>
+        <locationX>627</locationX>
+        <locationY>1355</locationY>
+        <defaultConnector>
+            <targetReference>Channel_Acc_New_Business_Or_Reactivation</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>False</defaultConnectorLabel>
+        <rules>
+            <name>True_direct</name>
+            <conditionLogic>(((1 AND 2) OR 10) AND 3 AND 4 AND (5 OR NOT(6))) OR (7 AND (8 OR 10) AND 4 AND 6 AND 9 )</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.IsWon</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Channel</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>New Business</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Free_Trial_LT_Lead_Campaign_KW__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue></stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Free_Trial_LT_Lead_Campaign_KW__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>FT_Dashboard_Onboarding_Booked</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>IsNew</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.IsWon</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Free_Trial_LT_Lead_Campaign_KW__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue></stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Opportunity_Sales_Segment__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Small Business</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_Onboard_Case</targetReference>
+            </connector>
+            <label>True</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Texting_Number_Case_Creation</name>
+        <label>Texting Number Case Creation</label>
+        <locationX>627</locationX>
+        <locationY>755</locationY>
+        <defaultConnector>
+            <targetReference>VA_Case_Creation</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>False</defaultConnectorLabel>
+        <rules>
+            <name>Texting_Case_criteria</name>
+            <conditionLogic>((1 AND 2) OR (4 AND 8)) AND 3 AND (4 OR (5 AND 6)) AND 7</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.IsWon</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Channel</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>New Business</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Existing Business</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Upsell_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Upsell Location</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Account.Birdeye_Entity__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Birdeye AU</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Opportunity_Sales_Segment__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Small Business</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_Texting_Number_Case</targetReference>
+            </connector>
+            <label>Texting Case criteria</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Upsell_Acc_New_Business_Or_Reactivation</name>
+        <label>Upsell Acc - New Business Or Reactivation</label>
+        <locationX>1436</locationX>
+        <locationY>1571</locationY>
+        <defaultConnectorLabel>False</defaultConnectorLabel>
+        <rules>
+            <name>True_Upsell</name>
+            <conditionLogic>1 AND 2 AND ( (3 And NOT( 9 AND 10 )) OR (4 AND 5 AND 6)) AND ( (3 AND NOT(7) ) OR (4 AND NOT(7) AND 8))</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.IsWon</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Existing Business</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Renewal</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Annual_Revenue__c</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <numberValue>0.0</numberValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Upsell_Type__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Upsell Innovation Fee</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Upsell_Type__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>Downsell</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Upsell_Type__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>AS IS</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Is_Organic__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pilot_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Free Trial</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Upsell_Create_Onboard_Case</targetReference>
+            </connector>
+            <label>True</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>VA_Case_Creation</name>
+        <label>VA Case Creation</label>
+        <locationX>627</locationX>
+        <locationY>1055</locationY>
+        <defaultConnector>
+            <targetReference>Direct_Acc_New_Business_Or_Reactivation</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>False</defaultConnectorLabel>
+        <rules>
+            <name>True</name>
+            <conditionLogic>( ((1 AND 2) OR (13 AND 4)) AND 3 AND (4 OR (5 AND(6 OR 7))) AND (8 OR(NOT(9)))) OR (10 AND 11 AND 4 AND 12 AND 9 )</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.IsWon</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Channel</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>New Business</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Existing Business</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Upsell_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Upsell Location</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Upsell_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Upsell Multiple</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Free_Trial_LT_Lead_Campaign_KW__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue></stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Free_Trial_LT_Lead_Campaign_KW__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>FT_Dashboard_Onboarding_Booked</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>IsNew</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.IsWon</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Free_Trial_LT_Lead_Campaign_KW__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue></stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Opportunity_Sales_Segment__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Small Business</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_VA_Case</targetReference>
+            </connector>
+            <label>True</label>
+        </rules>
+    </decisions>
+    <description>added get account || update channel reactivation check || updated ownerid check from previous version
+
+Update - Changes for AU and NZ queue
+BIRDEYE-124581
+
+BIRD-13216
+BIRD-127352</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>AccountACVUSD</name>
+        <dataType>Currency</dataType>
+        <expression>{!Get_Account.ACV__c} / {!Get_Dated_Conversion_Rate.ConversionRate}</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <description>Auto Assignment Set to True or False</description>
+        <name>Auto_Assignment</name>
+        <dataType>Boolean</dataType>
+        <expression>IF(
+ISPICKVAL({!$Record.Onboard_Status__c} , &apos;Scheduled&apos;) &amp;&amp; NOT(ISBLANK({!Get_Account.Onboard_Rep__c})), true , false
+)</expression>
+    </formulas>
+    <formulas>
+        <name>ChannelOwnerId</name>
+        <dataType>String</dataType>
+        <expression>If((IsPickval({!$Record.Onboard_Status__c}, &apos;Scheduled&apos;) &amp;&amp; NOT(ISBLANK({!Get_Account.Onboard_Rep__c}))), 
+    {!Get_Account.Onboard_Rep__c},
+	If(AND(OR(IsPickval({!Get_Account.Industry}, &apos;Healthcare&apos;), 
+	          IsPickval({!Get_Account.Industry}, &apos;Dental&apos;), 
+			  IsPickval({!Get_Account.Industry}, &apos;Wellness&apos;)
+			), 
+			NOT(Text({!Get_Account.Segment__c}) = &apos;Channel&apos;),
+			UPPER(Text({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE US&apos;,
+			{!AccountACVUSD}  &lt; 10000
+        ), &apos;00G5b000003p1U9&apos;,
+
+		IF(
+			AND(OR(NOT(IsPickval({!Get_Account.Industry}, &apos;Healthcare&apos;)), 
+				   NOT(IsPickval({!Get_Account.Industry}, &apos;Dental&apos;)), 
+				   NOT(IsPickval({!Get_Account.Industry}, &apos;Wellness&apos;))
+					), 
+				NOT(Text({!Get_Account.Segment__c}) = &apos;Channel&apos;),
+				UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE US&apos;,
+				{!AccountACVUSD}&lt; 10000
+				), &apos;00G5b0000032n1z&apos;,
+			IF(
+				AND(
+					NOT(Text({!Get_Account.Customer_Segment__c}) = &apos;Channel&apos;), 
+					UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE US&apos;,
+					{!AccountACVUSD} &gt;= 10000,
+					{!AccountACVUSD} &lt;  25000
+				),&apos;00G5b0000032n1y&apos;,
+				If(
+					AND(
+						NOT(Text({!Get_Account.Customer_Segment__c}) = &apos;Channel&apos;), 
+						UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE US&apos;,
+						({!AccountACVUSD}) &gt;= 25000
+					), &apos;00G5b0000032n1x&apos;,
+					If(
+						AND(
+							NOT(Text({!Get_Account.Customer_Segment__c}) = &apos;Channel&apos;), 
+							UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE US&apos;,
+							{!AccountACVUSD} &gt;= 25000
+						), &apos;00G5b0000032n1x&apos;,
+						IF(
+							AND(Text({!Get_Account.Segment__c}) = &apos;Channel&apos;, 
+								 UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE US&apos;,
+								 {!AccountACVUSD} &gt;= 10000
+								),&apos;00G5b0000032n1v&apos;, 
+						   IF(
+							  AND(
+							  NOT(Text({!Get_Account.Customer_Segment__c}) = &apos;Channel&apos;),
+								   UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE AU&apos;,
+								   {!AccountACVUSD} &lt; 10000
+							   ), &apos;00G5b000003p277&apos;,	
+							   IF(
+								AND(
+								NOT(Text({!Get_Account.Customer_Segment__c}) = &apos;Channel&apos;), 
+									 UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE AU&apos;,
+									 {!AccountACVUSD} &gt;= 10000
+									), &apos;00G5b000003p1UJ&apos;,
+									IF(
+									 AND(Text({!Get_Account.Segment__c}) = &apos;Commercial&apos;,
+										  UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE AU&apos;,
+										  {!AccountACVUSD} &gt;= 10000
+										), &apos;00G5b000003p1UJ&apos;,
+										IF(
+											AND(Text({!Get_Account.Segment__c}) = &apos;Enterprise&apos;,
+											  UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE AU&apos;,
+											  {!AccountACVUSD} &gt;= 10000
+											), &apos;00G5b000003p1UJ&apos;,
+											IF(
+												AND(Text({!Get_Account.Segment__c}) = &apos;Channel&apos;,
+												 UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE AU&apos;
+												), &apos;00G5b000003p27M&apos;,
+												IF(
+													AND(
+													NOT(Text({!Get_Account.Segment__c}) = &apos;Channel&apos;),
+													 UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE UK&apos;,
+													 {!AccountACVUSD} &lt; 10000
+													), &apos;00G5b000003p27C&apos;,
+													IF(
+														AND(
+														NOT(Text({!Get_Account.Segment__c}) = &apos;Channel&apos;), 
+														 UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE UK&apos;,
+														 {!AccountACVUSD} &gt;= 10000
+														), &apos;00G5b000003p27H&apos;,
+														IF(
+														AND(Text({!Get_Account.Segment__c}) = &apos;Channel&apos;,
+														UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE UK&apos;
+														), &apos;00G5b000003p27R&apos;, &apos;00G36000002G4pZ&apos;
+														)
+													)
+												)
+											)
+										)
+									)
+								)						
+							)
+						)					
+					)
+				)
+			)
+		)		
+	)
+)</expression>
+    </formulas>
+    <formulas>
+        <name>DirectOwnerId</name>
+        <dataType>String</dataType>
+        <expression>If((IsPickval({!$Record.Onboard_Status__c}, &apos;Scheduled&apos;) &amp;&amp; NOT(ISBLANK({!Get_Account.Onboard_Rep__c}))), 
+    {!Get_Account.Onboard_Rep__c},
+	If(AND(OR(IsPickval({!Get_Account.Industry}, &apos;Healthcare&apos;), 
+	          IsPickval({!Get_Account.Industry}, &apos;Dental&apos;), 
+			  IsPickval({!Get_Account.Industry}, &apos;Wellness&apos;)
+			), 
+			NOT(Text({!Get_Account.Segment__c}) = &apos;Channel&apos;),
+			UPPER(Text({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE US&apos;,
+			{!AccountACVUSD}  &lt; 10000
+        ), &apos;00G5b000003p1U9&apos;,
+
+		IF(
+			AND(OR(NOT(IsPickval({!Get_Account.Industry}, &apos;Healthcare&apos;)), 
+				   NOT(IsPickval({!Get_Account.Industry}, &apos;Dental&apos;)), 
+				   NOT(IsPickval({!Get_Account.Industry}, &apos;Wellness&apos;))
+					), 
+				NOT(Text({!Get_Account.Segment__c}) = &apos;Channel&apos;),
+				UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE US&apos;,
+				{!AccountACVUSD}&lt; 10000
+				), &apos;00G5b0000032n1z&apos;,
+			IF(
+				AND(
+					NOT(Text({!Get_Account.Customer_Segment__c}) = &apos;Channel&apos;), 
+					UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE US&apos;,
+					{!AccountACVUSD} &gt;= 10000,
+					{!AccountACVUSD} &lt;  25000
+				),&apos;00G5b0000032n1y&apos;,
+				If(
+					AND(
+						NOT(Text({!Get_Account.Customer_Segment__c}) = &apos;Channel&apos;), 
+						UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE US&apos;,
+						({!AccountACVUSD}) &gt;= 25000
+					), &apos;00G5b0000032n1x&apos;,
+					If(
+						AND(
+							NOT(Text({!Get_Account.Customer_Segment__c}) = &apos;Channel&apos;), 
+							UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE US&apos;,
+							{!AccountACVUSD} &gt;= 25000
+						), &apos;00G5b0000032n1x&apos;,
+						IF(
+							AND(Text({!Get_Account.Segment__c}) = &apos;Channel&apos;, 
+								 UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE US&apos;,
+								 {!AccountACVUSD} &gt;= 10000
+								),&apos;00G5b0000032n1v&apos;, 
+						   IF(
+							  AND(
+							  NOT(Text({!Get_Account.Customer_Segment__c}) = &apos;Channel&apos;),
+								   UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE AU&apos;,
+								   {!AccountACVUSD} &lt; 10000
+							   ), &apos;00G5b000003p277&apos;,	
+							   IF(
+								AND(
+								NOT(Text({!Get_Account.Customer_Segment__c}) = &apos;Channel&apos;), 
+									 UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE AU&apos;,
+									 {!AccountACVUSD} &gt;= 10000
+									), &apos;00G5b000003p1UJ&apos;,
+									IF(
+									 AND(Text({!Get_Account.Segment__c}) = &apos;Commercial&apos;,
+										  UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE AU&apos;,
+										  {!AccountACVUSD} &gt;= 10000
+										), &apos;00G5b000003p1UJ&apos;,
+										IF(
+											AND(Text({!Get_Account.Segment__c}) = &apos;Enterprise&apos;,
+											  UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE AU&apos;,
+											  {!AccountACVUSD} &gt;= 10000
+											), &apos;00G5b000003p1UJ&apos;,
+											IF(
+												AND(Text({!Get_Account.Segment__c}) = &apos;Channel&apos;,
+												 UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE AU&apos;
+												), &apos;00G5b000003p27M&apos;,
+												IF(
+													AND(
+													NOT(Text({!Get_Account.Segment__c}) = &apos;Channel&apos;),
+													 UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE UK&apos;,
+													 {!AccountACVUSD} &lt; 10000
+													), &apos;00G5b000003p27C&apos;,
+													IF(
+														AND(
+														NOT(Text({!Get_Account.Segment__c}) = &apos;Channel&apos;), 
+														 UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE UK&apos;,
+														 {!AccountACVUSD} &gt;= 10000
+														), &apos;00G5b000003p27H&apos;,
+														IF(
+														AND(Text({!Get_Account.Segment__c}) = &apos;Channel&apos;,
+														UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE UK&apos;
+														), &apos;00G5b000003p27R&apos;, &apos;00G36000002G4pZ&apos;
+														)
+													)
+												)
+											)
+										)
+									)
+								)						
+							)
+						)					
+					)
+				)
+			)
+		)		
+	)
+)</expression>
+    </formulas>
+    <formulas>
+        <name>DirectSubject</name>
+        <dataType>String</dataType>
+        <expression>&quot;New Onboard - &quot;&amp;
+{!Get_Account.Name} &amp;&quot;-&quot;&amp;TEXT({!Get_Account.Onboard_Scheduled_For__c})</expression>
+    </formulas>
+    <formulas>
+        <name>IsNew</name>
+        <dataType>Boolean</dataType>
+        <expression>isNew()</expression>
+    </formulas>
+    <formulas>
+        <name>loopSizeIncrement</name>
+        <dataType>Number</dataType>
+        <expression>{!LoopSize}+1</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>SocialContentCaseSubject</name>
+        <dataType>String</dataType>
+        <expression>&quot;Social Content Case: &quot; &amp;{!Get_Account.Name}</expression>
+    </formulas>
+    <formulas>
+        <name>TextingCaseCreationSubject</name>
+        <dataType>String</dataType>
+        <expression>&apos;Texting Number Assignment - &apos;+ {!Get_Account.Name}</expression>
+    </formulas>
+    <formulas>
+        <name>UpsellOwnerId</name>
+        <dataType>String</dataType>
+        <expression>If((IsPickval({!$Record.Onboard_Status__c}, &apos;Scheduled&apos;) &amp;&amp; NOT(ISBLANK({!Get_Account.Onboard_Rep__c}))), 
+    {!Get_Account.Onboard_Rep__c},
+	If(AND(OR(IsPickval({!Get_Account.Industry}, &apos;Healthcare&apos;), 
+	          IsPickval({!Get_Account.Industry}, &apos;Dental&apos;), 
+			  IsPickval({!Get_Account.Industry}, &apos;Wellness&apos;)
+			), 
+			NOT(Text({!Get_Account.Segment__c}) = &apos;Channel&apos;),
+			UPPER(Text({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE US&apos;,
+			{!AccountACVUSD}  &lt; 10000
+        ), &apos;00G5b000003p1U9&apos;,
+
+		IF(
+			AND(OR(NOT(IsPickval({!Get_Account.Industry}, &apos;Healthcare&apos;)), 
+				   NOT(IsPickval({!Get_Account.Industry}, &apos;Dental&apos;)), 
+				   NOT(IsPickval({!Get_Account.Industry}, &apos;Wellness&apos;))
+					), 
+				NOT(Text({!Get_Account.Segment__c}) = &apos;Channel&apos;),
+				UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE US&apos;,
+				{!AccountACVUSD}&lt; 10000
+				), &apos;00G5b0000032n1z&apos;,
+			IF(
+				AND(
+					NOT(Text({!Get_Account.Customer_Segment__c}) = &apos;Channel&apos;), 
+					UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE US&apos;,
+					{!AccountACVUSD} &gt;= 10000,
+					{!AccountACVUSD} &lt;  25000
+				),&apos;00G5b0000032n1y&apos;,
+				If(
+					AND(
+						NOT(Text({!Get_Account.Customer_Segment__c}) = &apos;Channel&apos;), 
+						UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE US&apos;,
+						({!AccountACVUSD}) &gt;= 25000
+					), &apos;00G5b0000032n1x&apos;,
+					If(
+						AND(
+							NOT(Text({!Get_Account.Customer_Segment__c}) = &apos;Channel&apos;), 
+							UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE US&apos;,
+							{!AccountACVUSD} &gt;= 25000
+						), &apos;00G5b0000032n1x&apos;,
+						IF(
+							AND(Text({!Get_Account.Segment__c}) = &apos;Channel&apos;, 
+								 UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE US&apos;,
+								 {!AccountACVUSD} &gt;= 10000
+								),&apos;00G5b0000032n1v&apos;, 
+						   IF(
+							  AND(
+							  NOT(Text({!Get_Account.Customer_Segment__c}) = &apos;Channel&apos;),
+								   UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE AU&apos;,
+								   {!AccountACVUSD} &lt; 10000
+							   ), &apos;00G5b000003p277&apos;,	
+							   IF(
+								AND(
+								NOT(Text({!Get_Account.Customer_Segment__c}) = &apos;Channel&apos;), 
+									 UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE AU&apos;,
+									 {!AccountACVUSD} &gt;= 10000
+									), &apos;00G5b000003p1UJ&apos;,
+									IF(
+									 AND(Text({!Get_Account.Segment__c}) = &apos;Commercial&apos;,
+										  UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE AU&apos;,
+										  {!AccountACVUSD} &gt;= 10000
+										), &apos;00G5b000003p1UJ&apos;,
+										IF(
+											AND(Text({!Get_Account.Segment__c}) = &apos;Enterprise&apos;,
+											  UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE AU&apos;,
+											  {!AccountACVUSD} &gt;= 10000
+											), &apos;00G5b000003p1UJ&apos;,
+											IF(
+												AND(Text({!Get_Account.Segment__c}) = &apos;Channel&apos;,
+												 UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE AU&apos;
+												), &apos;00G5b000003p27M&apos;,
+												IF(
+													AND(
+													NOT(Text({!Get_Account.Segment__c}) = &apos;Channel&apos;),
+													 UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE UK&apos;,
+													 {!AccountACVUSD} &lt; 10000
+													), &apos;00G5b000003p27C&apos;,
+													IF(
+														AND(
+														NOT(Text({!Get_Account.Segment__c}) = &apos;Channel&apos;), 
+														 UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE UK&apos;,
+														 {!AccountACVUSD} &gt;= 10000
+														), &apos;00G5b000003p27H&apos;,
+														IF(
+														AND(Text({!Get_Account.Segment__c}) = &apos;Channel&apos;,
+														UPPER(TEXT({!Get_Account.Birdeye_Entity__c})) = &apos;BIRDEYE UK&apos;
+														), &apos;00G5b000003p27R&apos;, &apos;00G36000002G4pZ&apos;
+														)
+													)
+												)
+											)
+										)
+									)
+								)						
+							)
+						)					
+					)
+				)
+			)
+		)		
+	)
+)</expression>
+    </formulas>
+    <formulas>
+        <description>This formula used to populate Upsell Payment Case Subject mentioned in the JIRA : BIRDEYE-112985</description>
+        <name>UpsellPaymentCaseSubject</name>
+        <dataType>String</dataType>
+        <expression>&quot;New Onboard Payments - &quot; &amp;{!Get_Account.Name}</expression>
+    </formulas>
+    <formulas>
+        <name>UpsellPaymentOwnerId</name>
+        <dataType>String</dataType>
+        <expression>&quot;00G5b000003kb4N&quot;</expression>
+    </formulas>
+    <formulas>
+        <name>UpsellSubject</name>
+        <dataType>String</dataType>
+        <expression>&quot;New Onboard Upsell - &quot; &amp;{!Get_Account.Name}  &amp;&quot;-&quot;&amp;TEXT({!Get_Account.Onboard_Rescheduled_For__c})</expression>
+    </formulas>
+    <formulas>
+        <name>VaCaseCreationSubject</name>
+        <dataType>String</dataType>
+        <expression>IF(Text({!$Record.Type}) = &apos;Existing Business&apos;,&apos;Please complete Setup for Upsell win -&apos; + {!Get_Account.Name},&apos;Please complete Setup for -&apos;+ {!Get_Account.Name} )</expression>
+    </formulas>
+    <interviewLabel>VA and OB When Opportunity Is Closed Won {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>VA and OB When Opportunity Is Closed Won</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Copy_1_of_Social_Content_Case</name>
+        <label>Social Content Case</label>
+        <locationX>578</locationX>
+        <locationY>1895</locationY>
+        <inputAssignments>
+            <field>AccountId</field>
+            <value>
+                <elementReference>$Record.Account.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Case_Reason_dependent__c</field>
+            <value>
+                <stringValue>Social Content</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Origin</field>
+            <value>
+                <stringValue>System generated</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>$Label.Content_Queue</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>New</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>SocialContentCaseSubject</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Type</field>
+            <value>
+                <stringValue>Adoption</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>Create_Onboard_Case</name>
+        <label>Create Onboard Case</label>
+        <locationX>182</locationX>
+        <locationY>1463</locationY>
+        <connector>
+            <targetReference>Update_Account</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>AccountId</field>
+            <value>
+                <elementReference>$Record.Account.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Auto_Assignment__c</field>
+            <value>
+                <elementReference>Auto_Assignment</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Case_Reason_dependent__c</field>
+            <value>
+                <stringValue>Onboard</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Modules__c</field>
+            <value>
+                <stringValue>New Onboard</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Opportunity_Insights__c</field>
+            <value>
+                <elementReference>$Record.Opportunity_Insights__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Opportunity__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Origin</field>
+            <value>
+                <stringValue>System generated</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>DirectOwnerId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>New</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>DirectSubject</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Type</field>
+            <value>
+                <stringValue>Support</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>Create_Onboard_Case_Channel</name>
+        <label>Create Onboard Case</label>
+        <locationX>710</locationX>
+        <locationY>1571</locationY>
+        <connector>
+            <targetReference>Update_Account_Channel</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>AccountId</field>
+            <value>
+                <elementReference>$Record.Account.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Auto_Assignment__c</field>
+            <value>
+                <elementReference>Auto_Assignment</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>BusinessHoursId</field>
+            <value>
+                <stringValue>01m36000000LEsoAAG</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Case_Reason_dependent__c</field>
+            <value>
+                <stringValue>Onboard</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Modules__c</field>
+            <value>
+                <stringValue>New Onboard</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Origin</field>
+            <value>
+                <stringValue>Email</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>ChannelOwnerId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Priority</field>
+            <value>
+                <stringValue>Medium</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>New</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <stringValue>New Partner Onboard</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Type</field>
+            <value>
+                <stringValue>Support</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>Create_Texting_Number_Case</name>
+        <label>Create Texting Number Case</label>
+        <locationX>495</locationX>
+        <locationY>863</locationY>
+        <connector>
+            <targetReference>VA_Case_Creation</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>AccountId</field>
+            <value>
+                <elementReference>$Record.Account.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>BusinessHoursId</field>
+            <value>
+                <stringValue>01m5b000000sYy9AAE</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Case_Reason_dependent__c</field>
+            <value>
+                <stringValue>Task</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Modules__c</field>
+            <value>
+                <stringValue>Texting Number</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Origin</field>
+            <value>
+                <stringValue>System generated</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <stringValue>00536000001lcXrAAI</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>New</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>TextingCaseCreationSubject</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Type</field>
+            <value>
+                <stringValue>Support</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <description>This creation added related to BIRDEYE-112985 because upsell payment requires additional case</description>
+        <name>Create_Upsell_Payment_Case</name>
+        <label>Create Upsell Payment Case</label>
+        <locationX>1106</locationX>
+        <locationY>2195</locationY>
+        <inputAssignments>
+            <field>AccountId</field>
+            <value>
+                <elementReference>$Record.Account.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Auto_Assignment__c</field>
+            <value>
+                <elementReference>True</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>BusinessHoursId</field>
+            <value>
+                <stringValue>01m36000000LEsoAAG</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Case_Reason_dependent__c</field>
+            <value>
+                <stringValue>Onboard</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Modules__c</field>
+            <value>
+                <stringValue>Payments Onboard</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Origin</field>
+            <value>
+                <stringValue>System generated</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>UpsellPaymentOwnerId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>New</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>UpsellPaymentCaseSubject</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Type</field>
+            <value>
+                <stringValue>Onboard</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>Create_VA_Case</name>
+        <label>Create VA Case</label>
+        <locationX>495</locationX>
+        <locationY>1163</locationY>
+        <connector>
+            <targetReference>Direct_Acc_New_Business_Or_Reactivation</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>AccountId</field>
+            <value>
+                <elementReference>$Record.Account.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>BusinessHoursId</field>
+            <value>
+                <stringValue>01m36000000XcYR</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Case_Reason_dependent__c</field>
+            <value>
+                <stringValue>Task</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Modules__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Origin</field>
+            <value>
+                <stringValue>System generated</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <stringValue>00536000001lcXrAAI</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>New</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>VaCaseCreationSubject</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Type</field>
+            <value>
+                <stringValue>Support</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>Social_Content_Case</name>
+        <label>Social Content Case</label>
+        <locationX>50</locationX>
+        <locationY>1787</locationY>
+        <inputAssignments>
+            <field>AccountId</field>
+            <value>
+                <elementReference>$Record.Account.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Case_Reason_dependent__c</field>
+            <value>
+                <stringValue>Social Content</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Origin</field>
+            <value>
+                <stringValue>System generated</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>$Label.Content_Queue</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>New</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>SocialContentCaseSubject</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Type</field>
+            <value>
+                <stringValue>Adoption</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>Social_Content_Case_for_EB</name>
+        <label>Social Content Case for EB</label>
+        <locationX>1106</locationX>
+        <locationY>1895</locationY>
+        <connector>
+            <targetReference>CheckIfUpsellRenewalHasPaymentProduct</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>AccountId</field>
+            <value>
+                <elementReference>$Record.Account.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Case_Reason_dependent__c</field>
+            <value>
+                <stringValue>Social Content</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Origin</field>
+            <value>
+                <stringValue>System generated</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>$Label.Content_Queue</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>New</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>SocialContentCaseSubject</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Type</field>
+            <value>
+                <stringValue>Adoption</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>Upsell_Create_Onboard_Case</name>
+        <label>Create Onboard Case</label>
+        <locationX>1238</locationX>
+        <locationY>1679</locationY>
+        <connector>
+            <targetReference>Check_Social_Product_for_EB</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>AccountId</field>
+            <value>
+                <elementReference>$Record.Account.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Auto_Assignment__c</field>
+            <value>
+                <elementReference>Auto_Assignment</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>BusinessHoursId</field>
+            <value>
+                <stringValue>01m36000000LEsoAAG</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Case_Reason_dependent__c</field>
+            <value>
+                <stringValue>Onboard</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Modules__c</field>
+            <value>
+                <stringValue>Upsell Onboard</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Origin</field>
+            <value>
+                <stringValue>System generated</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>UpsellOwnerId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>New</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>UpsellSubject</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Type</field>
+            <value>
+                <stringValue>Support</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <name>Get_Account</name>
+        <label>Get Account</label>
+        <locationX>627</locationX>
+        <locationY>323</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Opportunity_Product</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Account.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Dated_Conversion_Rate</name>
+        <label>Get Dated Conversion Rate</label>
+        <locationX>627</locationX>
+        <locationY>647</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Texting_Number_Case_Creation</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>NextStartDate</field>
+            <operator>GreaterThanOrEqualTo</operator>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>IsoCode</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Account.CurrencyIsoCode</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>DatedConversionRate</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Opportunity_Product</name>
+        <label>Opportunity Product</label>
+        <locationX>627</locationX>
+        <locationY>431</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Assign_Length_of_Opp_Product</targetReference>
+        </connector>
+        <filterLogic>(1 OR 2 OR 3 OR 4 Or 6) AND 5</filterLogic>
+        <filters>
+            <field>ProductCode</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Social</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>ProductCode</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>ms_for_social</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>ProductCode</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>SS-MNG-SERV-SOCL</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>ProductCode</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>SW-SCL</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>OpportunityId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>IncludeProductSocial__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>OpportunityLineItem</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_Account</name>
+        <label>Update Account</label>
+        <locationX>182</locationX>
+        <locationY>1571</locationY>
+        <connector>
+            <targetReference>Check_Social_Product</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Account.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Onboard_Case_Created__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Account_Channel</name>
+        <label>Update Account</label>
+        <locationX>710</locationX>
+        <locationY>1679</locationY>
+        <connector>
+            <targetReference>Copy_1_of_Check_Social_Product</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Account.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Onboard_Case_Created__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
+    <start>
+        <locationX>501</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Account</targetReference>
+        </connector>
+        <filterFormula>AND(
+	{!$User.Id} &lt;&gt; &apos;0055b00000O9C0V&apos;,
+	OR(
+		AND(
+			NOT(
+				AND(
+					ISPICKVAL({!$Record.Type}, &apos;New Business&apos;),
+					ISPICKVAL({!$Record.Account.Birdeye_Entity__c}, &apos;Birdeye US&apos;),
+					ISPICKVAL({!$Record.Opportunity_Sales_Segment__c}, &apos;Small Business&apos;)
+				)
+			),
+			{!$Record.IsWon},
+			ISCHANGED( {!$Record.StageName}),
+			TEXT({!$Record.StageName}) == &quot;Closed Won&quot;
+		),
+		AND(
+			ISPICKVAL({!$Record.Type}, &apos;New Business&apos;),
+			ISPICKVAL({!$Record.Opportunity_Sales_Segment__c}, &apos;Small Business&apos;),
+			ISPICKVAL({!$Record.Account.Birdeye_Entity__c}, &apos;Birdeye US&apos;),
+			ISPICKVAL({!$Record.Payment_Status__c}, &apos;Paid&apos;),
+			NOT(ISBLANK(TEXT({!$Record.Onboard_Status__c}))),
+			TEXT({!$Record.StageName}) == &quot;Finalize&quot;,
+			OR(
+				ISCHANGED( {!$Record.Payment_Status__c}),
+				ISCHANGED( {!$Record.Onboard_Status__c})
+			)
+		)
+	)
+)</filterFormula>
+        <object>Opportunity</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Draft</status>
+    <variables>
+        <name>CaseList</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Case</objectType>
+    </variables>
+    <variables>
+        <name>CaseRecord</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Case</objectType>
+    </variables>
+    <variables>
+        <name>LoopSize</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+        <value>
+            <numberValue>2.0</numberValue>
+        </value>
+    </variables>
+    <variables>
+        <name>OpportunityProductCount</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+        <value>
+            <numberValue>0.0</numberValue>
+        </value>
+    </variables>
+</Flow>

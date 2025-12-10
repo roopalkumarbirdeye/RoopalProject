@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>56.0</apiVersion>
+    <description>Migrated from the: Update Close Date for past dated Opp workflow rule
+Workflow rule description: BIRDEYE-97423 Update Close Date as Today to cover past dated Opportunity&quot;</description>
+    <formulas>
+        <name>Update_Close_DateFormula</name>
+        <dataType>Date</dataType>
+        <expression>today()</expression>
+    </formulas>
+    <label>Update Close Date for past dated Opp</label>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>mainUpdate</name>
+        <label>mainUpdate</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>CloseDate</field>
+            <value>
+                <elementReference>Update_Close_DateFormula</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>mainUpdate</targetReference>
+        </connector>
+        <filterFormula>AND(
+NOT(CONTAINS({!$Profile.Name},&quot;Sales Operation&quot;)),
+NOT(CONTAINS({!$Profile.Name},&quot;Marketing Operation&quot;)),
+NOT(CONTAINS({!$Profile.Name},&quot;System Administrator&quot;)),
+Ischanged({!$Record.StageName}),
+ISPICKVAL({!$Record.StageName},&quot;Closed Won&quot;),
+{!$Record.CloseDate} &lt; Today()
+)</filterFormula>
+        <object>Opportunity</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

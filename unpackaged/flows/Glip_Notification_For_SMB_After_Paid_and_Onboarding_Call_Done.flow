@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Email_Alert_For_SMB_On_Paid_and_Call_Scheduled</name>
+        <label>Email Alert For SMB On Paid and Call Scheduled</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>Opportunity.BIRD_127352_Email_Alert_For_SMB_On_Paid_and_Call_Scheduled</actionName>
+        <actionType>emailAlert</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Opportunity.BIRD_127352_Email_Alert_For_SMB_On_Paid_and_Call_Scheduled</nameSegment>
+    </actionCalls>
+    <apiVersion>64.0</apiVersion>
+    <description>BIRD-127352 : SB New Business Opps should not be closed won without start of First onboarding call</description>
+    <environments>Default</environments>
+    <interviewLabel>Glip Notification For SMB After Paid and Onboarding Call Done. {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Glip Notification For SMB After Paid and Onboarding Call Done</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Email_Alert_For_SMB_On_Paid_and_Call_Scheduled</targetReference>
+        </connector>
+        <filterFormula>AND(
+	{!$User.Id} &lt;&gt; &apos;0055b00000O9C0V&apos;,
+	ISPICKVAL({!$Record.Type}, &apos;New Business&apos;),
+	ISPICKVAL({!$Record.Opportunity_Sales_Segment__c}, &apos;Small Business&apos;),
+	ISPICKVAL({!$Record.Account.Birdeye_Entity__c}, &apos;Birdeye US&apos;),
+	ISPICKVAL({!$Record.Payment_Status__c}, &apos;Paid&apos;),
+	NOT(ISBLANK(TEXT({!$Record.Onboard_Status__c}))),
+	TEXT({!$Record.StageName}) == &quot;Finalize&quot;,
+	OR(
+		ISCHANGED( {!$Record.Payment_Status__c}),
+		ISCHANGED( {!$Record.Onboard_Status__c})
+	)
+)</filterFormula>
+        <object>Opportunity</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Obsolete</status>
+</Flow>

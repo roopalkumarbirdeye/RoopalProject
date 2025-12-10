@@ -1,0 +1,145 @@
+<aura:component >
+    
+    <!-- *************************** Aura object attributes *************************** -->
+    <aura:attribute name="listAvailablePlans" type="SelectProdCtrl.AvailableBundleWrapper[]" default=""/>
+    <aura:attribute name="listAvailableAddOns" type="SelectProdCtrl.AvailableBundleWrapper[]"/>
+    <aura:attribute name="listSelectedAddOnProd" type="SelectProdCtrl.SelectedBundleWrapper[]"/>
+    <aura:attribute name="listAvailableGroupAddOns" type="object" default="{}"/>
+    <aura:attribute name="defaultLoad" type="String" default="init"/>
+    <aura:attribute name="billFrequency" type="String" default="Annual"/>
+    <aura:attribute name="enableMSChat" type="Boolean" default="true"/>
+    <aura:attribute name="selectProdId" type="String" default=""/>
+    <aura:attribute name="countryCode" type="String" default="USD"/>
+    <aura:attribute name="objOpportunity" type="Opportunity" default=""/>
+    <aura:attribute name="hidePayments" type="Boolean" default="false"/>
+
+    <aura:handler name="change" value="{!v.listAvailableAddOns}" action="{!c.doInit}"/>
+    
+    
+    <aura:attribute name="appointmentProFeatures" type="List" default="[]"/>
+     <aura:attribute name="planDescription" type="String" default=""/>
+    
+    <aura:if isTrue="{!v.listAvailableAddOns.length > 0}">
+        <div class="selectCont">
+            <h2><strong>Optional Products</strong></h2>
+        </div>
+
+        <div class="selectList">
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+            <thead>
+                <tr>
+                    <th style="background-color: rgb(0, 112, 210);color: rgb(255, 255, 255);">Select Product</th>
+                    <th style="background-color: rgb(0, 112, 210);color: rgb(255, 255, 255);">Product Name</th>
+                    <!--<th>PRODUCT FAMILY</th>
+                    <th>BILLING FREQUENCY</th>
+					-->
+                    <th style="background-color: rgb(0, 112, 210);color: rgb(255, 255, 255);">Product Description</th>
+                </tr>
+            </thead> 
+            <tbody>
+		    <aura:if isTrue="{!!v.hidePayments}">
+                <aura:if isTrue="{!or(v.countryCode=='USD',or(v.countryCode=='CAD',v.objOpportunity.Account.BillingCountry=='Australia'))}">
+                <tr>
+                    <td colspan="3" style="text-align: left;">                        
+                        <div style="padding-top: 4px;padding-bottom: 16px; width: 100%;">
+                            <div style="width: 10%; float: left;margin-left: 24px;"> 
+                            	<ui:inputCheckbox value="{!v.listAvailableGroupAddOns.isShowPaymentSection}" change="{!c.paymentPanel}"></ui:inputCheckbox>
+
+                            </div>
+                            
+                            <div style="float: left;width: 26%;"> 
+                                Payment Products
+                            </div>
+                            <div style="width: 50%;float: left;"> 
+                                Request payments via text and get paid faster
+                            </div>
+                            <!--<ui:inputCheckbox value="{!v.listAvailableGroupAddOns.isShowPaymentSection}" change="{!c.paymentPanel}"></ui:inputCheckbox>
+                            <div style="margin-top: -19px;margin-left: 10%;padding-left: 3px; display: flex;">Payment Products
+                                <p style="padding-left: 270px;">Request payments via text and get paid faster</p>
+                            </div>-->                      
+                        </div>
+                        
+                        
+                        <aura:if isTrue="{!v.listAvailableGroupAddOns.isShowPaymentSection}">
+                            <div class="slds-p-around--medium" aura:id="paymentPanel">
+                                <aura:iteration items="{!v.listAvailableGroupAddOns.paymentsAddons}" var="payment" indexVar="index">
+                                    <aura:if isTrue="{!!or(and(v.countryCode=='AUD',payment.itemData.ProductCode=='ACH'),and(v.countryCode!='AUD',payment.itemData.ProductCode=='BECSDD'))}">
+                                        <tr>
+                                            <td style="width:10%; text-align: left; padding-left:50px;">
+                                                <ui:inputCheckbox aura:id="checkbox" class="{!payment.itemData.Name}" labelClass="{!index}" value="{!payment.isSelectedAddOn}" change="{!c.onPaymentProductCheck}" disabled="{!payment.isDisabledProduct}"/>
+                                            </td>
+                                            
+                                            <td style="width:20%;">
+                                                {!payment.itemData.Name}
+                                            </td>                                        
+                                            <td style="width:50%;">
+                                                {!payment.itemData.Description}
+                                            </td>
+                                        </tr>
+                                    </aura:if>
+                                </aura:iteration>
+                            </div>
+                        </aura:if>
+                    </td>                    
+                </tr>
+			</aura:if>
+                </aura:if>
+                <aura:iteration items="{!v.listAvailableAddOns}" var="prod" indexVar="index">
+                    <aura:if isTrue="{!prod.itemData.Name!='Payments Billing Frequency'}">
+                    <aura:if isTrue="{!prod.isDisplayProduct}">
+                        <aura:if isTrue="{!!and(v.countryCode=='NZD',prod.itemData.Name=='Mass Texting')}">
+                            <tr>
+                                <td style="width:10%; text-align: left;;padding-left:50px">
+                                    <!--ui:inputCheckbox aura:id="checkbox" class="{!prod.itemData.Name}" labelClass="{!prod.isSelectedAddOn}" value="{!prod.isSelectedAddOn}" change="{!c.onChangeCheckbox}" disabled="{!and(equals(prod.itemData.Name, 'Managed services for chats'), v.enableMSChat)}"/-->
+                                    
+                                    <ui:inputCheckbox aura:id="checkbox" class="{!prod.itemData.Name}" labelClass="{!prod.isSelectedAddOn}" value="{!prod.isSelectedAddOn}" change="{!c.onChangeCheckbox}" disabled="{!prod.isDisabledProduct}"/>
+                                    
+                                </td>
+                                
+                                <td style="width:20%;">
+                                    {!prod.itemData.Name}
+                                </td>
+                               <!-- <td>
+                                    SMB
+                                </td>
+                                <td>
+                                    {!v.billFrequency}
+                                </td>
+                                -->
+                                <td style="width:50%;">
+                                    {!prod.itemData.Description}
+                                </td>
+                            </tr> 
+                            <aura:if isTrue="{!prod.itemData.Name == 'Appointments Pro'}">
+                                <aura:if isTrue="{!prod.isSelectedAddOn}">
+                                     
+                                        	<aura:iteration items="{!v.appointmentProFeatures}" var="feature" indexVar="index">
+                                        
+                                                <tr>
+                                                    <td style="width:10%; text-align: left;padding-left:75px">
+                                                    	<ui:inputCheckbox value="{!feature.selected}" class="{!feature.name}" labelClass="{!feature.selected}"/>
+                                                    </td>
+                                                    <td style="width:20%;padding-left:25px">
+                                                        {!feature.name}
+                                                    </td>
+                                                    <td style="width:20%;padding-left:25px">
+                                                        {!feature.description}
+                                                    </td>
+                                                    
+                                                </tr>
+                                        	</aura:iteration>
+                                     
+                                        </aura:if>
+                                        
+                                    
+                                
+                            </aura:if>
+                        </aura:if>
+                    </aura:if>
+                    </aura:if>
+                </aura:iteration>
+             </tbody>    
+            </table>
+        </div>
+    </aura:if>
+</aura:component>

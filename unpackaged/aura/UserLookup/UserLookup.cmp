@@ -1,0 +1,21 @@
+<aura:component controller="OpportunityContacts" implements="force:hasRecordId,lightning:actionOverride">
+    <aura:attribute name="searchKey" type="String" />
+    <aura:attribute name="userResults" type="User[]"/>
+    <aura:attribute name="selectedUser" type="User"/>
+    
+    <aura:registerEvent name="selectedUserEvent" type="c:selectedUserEvent"/>
+
+    <!-- Input Field for search -->
+    <lightning:input label="" value="{!v.searchKey}" onchange="{!c.handleSearch}" variant="label-hidden" />
+
+    <!-- Display the search results -->
+    <aura:if isTrue="{!not(empty(v.userResults))}">
+        <ul>
+            <aura:iteration items="{!v.userResults}" var="user">
+                <li onclick="{!c.handleUserSelect}" data-user-id="{!user.Id}">
+                    {!user.Name}
+                </li>
+            </aura:iteration>
+        </ul>
+    </aura:if>
+</aura:component>

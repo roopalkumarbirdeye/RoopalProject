@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <environments>Default</environments>
+    <formulas>
+        <name>AccountCurrency</name>
+        <dataType>String</dataType>
+        <expression>IF(NOT(ISBLANK( TEXT({!$Record.Account.Currency_Name__c}))), TEXT({!$Record.Account.Currency_Name__c}) , TEXT({!$Record.Account.CurrencyIsoCode}) )</expression>
+    </formulas>
+    <interviewLabel>Update {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Update credit case currency</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Currency_on_case</name>
+        <label>Update Currency on case</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <inputAssignments>
+            <field>CurrencyIsoCode</field>
+            <value>
+                <elementReference>AccountCurrency</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Currency_on_case</targetReference>
+        </connector>
+        <filterFormula>OR(ISPICKVAL({!$Record.Modules__c}, &apos;Credit / Concession&apos;) , ISPICKVAL({!$Record.Modules__c}, &apos;Refund&apos;)) &amp;&amp; ISPICKVAL({!$Record.Case_Reason_dependent__c}, &apos;Billing&apos; ) &amp;&amp; OR(ISNEW(), 
+ISCHANGED({!$Record.Modules__c}), ISCHANGED({!$Record.Case_Reason_dependent__c}))</filterFormula>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

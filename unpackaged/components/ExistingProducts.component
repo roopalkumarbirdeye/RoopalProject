@@ -1,0 +1,55 @@
+<apex:component controller="ExistingProductsCtrl" access="global">
+    <apex:attribute name="quoteId" type="Id" description="Id of the quote" assignTo="{!quoteRecId}"/>
+    
+   <!-- <apex:outputPanel layout="none" rendered="{!SubscriptionsList != null}"> -->
+        <apex:outputPanel layout="none" rendered="{!NOT(ISNULL(SubscriptionsList)) && SubscriptionsList.size > 0}">
+        <b>Current Subscriptions</b><br/><br/>
+        <table border = "1" cellspacing = "0">
+            
+            <tr>
+                <td><b>Product</b></td>
+                <td><b>Quantity</b></td>
+                <td><b>Start Date</b></td>
+                <td><b>End Date</b></td>
+                <td><b>Blended rate ({!SubscriptionsList[0].CurrencyIsoCode})</b></td>
+                <td><b>Net Price ({!SubscriptionsList[0].CurrencyIsoCode})</b></td>
+                <td><b>Net Total ({!SubscriptionsList[0].CurrencyIsoCode})</b></td> 
+            </tr>
+            
+            <apex:repeat value="{!subscriptions}" var="subs">
+                
+                <tr>
+                    
+                    <td>{!subs.SBQQ__ProductName__c}</td>
+                    
+                    <td>{!subs.SBQQ__Quantity__c}</td>
+                    
+                    <td>
+                        <apex:outputText value="{0, date,MMMM dd, yyyy}">
+                    		<apex:param value="{!subs.SBQQ__StartDate__c}" /> 
+						</apex:outputText>
+                    </td>
+                    
+                    <td>
+                        <apex:outputText value="{0, date,MMMM dd, yyyy}">
+                    		<apex:param value="{!subs.SBQQ__EndDate__c}" /> 
+						</apex:outputText>
+                    </td>
+                   
+                    <td>
+                        <apex:outputText value="{0,number,0.00}"><apex:param value="{!subs.Blended_rate__c}" /></apex:outputText>
+                    </td>
+                    
+                    <td>
+                        <apex:outputText value="{0,number,0.00}"><apex:param value="{!subs.SBQQ__NetPrice__c}" /></apex:outputText>
+                    </td>
+                    
+                    <td>
+                        <apex:outputText value="{0,number,0.00}"><apex:param value="{!subs.Net_Total__c}" /></apex:outputText>
+                    </td>
+                </tr>
+            </apex:repeat>
+        </table>
+    </apex:outputPanel>
+    <br/><br/>
+</apex:component>

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <decisions>
+        <name>Decision_1</name>
+        <label>Decision 1</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>Update_docusign_status_Blank</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>SMB_0_dollar_upsell_approved</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Contract_Approval_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Approved</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Annual_Revenue__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <numberValue>0.0</numberValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_docusign_status_Not_Applicable</targetReference>
+            </connector>
+            <label>SMB 0 dollar upsell approved</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <interviewLabel>SMB Dollar 0 upsell Docusign update {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>SMB Dollar 0 upsell Docusign update</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_docusign_status_Blank</name>
+        <label>Update docusign status Blank</label>
+        <locationX>314</locationX>
+        <locationY>431</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>MRR__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <numberValue>0.0</numberValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Docusign_Status__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Onboard_Status__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Payment_Status__c</field>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_docusign_status_Not_Applicable</name>
+        <label>Update docusign status Not Applicable</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <inputAssignments>
+            <field>Docusign_Status__c</field>
+            <value>
+                <stringValue>Not Applicable</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Onboard_Status__c</field>
+            <value>
+                <stringValue>Skipped</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Payment_Status__c</field>
+            <value>
+                <stringValue>Paid</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>StageName</field>
+            <value>
+                <stringValue>Finalize</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Decision_1</targetReference>
+        </connector>
+        <filterFormula>ISPICKVAL({!$Record.Account.Customer_Segment__c}, &apos;Small Business&apos; ) &amp;&amp; ISPICKVAL( {!$Record.Type} ,  &apos;Existing Business&apos; ) &amp;&amp; ISPICKVAL( {!$Record.Upsell_Type__c},  &apos;Upsell Product&apos;) &amp;&amp; ISCHANGED({!$Record.Contract_Approval_Status__c}) &amp;&amp; ( ISPICKVAL({!$Record.Contract_Approval_Status__c} , &apos;Approved&apos; ) ||  ISBLANK(TEXT({!$Record.Contract_Approval_Status__c})) ) &amp;&amp;{!$Record.Is_social_content_pack_purchased__c} =false</filterFormula>
+        <object>Opportunity</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

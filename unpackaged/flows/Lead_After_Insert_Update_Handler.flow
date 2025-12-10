@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Lead_Twilio_API</name>
+        <label>Lead Twilio API</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>Lead.Lead_Twilio_API</actionName>
+        <actionType>outboundMessage</actionType>
+        <connector>
+            <targetReference>Lead_Webhook_for_blank_Google_URL</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <nameSegment>Lead.Lead_Twilio_API</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>LeadAnalyticsWebhook</name>
+        <label>LeadAnalyticsWebhook</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>Lead.LeadAnalyticsWebhook</actionName>
+        <actionType>outboundMessage</actionType>
+        <connector>
+            <targetReference>Retention_Score_Webhook</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <nameSegment>Lead.LeadAnalyticsWebhook</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>LeadLandlineTextingUpdated</name>
+        <label>LeadLandlineTextingUpdated</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>Lead.LeadLandlineTextingUpdated</actionName>
+        <actionType>outboundMessage</actionType>
+        <connector>
+            <targetReference>Verify_mobile_number_using_Twilio_API_Lead</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <nameSegment>Lead.LeadLandlineTextingUpdated</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>Retention_Score_Webhook_Call</name>
+        <label>Retention Score Webhook Call</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>Lead.Retention_Score_Lead_Webhook</actionName>
+        <actionType>outboundMessage</actionType>
+        <connector>
+            <targetReference>Lead_Setup_texting_message</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <nameSegment>Lead.Retention_Score_Lead_Webhook</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>Setup_texting_message</name>
+        <label>Setup texting message</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>Lead.Lead_Setup_texting_message</actionName>
+        <actionType>outboundMessage</actionType>
+        <connector>
+            <targetReference>Lead_Landline_Texting_Integration</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <nameSegment>Lead.Lead_Setup_texting_message</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>Webhook_for_google_URL</name>
+        <label>Webhook for google URL</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>Lead.Webhook_for_google_URL</actionName>
+        <actionType>outboundMessage</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <nameSegment>Lead.Webhook_for_google_URL</nameSegment>
+    </actionCalls>
+    <apiVersion>64.0</apiVersion>
+    <decisions>
+        <name>Lead_Landline_Texting_Integration</name>
+        <label>Lead Landline Texting Integration</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Verify_mobile_number_using_Twilio_API_Lead</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Lead_Landline_Texting_Condition</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>LeadLandLineTextingFormula</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>LeadLandlineTextingUpdated</targetReference>
+            </connector>
+            <label>Lead Landline Texting Condition</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Lead_Setup_texting_message</name>
+        <label>Lead Setup texting message</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Lead_Landline_Texting_Integration</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Lead_Setup_texting_message_Condition</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>LeadSetupTextFormula</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Setup_texting_message</targetReference>
+            </connector>
+            <label>Lead Setup texting message Condition</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Lead_Webhook_for_blank_Google_URL</name>
+        <label>Lead Webhook for blank Google URL</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Lead_Webhook_for_blank_Google_URL_Condition</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>LeadWebhookUrlFormula</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Webhook_for_google_URL</targetReference>
+            </connector>
+            <label>Lead Webhook for blank Google URL Condition</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>LeadAnalytics</name>
+        <label>LeadAnalytics</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Retention_Score_Webhook</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>LeadAnalyticsConditionsCheck</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>leadAnalyticsWebhookformula</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>LeadAnalyticsWebhook</targetReference>
+            </connector>
+            <label>LeadAnalyticsConditionsCheck</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Retention_Score_Webhook</name>
+        <label>Retention Score Webhook</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Lead_Setup_texting_message</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Retention_Score_Webhook_Condition</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>retentionWebhookformula</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Retention_Score_Webhook_Call</targetReference>
+            </connector>
+            <label>Retention Score Webhook Condition</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Verify_mobile_number_using_Twilio_API_Lead</name>
+        <label>Verify mobile number using Twilio API Lead</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Lead_Webhook_for_blank_Google_URL</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Verify_mobile_number_using_Twilio_API_Lead_Condition</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>VerifyMobilenumberFormula</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Lead_Twilio_API</targetReference>
+            </connector>
+            <label>Verify mobile number using Twilio API Lead Condition</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>leadAnalyticsWebhookformula</name>
+        <dataType>Boolean</dataType>
+        <expression>OR(
+    AND(
+        ISNEW(),
+        NOT(ISPICKVAL({!$Record.LeadSource}, &apos;Email Check&apos;)),
+        NOT(ISPICKVAL({!$Record.LeadSource}, &apos;SDR Generated&apos;)),
+        NOT(ISPICKVAL({!$Record.LeadSource}, &apos;Outbound Lead&apos;)),
+        NOT(ISPICKVAL({!$Record.LeadSource}, &apos;Prospect Lead&apos;)),
+        NOT(ISPICKVAL({!$Record.LeadSource}, &apos;LDR Generated&apos;)),
+        NOT(ISPICKVAL({!$Record.LeadSource}, &apos;Email Click&apos;))
+        
+    ),
+
+    AND(
+        NOT(ISNEW()),
+        OR(
+            ISCHANGED({!$Record.Google_Click_ID__c}),
+            ISCHANGED({!$Record.LT_MQL_Date_Time__c}),
+            ISCHANGED({!$Record.MQL_DateTime__c}) 
+        ),  
+        NOT(ISPICKVAL({!$Record.LeadSource}, &apos;Email Check&apos;)),
+        NOT(ISPICKVAL({!$Record.LeadSource}, &apos;SDR Generated&apos;)),
+        NOT(ISPICKVAL({!$Record.LeadSource}, &apos;Outbound Lead&apos;)),
+        NOT(ISPICKVAL({!$Record.LeadSource}, &apos;Prospect Lead&apos;)),
+        NOT(ISPICKVAL({!$Record.LeadSource}, &apos;LDR Generated&apos;)),
+        NOT(ISPICKVAL({!$Record.LeadSource}, &apos;Email Click&apos;))
+
+    )
+)</expression>
+    </formulas>
+    <formulas>
+        <name>LeadLandLineTextingFormula</name>
+        <dataType>Boolean</dataType>
+        <expression>AND ( TEXT({!$Record.Segment__c})&lt;&gt;&apos;Channel&apos; ,OR (   AND ( ISNEW(), NOT(ISBLANK({!$Record.Phone})) ) , AND ( NOT(ISNEW()), NOT(ISBLANK({!$Record.Phone})), ISCHANGED({!$Record.Phone}) ) ) )</expression>
+    </formulas>
+    <formulas>
+        <name>LeadSetupTextFormula</name>
+        <dataType>Boolean</dataType>
+        <expression>AND
+(
+ISCHANGED({!$Record.Is_Setup_texting_message_Sent__c}),
+{!$Record.Is_Setup_texting_message_Sent__c} = true
+)</expression>
+    </formulas>
+    <formulas>
+        <name>LeadWebhookUrlFormula</name>
+        <dataType>Boolean</dataType>
+        <expression>OR(
+AND(ISNEW(),ISBLANK({!$Record.Google_URL__c}) ),
+ISCHANGED({!$Record.PostalCode}),
+ISCHANGED({!$Record.Country}),
+AND(ISCHANGED({!$Record.Google_URL__c}),ISBLANK({!$Record.Google_URL__c}) ))</expression>
+    </formulas>
+    <formulas>
+        <name>retentionWebhookformula</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+ISPICKVAL({!$Record.Segment__c}, &apos;Small Business&apos;),
+OR(ISNEW(),
+ ISCHANGED({!$Record.Segment__c}),
+ ISCHANGED({!$Record.Industry__c}),
+ ISCHANGED({!$Record.Google_URL__c}),
+ ISCHANGED({!$Record.Google_Review_Count__c}),
+ ISCHANGED({!$Record.CRM_Detail__c})
+ )
+)</expression>
+    </formulas>
+    <formulas>
+        <name>VerifyMobilenumberFormula</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+NOT(ISBLANK({!$Record.MobilePhone})),
+OR(
+ISNEW(),
+AND(
+NOT(ISNEW()),
+ISCHANGED({!$Record.MobilePhone}) 
+)
+)
+)</expression>
+    </formulas>
+    <interviewLabel>Lead After Insert Update Handler {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Lead After Insert Update Handler</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>LeadAnalytics</targetReference>
+        </connector>
+        <object>Lead</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

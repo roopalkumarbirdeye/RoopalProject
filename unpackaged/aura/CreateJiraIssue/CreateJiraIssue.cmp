@@ -1,0 +1,52 @@
+<aura:component controller="CreateJiraController" implements="flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickAction" access="global" >
+    <aura:handler name="init" action="{!c.doInit}" value="{!this}"/> 
+    <aura:attribute name="recordId" type="string" />
+    <aura:attribute name="returnMessage" type="String" />
+    
+    <aura:attribute name="isModalOpen" type="boolean" default="false"/>
+     
+    <div class="slds-m-around_xx-large">
+    	<aura:if isTrue="{!v.isModalOpen}">
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    
+                    <header class="slds-modal__header">
+                   		<h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Confirmation</h2>
+                    </header>
+                    <!--Modal/Popup Box Body Starts here-->
+                    <div class="slds-modal__content slds-p-around_medium slds-text-align_center" id="modal-content-id-1">
+                        <p><b>This will create Jira ticket. Do you wish to proceed?
+                            </b>
+                        </p>
+                    </div>
+                    <!--Modal/Popup Box Footer Starts here-->
+                    <footer class="slds-modal__footer">
+                        
+                        <lightning:button variant="neutral"
+                                          label="No"
+                                          title="No"
+                                          onclick="{! c.closeModal}"/>
+                        
+                        <lightning:button variant="brand"
+                                          label="Yes"
+                                          title="Yes"
+                                          onclick="{!c.createTicket}"/>
+                        
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </aura:if>
+    </div>
+    
+	<aura:if isTrue="{!empty(v.returnMessage)}">        
+            <lightning:spinner alternativeText="Loading" size="small" /> 
+        <aura:set attribute="else">
+            <div style="margin-top:5%;margin-left:35%;">
+                <lightning:icon iconName="utility:warning" alternativeText="Warning!" variant="warning"/>
+                <ui:outputtext value="{!v.returnMessage}"></ui:outputtext>
+            </div>   
+        </aura:set>
+    </aura:if>
+    
+</aura:component>

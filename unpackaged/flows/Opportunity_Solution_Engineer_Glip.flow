@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description>BIRDEYE-124848</description>
+        <name>Send_Glip_to_Solution_Engineer</name>
+        <label>Send Glip to Solution Engineer</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <actionName>04k5b000000oLp0NotFound</actionName>
+        <actionType>outboundMessage</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+    </actionCalls>
+    <apiVersion>58.0</apiVersion>
+    <description>BIRDEYE-124848</description>
+    <environments>Default</environments>
+    <interviewLabel>Opportunity - Solution Engineer Glip {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Opportunity - Solution Engineer Glip</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Send_Glip_to_Solution_Engineer</targetReference>
+        </connector>
+        <filterFormula>OR (
+AND(
+ISNEW(),
+NOT(ISBLANK({!$Record.Solution_Engineer__c}))
+),
+ISCHANGED({!$Record.Solution_Engineer__c})
+)</filterFormula>
+        <object>Opportunity</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Obsolete</status>
+</Flow>

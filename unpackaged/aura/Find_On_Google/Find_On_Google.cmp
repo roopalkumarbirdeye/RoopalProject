@@ -1,0 +1,21 @@
+<aura:component controller="FindOnGoogleController" implements="flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickAction" access="global" >
+    <aura:handler name="init" action="{!c.doInit}" value="{!this}"/> 
+    <aura:attribute name="recordId" type="String" />
+    <aura:attribute name="returnMessage" type="String" />
+    
+    <aura:if isTrue="{!empty(v.returnMessage)}">
+        <div class="exampleHolder">
+            <div style="margin-top:5%;margin-left:35%;"> 
+                <div class="slds-text-heading_large">Redirecting</div>
+            </div>  
+            <lightning:spinner alternativeText="Redirecting----" size="small" />
+        </div>
+        <aura:set attribute="else">
+            <div style="margin-top:5%;margin-left:35%;"> 
+                <lightning:icon iconName="utility:warning" alternativeText="Warning!" variant="warning"/>
+                <ui:outputtext value="{!v.returnMessage}"></ui:outputtext>   
+            </div>    
+        </aura:set>
+    </aura:if>
+    
+</aura:component>

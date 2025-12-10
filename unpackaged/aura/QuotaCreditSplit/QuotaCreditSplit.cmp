@@ -1,0 +1,45 @@
+<aura:component implements="flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickActionWithoutHeader" access="global" controller="Helper_QuotaCredit">
+	<aura:handler name="init" action="{!c.doInit}" value="{!this}"/> 
+    <aura:attribute name="recordId" type="String" />
+    <aura:attribute name="returnMessage" type="string" />
+    <aura:attribute Name="userRec" type="object"  access="public" />
+    <aura:attribute Name="splitVal" type="Decimal" default="1" />
+    <aura:attribute Name="isMessage" type="Boolean" default="false" />
+    <aura:attribute Name="splittedRecId" type="String" default="" />
+    <aura:attribute Name="message" type="String" default="" />
+    <aura:attribute Name="messageType" type="String" default="" />
+    <!-- Very simple addition -->
+    <aura:if isTrue="{!v.isMessage}">
+        <ui:message title="" severity="{!v.messageType}" closable="false">
+			<aura:unescapedHtml value="{!v.message}"></aura:unescapedHtml>         
+		</ui:message>
+    </aura:if>
+    <aura:if isTrue="{!!v.isMessage}"> 
+        <aura:if isTrue="{!v.messageType!=''}">
+            <ui:message title="" severity="{!v.messageType}" closable="false">
+                {!v.message}
+            </ui:message>
+        </aura:if>
+        <div>
+            <label>Split Percentage</label>
+            <lightning:input type="number" aura:id="inputNum" name="mySplitNum" variant="label-hidden" value="{!v.splitVal}" 
+                placeholder="Please enter split percentage value" min="1" max="100" messageWhenRangeUnderflow="Please enter split percentage to be greater than 0"
+                messageWhenRangeOverflow="Please enter split percentage to be less than 101"/>
+        </div>
+        <div>
+            <label>Split with User</label>
+            <c:BE_Lookup objectName="USER"
+                         field_API_text="Name"
+                         field_API_val="Id"
+                         limit="4" 
+                         field_API_search="Name"
+                         lookupIcon="standard:user" 
+                         selItem="{!v.userRec}"
+                         placeholder="Enter text to search User"
+                         />  
+        </div>
+        <br/>
+        <lightning:button label="Split" onclick="{!c.splitQuotaCredit}"/>
+    </aura:if>
+
+</aura:component>

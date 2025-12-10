@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Send_OB_for_Onboard_Call_Confirmation</name>
+        <label>Send OB for Onboard Call Confirmation</label>
+        <locationX>512</locationX>
+        <locationY>752</locationY>
+        <actionName>Account.Onboard_Call_Confirmation</actionName>
+        <actionType>outboundMessage</actionType>
+        <connector>
+            <targetReference>OnboardRescheduledIsChanged</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <nameSegment>Account.Onboard_Call_Confirmation</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>Send_OB_for_Onboard_Rescheduled_Confirmation</name>
+        <label>Send OB for Onboard Rescheduled Confirmation</label>
+        <locationX>779</locationX>
+        <locationY>849</locationY>
+        <actionName>Account.Onboard_Rescheduled_Confirmation</actionName>
+        <actionType>outboundMessage</actionType>
+        <connector>
+            <targetReference>ROI3rdCallIsChanged</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <nameSegment>Account.Onboard_Rescheduled_Confirmation</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>Send_OB_for_ROI_3rd_Call</name>
+        <label>Send OB for ROI 3rd Call</label>
+        <locationX>995</locationX>
+        <locationY>944</locationY>
+        <actionName>Account.ROI_3rd_Call</actionName>
+        <actionType>outboundMessage</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <nameSegment>Account.ROI_3rd_Call</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>SendOBforstrategycallconfirmation</name>
+        <label>Send OB for strategy call confirmation</label>
+        <locationX>336</locationX>
+        <locationY>648</locationY>
+        <actionName>Account.Strategy_Call_Confirmation</actionName>
+        <actionType>outboundMessage</actionType>
+        <connector>
+            <targetReference>Onboard_Call_Scheduled_Is_Changed</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <nameSegment>Account.Strategy_Call_Confirmation</nameSegment>
+    </actionCalls>
+    <apiVersion>55.0</apiVersion>
+    <decisions>
+        <name>Onboard_Call_Scheduled_Is_Changed</name>
+        <label>Onboard Call Scheduled Is Changed</label>
+        <locationX>498</locationX>
+        <locationY>536</locationY>
+        <defaultConnector>
+            <targetReference>OnboardRescheduledIsChanged</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Onboard_CallConfirmation</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Onboard_Scheduled_For__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Send_OB_for_Onboard_Call_Confirmation</targetReference>
+            </connector>
+            <label>Onboard Call Confirmation</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>OnboardRescheduledIsChanged</name>
+        <label>Onboard Rescheduled Is Changed</label>
+        <locationX>685</locationX>
+        <locationY>632</locationY>
+        <defaultConnector>
+            <targetReference>ROI3rdCallIsChanged</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Onboard_RescheduledConfirmation</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Onboard_Rescheduled_For__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Send_OB_for_Onboard_Rescheduled_Confirmation</targetReference>
+            </connector>
+            <label>Onboard Rescheduled Confirmation</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>ROI3rdCallIsChanged</name>
+        <label>ROI 3rd Call Is Changed</label>
+        <locationX>938</locationX>
+        <locationY>718</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>ROI_3rd_CallConfirmation</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ROI_3rd_Call__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Send_OB_for_ROI_3rd_Call</targetReference>
+            </connector>
+            <label>ROI 3rd Call Confirmation</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Strategy_Call_is_Changed</name>
+        <label>Strategy Call is Changed</label>
+        <locationX>321</locationX>
+        <locationY>435</locationY>
+        <defaultConnector>
+            <targetReference>Onboard_Call_Scheduled_Is_Changed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>StrategyCallisChanged</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Strategy_Call__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>SendOBforstrategycallconfirmation</targetReference>
+            </connector>
+            <label>Strategy Call is Changed</label>
+        </rules>
+    </decisions>
+    <description>BIRD-154797 Remove Training_Final_OB_4th_Call__c Field reference</description>
+    <environments>Default</environments>
+    <interviewLabel>Strategy Call Confirmation {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Strategy Call Confirmation</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>525</locationX>
+        <locationY>50</locationY>
+        <connector>
+            <targetReference>Strategy_Call_is_Changed</targetReference>
+        </connector>
+        <filterFormula>NOT(ISPICKVAL({!$Record.Segment__c} ,&quot;Channel&quot;))&amp;&amp;(
+ISCHANGED({!$Record.Strategy_Call__c})|| ISCHANGED({!$Record.Onboard_Scheduled_For__c})||
+ISCHANGED({!$Record.Onboard_Rescheduled_For__c})|| ISCHANGED({!$Record.ROI_3rd_Call__c}))</filterFormula>
+        <object>Account</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

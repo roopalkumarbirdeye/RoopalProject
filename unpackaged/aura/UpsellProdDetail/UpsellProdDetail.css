@@ -1,0 +1,133 @@
+.THIS .selectCont {
+    padding: 20px 30px 0;
+}
+
+.THIS .selectCont h2 {
+    margin: 0 0 20px;
+}
+.THIS .selectCont label {
+    font-size: 15px;
+    display: inline-block;
+    white-space: nowrap;
+    padding-right: 15px;
+    font-family: 'arial';
+}
+.THIS .selectCont .selectBox select {
+    font-size: 15px;
+    padding: 3px 36px 3px 15px;
+    font-family: 'arial';
+    margin-top: 20px;
+}
+
+.THIS .cUpsellProdDetail .selectCont label{
+    margin-top: 20px;
+}
+.THIS .dataContainer {
+    min-height: inherit;
+    margin-bottom: 50px;
+}
+
+.THIS .slds-scope .slds-input-has-icon_right .slds-input startDT{
+    height:40px;
+}
+.THIS .formContainerPlan{ 
+    display: flex;
+    align-items: center;
+}
+
+.THIS .formContainerPlan .inputBox {
+    font-family: arial;
+}
+.THIS .duration{
+     width:50%
+}
+
+.THIS .center-align {
+    width: 100%;
+    margin: 0 auto;
+    margin-bottom: 15px;
+    margin-top: 15px;
+}
+
+.THIS .center-align-table {
+    width: 100%;
+    margin: 0 auto;
+    margin-bottom: 15px;
+    margin-top: 15px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.THIS .center-align-table .slds-grid{
+    justify-content: center;
+}
+
+.THIS .flex-one {
+    flex: 1;
+}
+
+.THIS .slds-hint-parent {
+    line-height: 1.5;
+}
+
+.THIS .slds-hint-parent td {
+    padding: 10px 22px;
+    vertical-align: middle;
+}
+
+.THIS .slds-hint-parent td:last-child {
+    padding: 0 15px;
+}
+
+.THIS .quantity-container {
+    text-align: center;
+}
+
+.THIS .quantity-container input {
+    max-width: 64px;
+    text-align: center;
+    line-height: 2;
+}
+
+.THIS .sellprice-container {
+    text-align: center;
+}
+
+.THIS .sellprice-container input{
+	max-width: 65px;
+    text-align: center;
+    line-height: 2;
+}
+
+.THIS .mr-20 {
+    margin-right: 20px;
+}
+
+.THIS textarea {
+    resize: none !important;
+    height: 60px;
+}
+
+.THIS .tableDiv {
+    justify-content: inherit!important;
+}
+
+.THIS .w-3 {
+    width: 30%;
+}
+.THIS .slds-hint-parent td:last-child {
+    padding:0 0px;
+}
+.THIS .slds-spinner_container {
+    position: fixed !important;
+}
+
+.THIS select {
+    font: revert !important;
+}
+
+.THIS .total-price input{
+	max-width: 100px;
+    text-align: left;
+    line-height: 2;
+}

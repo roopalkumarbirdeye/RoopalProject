@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Send_case_closure_alert</name>
+        <label>Send case closure alert</label>
+        <locationX>673</locationX>
+        <locationY>414</locationY>
+        <actionName>Case.Case_Closed</actionName>
+        <actionType>emailAlert</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Case.Case_Closed</nameSegment>
+    </actionCalls>
+    <apiVersion>56.0</apiVersion>
+    <description>Migrated from the: Send Email - Case Closed workflow rule
+Workflow rule description: &quot;</description>
+    <environments>Default</environments>
+    <label>Send Email - Case Closed</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>543</locationX>
+        <locationY>48</locationY>
+        <connector>
+            <targetReference>Send_case_closure_alert</targetReference>
+        </connector>
+        <filterFormula>AND(
+ISCHANGED({!$Record.Status}),
+OR(ISPICKVAL({!$Record.Status}, &apos;Closed&apos;), ISPICKVAL({!$Record.Status}, &apos;Closed Saved&apos;)),
+ISPICKVAL({!$Record.Origin}, &apos;Dashboard&apos;),
+{!$User.Email}&lt;&gt; &quot;integrations@birdeye.com&quot;,
+NOT(CONTAINS({!$Record.Survey_Type__c}, &quot;DCOR&quot;))
+)</filterFormula>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>58.0</apiVersion>
+    <assignments>
+        <name>Update_Priority1</name>
+        <label>Update Priority</label>
+        <locationX>314</locationX>
+        <locationY>395</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Priority</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Priority</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Update_the_Case1</name>
+        <label>Update the Case</label>
+        <locationX>50</locationX>
+        <locationY>395</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Created_by_revops__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Modules__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Salesforce</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Priority</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Priority</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <name>Check_Issue_and_category_type</name>
+        <label>Check Issue and category type</label>
+        <locationX>314</locationX>
+        <locationY>287</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>New_RevOps_Case_Created</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>NewRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_the_Case1</targetReference>
+            </connector>
+            <label>New RevOps Case Created</label>
+        </rules>
+        <rules>
+            <name>CaseUpdated</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Created_by_revops__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Issue_Type__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Issue_Category__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Priority1</targetReference>
+            </connector>
+            <label>CaseUpdated</label>
+        </rules>
+    </decisions>
+    <description>BIRD-154288 Update Flow While Removing Estimated Close Date on Case</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>CaseOwner</name>
+        <dataType>String</dataType>
+        <expression>IF( OR(
+
+AND  (
+ISPICKVAL({!$Record.Issue_Type__c},&quot;Lead Information&quot;), 
+OR (ISPICKVAL({!$Record.Issue_Category__c},&quot;Merge Leads&quot;),ISPICKVAL({!$Record.Issue_Category__c},&quot;Reassign a Lead&quot;))
+),
+ 
+AND(
+ISPICKVAL({!$Record.Issue_Type__c},&quot;Account Management&quot;), 
+OR (ISPICKVAL({!$Record.Issue_Category__c},&quot;Create an Account&quot;),
+ISPICKVAL({!$Record.Issue_Category__c},&quot;Merge Accounts&quot;),ISPICKVAL({!$Record.Issue_Category__c},&quot;Reassign an Account&quot;),
+ISPICKVAL({!$Record.Issue_Category__c},&quot;Change Segment/Industry&quot;), 
+ISPICKVAL({!$Record.Issue_Category__c},&quot;Update Engagement Status&quot;))
+),
+
+AND(
+ISPICKVAL({!$Record.Issue_Type__c},&quot;Contact Information&quot;), 
+OR (ISPICKVAL({!$Record.Issue_Category__c},&quot;Merge Contacts&quot;),
+ISPICKVAL({!$Record.Issue_Category__c},&quot;Reassign a Contact&quot;),ISPICKVAL({!$Record.Issue_Category__c},&quot;Update Engagement Status&quot;))
+))
+,&quot;00G5b000005B1LsEAK&quot;,&quot;00G5b000005B1LnEAK&quot;)</expression>
+    </formulas>
+    <formulas>
+        <name>Caseownerischanged</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+ISCHANGED({!$Record.OwnerId}),
+NOT(BEGINS({!$Record.OwnerId}, &quot;005&quot;)),
+ISPICKVAL({!$Record.Status},&apos;New&apos;)
+)</expression>
+    </formulas>
+    <formulas>
+        <name>NewRecord</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+ISNEW(),
+NOT(ISPICKVAL({!$Record.Issue_Type__c},&quot;&quot;))
+)</expression>
+    </formulas>
+    <formulas>
+        <name>Priority</name>
+        <dataType>String</dataType>
+        <expression>IF(
+
+OR(
+AND(ISPICKVAL( {!$Record.Issue_Type__c},&apos;Attribution&apos;),
+ISPICKVAL({!$Record.Issue_Category__c},&apos;Other&apos;)),
+AND(ISPICKVAL( {!$Record.Issue_Type__c},&apos;Dashboards/Reports&apos;),
+ISPICKVAL({!$Record.Issue_Category__c},&apos;New Dashboard/Report&apos;))
+), 
+
+&apos;Low&apos;, 
+
+IF(
+
+OR(
+AND(ISPICKVAL({!$Record.Issue_Type__c},&apos;Deal Management&apos;),
+OR(ISPICKVAL({!$Record.Issue_Category__c},&apos;Create an Opportunity&apos;),
+ISPICKVAL({!$Record.Issue_Category__c}, &apos;Create an Account&apos;),
+ISPICKVAL({!$Record.Issue_Category__c},&apos;Void Contract&apos;),
+ISPICKVAL({!$Record.Issue_Category__c},&apos;Forecast Related&apos;),
+
+ISPICKVAL({!$Record.Issue_Category__c},&apos;Payment error&apos;))),
+
+AND(ISPICKVAL( {!$Record.Issue_Type__c},&apos;Contact Information&apos;),
+ISPICKVAL({!$Record.Issue_Category__c},&apos;Create an Opportunity&apos;)),
+
+AND(ISPICKVAL( {!$Record.Issue_Type__c},&apos;Account Management&apos;),
+ISPICKVAL({!$Record.Issue_Category__c},&apos;Create an Account&apos;)),
+
+AND(ISPICKVAL( {!$Record.Issue_Type__c},&apos;Quote Configuration&apos;),
+OR(ISPICKVAL({!$Record.Issue_Category__c},&apos;Pilot/Manual Contract&apos;),
+ISPICKVAL({!$Record.Issue_Category__c},&apos;Update Products/Fees/ACV&apos;)))
+),
+
+&apos;Critical&apos;,
+
+IF (
+
+OR (
+
+AND(ISPICKVAL( {!$Record.Issue_Type__c},&apos;Deal Management&apos;),
+OR(ISPICKVAL({!$Record.Issue_Category__c},&apos;Reassign an Opportunity&apos;),
+ISPICKVAL({!$Record.Issue_Category__c},&apos;Approvals&apos;),
+ISPICKVAL({!$Record.Issue_Category__c},&apos;Change Segment/Industry&apos;))),
+
+AND(ISPICKVAL( {!$Record.Issue_Type__c},&apos;Account Management&apos;),
+OR(ISPICKVAL({!$Record.Issue_Category__c},&apos;Reassign an Account&apos;),
+ISPICKVAL({!$Record.Issue_Category__c},&apos;Change Segment/Industry&apos;))),
+
+
+AND(ISPICKVAL( {!$Record.Issue_Type__c},&apos;Lead Information&apos;),
+OR(ISPICKVAL({!$Record.Issue_Category__c},&apos;Create a Lead&apos;),
+ISPICKVAL({!$Record.Issue_Category__c},&apos;Convert a Lead&apos;),
+ISPICKVAL({!$Record.Issue_Category__c},&apos;Change Segment/Industry&apos;),
+ISPICKVAL({!$Record.Issue_Category__c},&apos;Reassign a Lead&apos;),
+ISPICKVAL({!$Record.Issue_Category__c},&apos;Update Lead Status&apos;)))
+),
+
+&apos;High&apos;,
+
+&apos;Medium&apos;
+)
+
+)
+
+)</expression>
+    </formulas>
+    <interviewLabel>Revops Case Assignment {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Revops Case Assignment</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>188</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_Issue_and_category_type</targetReference>
+        </connector>
+        <filterFormula>OR(
+AND
+(
+ISNEW(), 
+NOT(ISPICKVAL({!$Record.Issue_Type__c},&quot;&quot;))
+),
+
+AND
+(
+{!$Record.Created_by_revops__c},
+OR(
+ISCHANGED({!$Record.Issue_Type__c}),
+ISCHANGED({!$Record.Issue_Category__c}),
+ISCHANGED({!$Record.OwnerId}),
+ISCHANGED({!$Record.Status})
+)
+)
+)</filterFormula>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

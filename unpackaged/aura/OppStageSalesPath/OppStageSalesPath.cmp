@@ -1,0 +1,171 @@
+<aura:component implements="flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId" controller="OppStageSalesPathCtrl">
+    <!-- Aura Attributes -->
+    <aura:attribute name="selectedfieldSet" type="String" default=""/>
+    <aura:attribute name="recordId" type="String"/>
+    <aura:attribute name="iconName" type="String" default="utility:right"/>
+    <aura:attribute name="sldsClass" type="String" default="slds-hide"/>
+    <aura:attribute name="isOpen" type="boolean" default="false"/>
+    <aura:attribute name="isKeyFields" type="boolean" default="false"/>
+    <aura:attribute name="showSpinner" type="boolean" default="false"/>
+    <aura:attribute name="disabled" type="boolean" default="false"/>
+    <aura:attribute name="isViewWinLoss" type="boolean" default="true"/>
+    <aura:attribute name="isCloselostwarning" type="boolean" default="false"/>
+    
+    <aura:attribute name="buttonName" type="String"/>
+    <aura:attribute name="profileName" type="String"/>
+    <aura:attribute name="currentStage" type="String" default=""/>
+    <aura:attribute name="stageValue" type="String"/>
+    <aura:attribute name="fieldsList" type="String[]" default="['StageName']"/>
+    <aura:attribute name="fieldSetStageValues" type="String[]" default=""/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:attribute name="oppRec" type="Object" />
+    <aura:attribute name="record" type="Object" />
+    <aura:attribute name="simpleRecord" type="Object" />
+    <aura:attribute name="recordError" type="String" />
+    <aura:handler name="cmpEvent" event="c:ReloadRecord" action="{!c.handleComponentEvent}"/>
+    
+    <aura:attribute name="markcurrentStage" type="String" default=""/>
+
+    <aura:attribute name="isContactModalScreen" type="boolean" default="false"/>
+    <aura:attribute name="reShowDemoHeldComp" type="boolean" default="false"/>
+    <aura:attribute name="reShowDiscoHeldComp" type="boolean" default="false"/>
+    <aura:attribute name="lostStage" type="String" default=""/>
+    <aura:handler name="Opportunity_ContactsEvnt" event="c:Opportunity_ContactsEvnt" action="{!c.handleOpportunity_ContactsEvnt}"/>
+    
+    <aura:attribute name="showReOpenButton" type="boolean" default="false"/>
+    <aura:attribute name="prevStage" type="String" />
+    <aura:attribute name="closeDate" type="Date" />
+    <aura:attribute name="userTimeZone" type="String" />
+    
+    <aura:attribute name="showTechStack" type="boolean" default="true"/>
+    
+    <force:recordData aura:id="recordEditor"                      
+                      recordId="{!v.recordId}"
+                      targetError="{!v.recordError}"
+                      fields="Id,StageName,Name, Demo_Held__c,Meeting_Held__c, Type, CloseDate"
+                      targetRecord="{!v.record}"
+                      targetFields ="{!v.simpleRecord}"                      
+                      mode="EDIT"
+                      recordUpdated="{!c.handleRecordChange}"/>
+
+    
+    <aura:if isTrue="{!v.showSpinner}">
+        <div class="exampleHolder">
+            <lightning:spinner alternativeText="Loading" size="large" variant="brand" />
+        </div>
+    </aura:if>
+    <!-- To display Opportunity Sales Path on the basis of Stage value -->
+    <div class="c-container" style="display: inline-block;width: 100%;">
+        <div class="c-container-button-first" style="width: 46px;float: left;line-height: 50px;">
+            <lightning:buttonIcon class="border-radius: 15rem" iconName="{!v.iconName}" onclick="{! c.handleClick }" variant="bare" alternativeText="View More" />
+        </div>
+        <lightning:picklistPath aura:id="picklistPath" recordId="{!v.recordId}"
+                                variant="linear"
+                                picklistFieldApiName="StageName"
+                                onselect="{!c.handleSelect}">
+            
+        </lightning:picklistPath>
+        
+        
+        <div class="c-container-button" style="float: left;line-height: 50px;">
+            <lightning:button variant="brand"
+                              label="{!v.buttonName}"
+                              onfocus="{!c.reloadRecord}"
+                              onclick="{! c.handleSaveRecord }" disabled="{!v.disabled}"/>
+        </div>
+    </div>
+    <aura:html tag="style">.toastMessage.forceActionsText{
+        white-space : pre-line !important;
+        }</aura:html>
+    
+    <!-- Using FieldSetComponent to reder different fields of Opportunity Stages --> 
+    <div aura:id="text"> 
+        <c:FieldSetComponent aura:id="childCmp" selectedfieldSet="{!v.selectedfieldSet}" recordId="{!v.recordId}" currentStage="{!v.currentStage}" markcurrentStage="{!v.markcurrentStage}" isViewWinLoss="{!v.isViewWinLoss}"
+                             isContactModalScreen = "{!v.isContactModalScreen}" reShowDemoHeldComp="{!v.reShowDemoHeldComp}" reShowDiscoHeldComp="{!v.reShowDiscoHeldComp}" lostStage="{!v.lostStage}"
+                             showReOpenButton = "{!v.showReOpenButton}" prevStage="{!v.prevStage}" closeDate = "{!v.closeDate}" userTimeZone = "{!v.userTimeZone}"/>
+    </div>
+    
+    
+    <aura:if isTrue="{!or( v.currentStage == 'At Risk')}">
+        <c:churnReasonScreen currentStage="{!v.currentStage}" recordId="{!v.recordId}" />
+        <aura:if isTrue="{!v.stageValue != 'Closed Lost'}">
+        </aura:if>
+    </aura:if>
+    
+    <!--Use "slds-m-around_xx-large" class to add standard X-Large padding to the component--> 
+    <div class="slds-m-around_xx-large">
+        
+        <!--Use aura:if tag to display Model Box, on the bese of conditions. [isOpen boolean attribute] -->   
+        <aura:if isTrue="{!v.isOpen}">
+            
+            <!--###### MODAL BOX Start######--> 
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <!-- ###### MODAL BOX HEADER Start ######-->
+                    <header class="slds-modal__header">
+                        
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Close This Opportunity</h2>
+                    </header>
+                    <!--###### MODAL BOX BODY Part Start######-->
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <lightning:select aura:id="selectStage"  name="select1" label="Stage" required="true">
+                            <option value="">Select a close stage...</option>
+                            <option value="Closed Won">Closed Won</option>
+                            <option value="Closed Lost">Closed Lost</option> 
+                        </lightning:select>
+                        
+                    </div>
+                    <!--###### MODAL BOX FOOTER Part Start ######-->
+                    <footer class="slds-modal__footer">
+                        <lightning:button variant="neutral" 
+                                          label="Cancel"
+                                          title="Cancel"
+                                          onclick="{! c.closeModel }"/>
+                        <lightning:button variant="brand" 
+                                          label="Save"
+                                          title="Save"
+                                          onclick="{!c.updateOppAndClose}"/>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+            <!--###### MODAL BOX Part END Here ######-->
+            
+        </aura:if>
+    </div>
+    <div class="slds-m-around_xx-large">
+        
+        <!--Use aura:if tag to display Model Box, on the bese of conditions. [isOpen boolean attribute] -->   
+        <aura:if isTrue="{!v.isCloselostwarning}">
+            
+            <!--###### MODAL BOX Start######--> 
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <!-- ###### MODAL BOX HEADER Start ######-->
+                    <header class="slds-modal__header">
+                        
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Close This Opportunity</h2>
+                    </header>
+                    <!--###### MODAL BOX BODY Part Start######-->
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                       Opportunity Payment is in progress. Do you want to continue to Close Lost the Opportunity?                       
+                    </div>
+                    <!--###### MODAL BOX FOOTER Part Start ######-->
+                    <footer class="slds-modal__footer">
+                        <lightning:button variant="neutral" 
+                                          label="Continue"
+                                          title="Continue"
+                                          onclick="{! c.closeLostWarning }"/>
+                        <lightning:button variant="neutral" 
+                                          label="Cancel"
+                                          title="Cancel"
+                                          onclick="{! c.cancelLostWarning }"/>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+            <!--###### MODAL BOX Part END Here ######-->
+            
+        </aura:if>
+    </div>
+</aura:component>

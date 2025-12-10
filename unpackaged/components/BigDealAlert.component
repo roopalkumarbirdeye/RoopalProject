@@ -1,0 +1,4 @@
+<apex:component access="global" controller="BigDealAlertCntr">
+<apex:attribute name="objstr" type="String" description="date value" assignTo="{!objType}"/> 
+<apex:outputText value="{!outText}" escape="false"></apex:outputText>  
+</apex:component>

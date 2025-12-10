@@ -1,0 +1,11 @@
+<apex:page standardController="Opportunity" tabStyle="opportunity" >
+  <div>
+    <apex:form >
+      <apex:pageblock >
+        <div>
+          <apex:iframe src="https://www.getkomiko.com/dashboard/account/{!opportunity.AccountId}/external/activitycharts?embedded=true&UserId={!$User.Email}" height="650px" width="100%" scrolling="false" />
+        </div>
+      </apex:pageblock>
+    </apex:form>
+  </div>
+</apex:page>

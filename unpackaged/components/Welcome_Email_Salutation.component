@@ -1,0 +1,4 @@
+<apex:component access="global" controller="WelcomeEmailSalutationController">
+<apex:attribute name="objACId" type="id" description="id of account" assignTo="{!objAccId}"/> 
+<apex:outputText value="{!outText}" escape="false"></apex:outputText>
+</apex:component>

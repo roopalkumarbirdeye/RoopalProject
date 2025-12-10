@@ -1,0 +1,4 @@
+<apex:component access="global" controller="ReferralTracking">
+<apex:attribute name="objContactId" type="id" description="contact id" assignTo="{!objConId}"/> 
+<apex:outputText value="{!ReferralLink}" escape="false"></apex:outputText>  
+</apex:component>

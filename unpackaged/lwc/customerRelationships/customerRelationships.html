@@ -1,0 +1,92 @@
+<template>
+
+    <!-- modal start -->      
+   <template if:true={isShowModal}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <!-- modal header start -->
+            <header class="slds-modal__header">
+                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={hideModalBox}>
+                    <lightning-icon icon-name="utility:close"
+                    alternative-text="close"
+                    variant="inverse"
+                    size="small" ></lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                </button>
+                <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">All Customer Relationships</h2>
+            </header>
+        
+            <!-- modal body start -->
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <div class="slds-p-around_x-small">
+                        <lightning-datatable
+                            key-field="Id"
+                            data={conList}
+                            columns={columns2}
+                            onsave={handleSave}
+                            draft-values={saveDraftValues}
+                            hide-checkbox-column="true"
+                            wrap-text-max-lines="3">
+                        </lightning-datatable>
+                    </div>
+            </div>
+
+            <!-- modal footer start-->
+            <!--<footer class="slds-modal__footer">
+                <button class="slds-button slds-button_neutral" onclick={hideModalBox}>Cancel</button>
+            </footer>-->
+        
+        </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+    <!-- modal end -->
+    <lightning-card title={cardLabel} icon-name="standard:contact">
+        <div class="slds-grid slds-gutters slds-p-around_xx-small">
+            <div class="slds-col slds-size_2-of-4 slds-p-top_xx-small">
+                <span class="slds-p-around_x-small slds-m-left_medium">Select a Contact</span>
+                <div class="slds-form-element__icon">
+                    <button style="position:absolute;top: -0.1rem" class="slds-button slds-button_icon slds-p-bottom_xxx-small" onmouseover={togglePasswordHint} onmouseout={togglePasswordHint}>
+                        <lightning-icon icon-name="utility:info" alternative-text="Info" size="xx-small" title=""></lightning-icon>
+                    </button>
+                    <div class={passwordHintClass} role="tooltip" id="help"
+                        style="position:absolute;top: -170px;left:-15px;width:400px">
+                        <div class="slds-popover__body">
+                            Select a Contact should be as below <br>
+                            1) Business User - Platform user <br>
+                            <!--2) Influencer: Advocate of Birdeye, influences the buying committee <br>-->
+                            2) Champion: Advocate of Birdeye, makes recommendation to decision makers on buying decision <br>
+                            3) Decision Maker:  Signer or has signing authority <br>
+                            4) Executive Sponsor: Leadership sponsor involved in Birdeye initiatives <br>
+                            5) Economic Buyer:  Procurement/Sourcing Manager in charge of contract paperwork and commercial terms
+                        </div>
+                    </div>
+                </div>
+                <lightning-combobox class="slds-m-bottom_small slds-m-left_medium" label="Select a Contact" options={filterOptions} value={status} onchange={handleSelection} variant="label-hidden"></lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_2-of-4 slds-p-top_large">
+                <lightning-button label="New" title="Non-primary action" onclick={handleClick} class="slds-m-left_x-small"></lightning-button>
+                <lightning-button label="View All" title="View All" onclick={handleViewAll} disabled={showViewAllButton} class="slds-m-left_x-small"></lightning-button>
+            </div>
+
+        </div>
+        
+        <template lwc:if={showContact}>
+            <div class="slds-p-around_x-small">
+                <lightning-datatable
+                    key-field="Id"
+                    data={contactToDisplay}
+                    columns={columns}
+                    onsave={handleSave}
+					draft-values={saveDraftValues}
+                    hide-checkbox-column="true"
+                    wrap-text-max-lines="3">
+                </lightning-datatable>
+            </div>
+            
+        </template>
+        <template lwc:else>
+            <div class="slds-p-around_large">No Contact records to display.</div>
+        </template>
+    </lightning-card>
+</template>

@@ -1,0 +1,1888 @@
+<aura:component controller="FieldSetComponentController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" 
+                access="global">
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <!-- define the attributes to be used in the component -->
+    <aura:handler name="locationLevelEvent" event="c:LocationLevelComponentEvent" action="{!c.handleLocationLevelComponentEvent}"/>
+    <aura:attribute name="billingSelectedOption" type="String"/>
+    <aura:attribute name="childLocationName" type="String"/>
+    <aura:attribute name="theObject" type="Aura.Component[]" />
+    <aura:attribute name="sObjectName" type="Opportunity" default="{'sobjectType' : 'Opportunity'}" /> 
+    <aura:attribute name="sObjectList" type="String[]" default="Account, Opportunity"/>
+    <aura:attribute name="objCommonWrap" type="FieldSetComponentController.CommonWrapper"/>
+    <aura:attribute name="fieldSetList" type="String[]" />
+    <aura:attribute name="selectedfieldSet" type="String" default=""/>
+    <aura:attribute name="recordId" type="String"/>
+    <aura:attribute name="recordTypeName" type="String"/>
+    <!-- the attribute where we will set all the component related to Field Set-->
+    <aura:attribute name="theForm" type="Aura.Component[]" />
+    <aura:attribute name="showIndustryApproval" type="boolean" default="false"/>
+    <aura:attribute name="showSetupFeeApproval" type="boolean" default="false"/>
+    <aura:attribute name="fieldsList" type="String[]" default=""/>
+    <aura:attribute name="showEditSection" type="boolean" default="false"/>
+    <aura:attribute name="mode" type="String" default="view"/>
+    <aura:attribute name="isOpen" type="boolean" default="false"/>
+    <aura:attribute name="noKeyFields" type="boolean" default="false"/>
+    <aura:attribute name="showSpinner" type="boolean" default="false"/>
+    <aura:attribute name="currentStage" type="String"/>
+    <aura:attribute name="buttonLabel" type="String"/>
+    <aura:attribute name="currentLocation" type="String" default="Single Location"/>
+    <aura:attribute name="crmName" type="String" default=""/>
+    <aura:attribute name="crmId" type="String" default=""/>
+    <aura:attribute name="crmVersion" type="String"/>
+    <aura:attribute name="intType" type="String"/>
+    <aura:attribute name="implAdvisor" type="String"/>
+    
+    <aura:attribute name="isCreateBusiness" type="boolean" default="true" />
+    <aura:attribute name="nameEditMode" type="boolean" default="false" />
+    <aura:attribute name="ratingEditMode" type="boolean" default="false" />
+    <aura:attribute name="isValidated" type="boolean" default="false"/>
+    <aura:attribute name="launchOrderFlow" type="boolean" default="false"/>
+    <aura:attribute name="launchProdSelect" type="boolean" default="false"/>
+    <aura:attribute name="showGenerateDoc" type="boolean" default="false"/>
+    <aura:attribute name="isNewBusiness" type="boolean" default="True"/>
+    <aura:attribute name="Showhide" type="boolean" default="false"/>
+    <aura:attribute name="ShowhideonStage" type="boolean" default="True"/>
+    <aura:attribute name="isViewWinLoss" type="boolean" default="true"/>
+    <!--faisal added "showSendContract" this to show it once opp is approved-->
+    <aura:attribute name="showSendContract" type="boolean" default="false"/>
+    <aura:attribute name="ShowResellerBusiness" type="boolean" default="False"/>
+    
+    <aura:attribute name="showModifyProduct" type="boolean" default="false"/>
+    <aura:attribute name="isVersionReq" type="boolean" default="true"/>
+    <aura:attribute name="isIntegrationReq" type="boolean" default="true"/>
+    
+    <aura:attribute name="showCB" type="boolean" default="false"/>
+     <!--BIRDEYE-100480 SFDC:Automate a way to send payment link to clients-->
+    <aura:attribute name="ShowContactforpayment" type="boolean" default="False"/>
+    <aura:attribute name="DisablepaymentLink" type="boolean" default="False"/>
+    <aura:attribute name="today" type="Date" />
+    <aura:attribute name="isImpEditable" type="boolean" default="false"/>
+    
+    
+    <aura:attribute name="accountNumber" type="String"/>
+    <aura:attribute name="OpportunitId" type="String"/>
+    <aura:attribute name="ApprovalStatus" type="String"/>
+    
+    <aura:attribute name="options" type="List" default=""/>
+    <aura:attribute name="optionsNoText" type="List" default=""/>
+    <aura:attribute name="mapofCRMNameId" type="map"/>
+    <aura:attribute name="integrationType" type="List" default=""/>
+    <aura:attribute name="Integrationmap" type="map"/>
+    <aura:attribute name="Versionmap" type="map"/>
+    <aura:attribute name="crmWrapObj" type="FieldSetComponentController.CRMWrapper"/>
+    <aura:attribute name="intgerationOption" type="List" default=""/>
+    <aura:attribute name="versionOption" type="List" default=""/>
+    <!-- Create attribute to store lookup value as a sObject--> 
+    <aura:attribute name="selectedLookUpRecord" type="sObject" default="{}"/>
+    <aura:attribute name="showPaymentAction" type="boolean" default="false"/>
+    <!-- to check user has edit access to record or not-->
+    <aura:attribute name="hasEditAccess" type="boolean" default="false" />
+    <aura:attribute name="showConfirmDialog" type="boolean" default="false"/>
+    <aura:attribute name="showConfirmDialogMsg" type="String" default=""/>
+    <aura:attribute name="showConfirmDialogBtn" type="boolean" default="false"/>
+    <aura:attribute name="confirmSQLScreen" type="boolean" default="false"/>
+    <aura:attribute name="showConfirmConversion" type="boolean" default="false"/>
+    <aura:attribute name="showConfirmConversionBtn" type="boolean" default="false"/>
+    <aura:attribute name="showProposalOnAcceptance" type="boolean" default="false"/>
+    
+    <aura:attribute name="markcurrentStage" type="String"/>
+    <aura:attribute name="generateProposalWrapper" type="FieldSetComponentController.OpportunityWraper"/>
+    
+    <aura:attribute name="desiredOutCome" type="String"/>
+    <aura:attribute name="website" type="String"/>
+    <aura:attribute name="chekingExpected" type="String"/>
+    
+    <aura:handler name="change" value="{!v.selectedfieldSet}" action="{!c.doFieldSetChange}"/>
+    <aura:registerEvent name="cmpEvent" type="c:ReloadRecord"/>
+    
+    <aura:attribute name="showReactivationDialog" type="boolean" default="false"/>
+    <aura:attribute name="showReactivationDialogMsg" type="String" default=""/>
+    <aura:attribute name="showConfirmReactivationBtn" type="boolean" default="false"/>
+    
+    <!--BIRDEYE-XXXXXX-Direct SMB Streamline Changes -->
+    <aura:attribute name="showImplementationOnFinalize" type="boolean" default="false"/>
+    <aura:attribute name="paymentSystem" type="String" default=""/>
+    <aura:attribute name="billingSystem" type="String" default=""/>
+    <aura:attribute name="onboardCall" type="DateTime" default=""/>
+    <!--BIRDEYE-XXXXXX-Direct SMB Streamline Changes -->
+    
+    <aura:attribute name="isContactModalScreen" type="boolean" default="false"/>
+ <!--<aura:handler name="Opportunity_ContactsEvnt" event="c:Opportunity_ContactsEvnt" action="{!c.handleOpportunity_ContactsEvnt}"/> -->
+    
+    <aura:attribute name="reShowDemoHeldComp" type="boolean" default="false"/>
+    <aura:attribute name="reShowDiscoHeldComp" type="boolean" default="false"/>
+    <aura:attribute name="lostStage" type="String" default=""/>
+    
+    
+    <aura:attribute name="showReOpenButton" type="boolean" default="false"/>
+    <aura:attribute name="prevStage" type="String" />
+    <aura:attribute name="closeDate" type="Date" />
+    <aura:attribute name="isModalOpenForReOpenOpp" type="boolean" default="false"/>
+    <aura:attribute name="userTimeZone" type="String" />
+    <aura:attribute name="AccountCountry" type="String" />
+
+    <!--  BIRDEYE-123754 -->
+    <aura:attribute name="accFields" type="String[]" default=""/>
+    <!--  BIRDEYE-123754 -->    
+    
+     <!--  BIRDEYE-126218 -->
+    <aura:attribute name="accPartnerFields" type="String[]" default=""/>
+	<!--  BIRDEYE-126218 -->
+    
+    <!--  BIRD-21789 -->
+    <aura:attribute name="accEmployeeFields" type="String[]" default=""/>
+	<!--  BIRD-21789 -->
+    <aura:attribute name="oppOnbordingFields" type="String[]" default=""/>
+    
+    <!--BIRD-3309-->
+    <aura:attribute name="opportunityType" type="String"/>
+    <aura:attribute name="opportunitySalesSegment" type="String"/>
+    <aura:attribute name="currentDocusignStatus" type="String"/>
+    <aura:attribute name="businessContactId" type="id"/>
+    <aura:attribute name="productsDemoed" type="String"/>
+    <aura:attribute name="showContractModal" type="Boolean" default="false" />
+    <aura:attribute name="isOldDisabled" type="Boolean" default="false" />
+    <aura:attribute name="isNewDisabled" type="Boolean" default="true" />
+    <aura:attribute name="smbSelfServeOpp" type="boolean" default="false"/>
+    <aura:attribute name="showContractGeneration" type="boolean" default="false"/>
+    <aura:attribute name="showConGenButton" type="boolean" default="false"/>
+    <!--BIRD-3309-->
+    
+    <aura:attribute name="disableCRM" type="boolean" default="false" />
+    <aura:attribute name="disableIntegrationType" type="boolean" default="false" />
+    <aura:attribute name="pilotcheck" type="boolean" default="false" />
+    <aura:attribute name="viewSalesVPApproval" type="boolean" default="false" />
+    
+    <!--BIRD-46363-CPQ Changes-Sushant-Start-->
+    <aura:attribute name="isCpqOpp" type="boolean" default="false" />
+	<!--BIRD-46363-CPQ Changes-Sushant-Start-->
+    <aura:attribute name="isDisabledBtn" type="Boolean" default="false" />
+   <aura:attribute name="isLoader" type="Boolean" default="false" />
+   <aura:attribute name="isvaliduser" type="Boolean" default="false" />
+    
+    <!--BIRD-53431-->
+    <aura:attribute name="isChurnOpp" type="boolean" default="false"/>
+    <!-- BIRD-87419 -->
+    <aura:attribute name="showSALModal" type="Boolean" default="false" />
+    
+    
+    <aura:attribute name="showRenewCloseLostModal" type="Boolean" default="false" />
+    <aura:attribute name="isCpqRenewalAsIs" type="Boolean" default="false" />
+    <aura:attribute name="recordClosedLostForm" type="Aura.Component[]"/>
+    <aura:attribute name="confirmClosureOfRenewalOpp" type="Boolean" default="false"/>
+
+    <aura:attribute name="hideMakePayment" type="Boolean" default="false" />
+    <aura:attribute name="isLocationPayment" type="Boolean" default="false" />
+    
+    <aura:attribute name="isButtonDisabled" type="Boolean" default="false" />
+    
+    
+    <!--BIRD-142864-->
+    <aura:attribute name="discoveryDetails" type="String[]" default="Personal_Priority__c,Intent_Timing__c,Economic_Impact__c,ROI_Budget__c,Decision_Process__c,Decision_Criteria__c,Timeline_Confirmed__c"/>
+    <aura:attribute name="discoveryOtherNotes" type="String[]" default="Incumbent_Current_Solution__c,Current_Solution_Renewal_Date__c,Primary_Competitor__c,Demo_Scheduled_For__c,AM_Led_Pre_Demo__c,Demo_Prep_Notes_AM_provide_for_SE__c,Solution_Engineer__c,Meeting_Held__c,Amount"/>
+    <aura:attribute name="alignKeyContacts" type="String[]" default="Champion__c,Decision_Maker_Contact__c,Decision_Maker_Attended_Demo__c" />
+    <aura:attribute name="alignCompetition" type="String[]" default="Incumbent_Current_Solution__c,Current_Solution_Renewal_Date__c"/>
+    <aura:attribute name="alignMutualActionPlan" type="String[]" default="Mutual_Action_Plan__c,MAP_Reviewed_by_Manager__c" />
+    <aura:attribute name="alignOtherDetails" type="String[]" default="Solution_Engineer_Note__c,Target_Go_Live_Date__c,Demo_Held__c,Proposal_Sent__c"/>
+    
+    
+   	<!--BIRD-151927-->
+    <aura:attribute name="smbSelfServeUSOpp" type="Boolean" default="false" />
+    <aura:attribute name="editOnboard" type="Boolean" default="false"/>
+	<aura:attribute name="showScheduleObButton" type="Boolean" default="false"/>
+    
+	<aura:attribute name="churnReasonOptions" type="List"/>
+    <aura:attribute name="showPrimaryChurnReason" type="Boolean" default="false"/>
+    <aura:attribute name="primaryChurnReasonValue" type="String"/>
+    
+    <div style="padding: 5px 50px 20px; margin-left:50px;">
+        <aura:if isTrue="{! v.isCpqRenewalAsIs}">
+            <aura:if isTrue="{! v.showRenewCloseLostModal}">
+                <div role="dialog" class="slds-modal slds-fade-in-open" style="border: 1px solid black;">
+                    <div class="slds-modal__container">
+                        <div class="slds-modal__header">
+                            <h2 class="slds-text-heading_medium slds-hyphenate">Confirm Renewal Opp Closure</h2>
+                        </div>
+                        <div class="slds-modal__content slds-p-around_medium">
+                            <p>Once marked as "Closed Lost," the account will be deactivated (Recurly Subscription) and products will be removed from the dashboard. Are you sure you want to proceed?</p>
+                        </div>
+                        <div class="slds-modal__footer">
+                            <lightning:button label="Yes" onclick="{!c.handleConfirmYes}" />
+                            <lightning:button label="No" onclick="{!c.handleConfirmNo}" />
+                        </div>
+                    </div>
+                </div>
+            </aura:if>
+        </aura:if>
+    </div>
+    
+   <aura:if isTrue="{!v.isLoader}">
+        <div class="loader">
+            <lightning:spinner alternativeText="Loading" size="large" />
+        </div>
+    </aura:if>
+    <div style="padding: 5px 50px 20px; margin-left:50px;">
+        
+        <!-- BIRD-87419 -->
+        <aura:if isTrue="{!v.showSALModal}">
+            <div role="dialog" class="slds-modal slds-fade-in-open ">
+                <div class="slds-modal__container">
+                    <!-- Modal Header -->
+                    <header class="slds-modal__header modal_header">
+                        <button class="slds-button slds-button_icon slds-modal__close" title="Close" onclick="{!c.closeSALModal}">
+                            <!-- Lightning Design System (SLDS) close icon -->
+                            <lightning:icon iconName="utility:close" size="small" alternativeText="Close" />
+                        </button>
+                        <h2 id="header43" class="slds-text-heading_medium">SAL Feedback Form</h2>
+                    </header>
+                    <!-- Modal Body -->
+                    <div class="slds-modal__content slds-p-around_medium modal_body">
+                        <!--<p>Choose an option:</p>-->
+                        <div>
+                            <lightning:recordEditForm aura:id="SALFeedbackForm" objectApiName="Opportunity" recordId="{!v.objCommonWrap.objOpp.Id}" onsubmit="{!c.submitSALFeedbackForm}" onsuccess="{!c.handleSALSuccess}">
+                                <lightning:messages />
+                                <div class="slds-p-around_small slds-text-align_left">
+                                    <div class="slds-p-bottom_small">1. Was discovery meeting attended by a person with a relevant role?</div>
+                                    <lightning:inputField aura:id="SALFeedbackFormField1" fieldName="Meeting_Attended_Person_Role__c" variant="label-hidden"/>
+                                </div>
+                                <!--<aura:if isTrue="{!v.objCommonWrap.objOpp.Opportunity_Sales_Segment__c!='Channel'}">
+                                    <div class="slds-p-around_small slds-text-align_left">
+                                        <div class="slds-p-bottom_small">2. Did the contact have a pain that Birdeye could solve?</div>
+                                        <lightning:inputField aura:id="SALFeedbackFormField2" fieldName="Pain_Birdeye_could_solve__c" variant="label-hidden"/>
+                                    </div>
+                                </aura:if>-->
+                                
+                                <!--<aura:if isTrue="{!v.objCommonWrap.objOpp.Opportunity_Sales_Segment__c=='Channel'}">
+                                    <div class="slds-p-around_small slds-text-align_left">
+                                        <aura:if isTrue="{!v.objCommonWrap.objOpp.Party__c=='MKTG'}">
+                                        	<div class="slds-p-bottom_small">2. Is there a critical event in the next 120 days that requires the partner to make a vendor decision?</div>
+                                        </aura:if>
+                                        <aura:if isTrue="{!v.objCommonWrap.objOpp.Party__c!='MKTG'}">
+                                            <div class="slds-p-bottom_small">2. Does the Channel partner manage at least 50+ locations, or 10 if there's a migration?</div>
+                                        </aura:if>
+                                        <lightning:inputField aura:id="SALFeedbackFormField3" fieldName="Partner_Manage_25_loc_10_for_Migrated__c" variant="label-hidden"/>
+                                    </div>
+                                </aura:if>-->
+                                <div class="slds-p-around_small slds-text-align_center">
+                                    <lightning:button class="slds-m-top_small" type="submit" label="Submit" />
+                                    <lightning:button class="slds-m-top_small" type="Cancel" label="Cancel" onclick = "{!c.closeSALModal}" />
+                                </div>
+                                
+                            </lightning:recordEditForm>
+                        </div>
+                    </div>
+                </div>
+            </div> 
+        </aura:if>
+        
+     <!--confirm dialog Reactivation Start-->
+    <div class="slds-m-around_xx-large">
+         
+        <aura:if isTrue="{!v.showReactivationDialog}">
+            <!--Modal Box Start-->
+            <div role="dialog" class="slds-modal slds-fade-in-open ">
+                <div class="slds-modal__container">
+                    <!--Modal Box Header Start-->
+                    <header class="slds-modal__header">
+                        <h1 class="slds-text-heading--medium"><b>Restore Account!!</b></h1>
+                    </header>
+                    <!--Modal Box Header End-->
+                     
+                    <!--Modal Box Content Start-->
+                    <div class="slds-modal__content slds-p-around--medium">
+                        <center>{!v.showReactivationDialogMsg}</center>
+                    </div>
+                    <!--Modal Box Content End-->
+                     
+                    <!--Modal Box Button Start-->
+                     <aura:if isTrue="{!v.showConfirmReactivationBtn}">    
+                    <footer class="slds-modal__footer">
+                        <lightning:button name='No' label='No' onclick='{!c.handleReactivationNo}'/>
+                        <lightning:button variant="brand" name='Yes' label='Yes' onclick='{!c.handleReactivationYes}'/>
+                    </footer>
+                    </aura:if>      
+                    <!--Modal Box Button End-->                         
+                </div>
+            </div>
+            <div class="slds-backdrop slds-backdrop--open"></div>            
+        </aura:if>
+    </div>
+    <!--Confirm dialog for Reactivation End-->
+       <aura:if isTrue="{!v.isContactModalScreen}">
+     <!--   <aura:if isTrue="{!or(v.isContactModalScreen, v.reShowDemoHeldComp, v.reShowDiscoHeldComp)}"> -->
+            
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    
+                    <h1 class="slds-text-heading--medium">
+                        <aura:if isTrue="{!v.currentStage=='Qualify'}">
+                            <aura:if isTrue="{!v.reShowDiscoHeldComp}">
+                                <b>Confirm if the Disco was held or not</b>
+                                <aura:set attribute="else">
+                                    <b>Who Attended the Discovery Meeting?</b>
+                                </aura:set>
+                            </aura:if>
+                            
+                        </aura:if>
+                    <!--    <aura:if isTrue="{!v.currentStage=='Align'}"> -->
+                        <!--aura:if isTrue="{!v.currentStage=='Discovery'}">
+                            <aura:if isTrue="{!v.reShowDemoHeldComp}">
+                                <b>Confirm if the Demo was held or not</b>
+                                <aura:set attribute="else">
+                                  <b>Please select all contacts who attended the demo.</b>
+                                </aura:set>
+                            </aura:if> 
+                        </aura:if-->
+                        
+                        <aura:if isTrue="{!or(v.currentStage=='Discovery',v.currentStage=='Align')}">
+                            <b>Demo: Contact Information.</b>
+                        </aura:if>
+                        
+                    </h1>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <c:Opportunity_Contacts aura:id="OppContactId" recordId="{!v.recordId}" stageName = "{!v.currentStage}" lostStage="{!v.lostStage}"/>
+                </div>
+                 <footer class="slds-modal__footer">
+                        <lightning:button variant="neutral" 
+                                          label="Cancel"
+                                          title="Cancel"
+                                          onclick="{!c.closeContactModel }"/>
+                     <lightning:button variant="brand" 
+                                          label="Save"
+                                          title="Save"
+                                          onclick="{!c.saveContactRows}"/>
+                 </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </aura:if>
+        
+     <aura:if isTrue="{!v.isLocationPayment}">
+         
+         
+         <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open slds-modal_small">
+             <div class="slds-modal__container" style="width: 95%;max-width: 95%;">
+                 <div class="slds-modal__header" style="display: flex;">
+                 </div>
+                 <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1" style="overflow-x: auto;">
+                     <c:LocationLevelBillingPayment aura:id="LocationLevelBillingId"  recordId="{!v.OpportunitId}" NoOfLocation="{!v.objCommonWrap.purchasedQTY}"/>
+                 </div>
+                 <footer class="slds-modal__footer">
+                     
+                     <div style="text-align: right;">
+                         
+                         <lightning:button variant="neutral"
+                                           label="Close"
+                                           title="Close"
+                                           onclick="{!c.locationPaymentClose}"/>
+                         
+                     </div>
+                     
+                 </footer>
+             </div>
+         </section>
+         <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+   </aura:if>
+        
+        <!--confirm dialog Start-->
+    <div class="slds-m-around_xx-large">
+         
+        <aura:if isTrue="{!v.confirmSQLScreen}">
+            <!--Modal Box Start-->
+            <div role="dialog" class="slds-modal slds-fade-in-open ">
+                <div class="slds-modal__container">
+                    <!--Modal Box Header Start-->
+                    <header class="slds-modal__header">
+                        <h1 class="slds-text-heading--medium"><b>Sales leadership Approval</b></h1>
+                    </header>
+                    <!--Modal Box Header End-->
+                     
+                    <!--Modal Box Content Start-->
+                    <div class="slds-modal__content slds-p-around--medium">
+                        <center><b>Clicking this button will submit this opportunity to the Sales leadership for a review of ‘RoI: Quantified Cost of Pain’ and ‘RoI: Budget’ fields.</b><br></br>
+                            <b>Are you sure you have correctly captured the details for these fields?</b>
+                        </center>
+                    </div>
+                    <!--Modal Box Content End-->
+                     
+                    <!--Modal Box Button Start-->
+                    <footer class="slds-modal__footer">
+                        <lightning:button name='Back to editing' label='Back to editing' onclick='{!c.cancelSQLApproval}'/>
+                        <lightning:button variant="brand" name='Yes' label='Yes' onclick='{!c.SALVPApproval}'/>
+                    </footer>
+     
+                    <!--Modal Box Button End-->                         
+                </div>
+            </div>
+            <div class="slds-backdrop slds-backdrop--open"></div>            
+        </aura:if>
+    </div>
+    <!--Confirm dialog End-->
+        
+    <!--confirm dialog Start-->
+    <div class="slds-m-around_xx-large">
+         
+        <aura:if isTrue="{!v.showConfirmDialog}">
+            <!--Modal Box Start-->
+            <div role="dialog" class="slds-modal slds-fade-in-open ">
+                <div class="slds-modal__container">
+                    <!--Modal Box Header Start-->
+                    <header class="slds-modal__header">
+                        <h1 class="slds-text-heading--medium"><b>Submit for Approval</b></h1>
+                    </header>
+                    <!--Modal Box Header End-->
+                     
+                    <!--Modal Box Content Start-->
+                    <div class="slds-modal__content slds-p-around--medium">
+                        <center>{!v.showConfirmDialogMsg}</center>
+                    </div>
+                    <!--Modal Box Content End-->
+                     
+                    <!--Modal Box Button Start-->
+                     <aura:if isTrue="{!v.showConfirmDialogBtn}">    
+                    <footer class="slds-modal__footer">
+                        <lightning:button name='No' label='No' onclick='{!c.handleConfirmDialogNo}'/>
+                        <lightning:button variant="brand" name='Yes' label='Yes' onclick='{!c.handleConfirmDialogYes}'/>
+                    </footer>
+                    </aura:if>      
+                    <!--Modal Box Button End-->                         
+                </div>
+            </div>
+            <div class="slds-backdrop slds-backdrop--open"></div>            
+        </aura:if>
+    </div>
+    <!--Confirm dialog End-->
+        
+         <!--confirm dialog Start-->
+    <div class="slds-m-around_xx-large">
+         
+        <aura:if isTrue="{!v.showConfirmConversion}">
+            <!--Modal Box Start-->
+            <div role="dialog" class="slds-modal slds-fade-in-open ">
+                <div class="slds-modal__container">
+                    <!--Modal Box Header Start-->
+                    <header class="slds-modal__header">
+                        <h1 class="slds-text-heading--medium"><b>Do you want to convert business to Multi-location?</b></h1>
+                    </header>
+                    <!--Modal Box Header End-->
+                     
+                    <!--<div class="slds-modal__content slds-p-around-medium">
+                        <center>{!v.showConfirmDialogConversionMsg}</center>
+                    </div>-->
+                     
+                    <!--Modal Box Button Start-->
+                     <aura:if isTrue="{!v.showConfirmConversionBtn}">    
+                    <footer class="slds-modal__footer">
+                        <lightning:button name='No' label='No' onclick='{!c.handleConfirmConversionNo}'/>
+                        <lightning:button variant="brand" name='Yes' label='Yes' onclick='{!c.handleConfirmConversionYes}'/>
+                    </footer>
+                    </aura:if>      
+                    <!--Modal Box Button End-->                         
+                </div>
+            </div>
+            <div class="slds-backdrop slds-backdrop--open"></div>            
+        </aura:if>
+    </div>
+    <!--Confirm dialog End-->
+        
+        <div style="text-align: center;display: flex;align-items: center;justify-content: center; margin-top:-3%">
+            <center>   
+                <lightning:layout >
+                    <lightning:layoutItem padding="around-small">
+                        <aura:if isTrue="{!v.showReOpenButton}">
+                            <lightning:button variant="brand" name="Re Open Opportunity" label="Re Open Opportunity" onclick='{!c.openModal}'/>
+                        </aura:if>
+                    </lightning:layoutItem>
+                     
+                    
+                    <aura:if isTrue="{!v.isModalOpenForReOpenOpp}">
+                        
+                        
+        
+                        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                            <div class="slds-modal__container" style="max-width: 40rem;">
+                                 <header class="slds-modal__header">
+                                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Confirmation</h2>
+                                </header>
+                                <aura:if isTrue="{!v.showSpinner}">        
+                                    <lightning:spinner alternativeText="Loading" size="small" />
+                                    <aura:set attribute="else">
+                                        <!--Modal/Popup Box Body Starts here-->
+                                 <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                                        
+                                 <!--   <p>
+                                        <b>
+                                            Do you wish to Re open Opportunity?
+                                        </b>
+                                    </p>-->
+                                    <div class = "slds-text-align_left">
+                                       <b> 
+                                            Do you want to reopen this opportunity?
+                                        </b>
+                                    </div>
+                                  <!--  <p>
+                                        <b>
+                                            Opportunity will be moved to : {!v.prevStage}
+                                        </b>
+                                    </p> -->
+                                    <div class = "slds-text-align_left">
+                                        <b>
+                                            If yes, the opportunity will be moved to stage: {!v.prevStage}
+                                       </b>
+                                    </div>
+                                    <div class = "slds-text-align_left">
+                                        <b>
+                                            Please update the close date and click 'Confirm' if you wish to reopen this opportunity.
+                                        </b>
+                                        <div class="slds-size_1-of-2">
+                                            <lightning:input type="date" name="closedate" label="Close Date"  value="{!v.closeDate}" variant="label-inline"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--Modal/Popup Box Footer Starts here-->
+                                <footer class="slds-modal__footer">
+                                    
+                                    <lightning:button variant="neutral"
+                                                      label="Cancel"
+                                                      title="Cancel"
+                                                      onclick="{!c.closeModal}"/>
+                                    
+                                    <lightning:button variant="brand"
+                                                      label="Confirm"
+                                                      title="Confirm"
+                                                      onclick="{!c.reOpenOpp}"/>
+                                    
+                                </footer>
+                                    </aura:set>
+                                </aura:if>
+                                
+                            </div>
+                        </section>
+                        <div class="slds-backdrop slds-backdrop_open"></div>
+                    </aura:if>                    
+                    <aura:if isTrue="{!v.viewSalesVPApproval}">
+                        <!--<section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                            <div class="slds-modal__container" style="max-width: 80rem;width: 80%;overflow: auto;height: 70%;">
+                                <div class="sldshelper">
+                                    <header class="slds-modal__header" style="display: flex;">
+                                        <div style="width: 50%;text-align: left;"><h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">SAL Approval Form For Sales VP</h2></div>
+                                        
+                                        <div style="width: 50%;text-align: right;">
+                                            <lightning:button variant="brand"
+                                                              label="Save"
+                                                              title="Save"
+                                                              onclick="{!c.SALVPApprovalResponse}" disabled="{!v.isvaliduser==false}"/>
+                                            <lightning:button variant="neutral"
+                                                              label="Cancel"
+                                                              title="Cancel"
+                                                              onclick="{!c.closeSalesVPApproval}"/>
+                                            
+                                        </div>
+                                        
+                                    </header>
+                                </div>
+                                <div class="svpoverlay">
+                                	<c:SALVPApprovalForm aura:id="OppSALVPFormId" isvaliduser="{!v.isvaliduser}" recordId="{!v.OpportunitId}"/>
+                                </div>
+                            </div>
+                        </section>
+                        <div class="slds-backdrop slds-backdrop_open"></div>-->
+                        
+                        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open slds-modal_small">
+                            <div class="slds-modal__container" style="width: 80%;max-width: 80%;">
+                                <div class="slds-modal__header" style="display: flex;">
+								 
+                                    <!--div style="width: 50%;text-align: right;">
+                                        <lightning:button variant="brand"
+                                                          label="Save"
+                                                          title="Save"
+                                                          onclick="{!c.SALVPApprovalResponse}" disabled="{!v.isvaliduser==false}"/>
+                                        <lightning:button variant="neutral"
+                                                          label="Cancel"
+                                                          title="Cancel"
+                                                          onclick="{!c.closeSalesVPApproval}"/>
+                                        
+                                    </div-->
+                                </div>
+                                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1" style="overflow-x: auto;">
+                                    <c:SALVPApprovalForm aura:id="OppSALVPFormId" isvaliduser="{!v.isvaliduser}" recordId="{!v.OpportunitId}"/>
+                                </div>
+                                <footer class="slds-modal__footer">
+                                    
+                                     <div style="text-align: right;">
+                                         <lightning:button variant="brand"
+                                                           label="Save"
+                                                           title="Save"
+                                                           onclick="{!c.SALVPApprovalResponse}" disabled="{!v.isvaliduser==false}"/>
+                                         <lightning:button variant="neutral"
+                                                           label="Cancel"
+                                                           title="Cancel"
+                                                           onclick="{!c.closeSalesVPApproval}"/>
+                                         
+                                    </div>
+                                    
+                                </footer>
+                            </div>
+                        </section>
+                        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+                    </aura:if>
+                    
+                    <aura:if isTrue="{!and(v.isCreateBusiness,v.hasEditAccess)}">
+                        <aura:if isTrue="{!or(empty(v.objCommonWrap.objOpp.Docusign_Status__c),or(equals(v.objCommonWrap.objOpp.Docusign_Status__c, 'Voided'), equals(v.objCommonWrap.objOpp.Docusign_Status__c, 'Declined')))}">
+                            <aura:if isTrue="{!v.ShowhideonStage}">
+                                <aura:if isTrue="{!!equals(v.recordTypeName,'Channel')}">
+                                    <lightning:layoutItem padding="around-small">
+                                        <aura:if isTrue="{!v.isNewBusiness}">
+                                            <aura:if isTrue="{!v.objCommonWrap.objOpp.Opportunity_Sales_Segment__c=='Small Business'}">
+                                                <lightning:button title="Create Business" variant="brand" 
+                                                                  label="Create Business"
+                                                                  onclick="{!c.showModal}"/>
+                                            </aura:if>
+                                            <aura:if isTrue="{!v.objCommonWrap.objOpp.Opportunity_Sales_Segment__c!='Small Business'}">
+                                                <lightning:button title="0. Create Business" variant="brand" 
+                                                                  label="0. Create Business"
+                                                                  onclick="{!c.showModal}"/>
+                                            </aura:if>
+                                            <aura:set attribute="else">
+                                                <!-- <aura:if isTrue="{!and(equals(v.objCommonWrap.objOpp.Account_Business_Type__c, 'Single Location'),(!v.objCommonWrap.objOpp.Require_Approval__c))}">-->
+                                                
+                                                <aura:if isTrue="{!equals(v.objCommonWrap.objOpp.Account_Business_Type__c, 'Single Location')}">
+                                                    
+                                                    <lightning:button variant="brand" title="Convert to Multi-Location"
+                                                                      label="Convert to Multi-Location"
+                                                                      onclick="{!c.convertoMultiLoca}"/>
+                                                </aura:if>
+                                            </aura:set>
+                                            
+                                        </aura:if> 
+                                    </lightning:layoutItem>
+                                </aura:if>
+                                <aura:if isTrue="{!and(v.ShowResellerBusiness,equals(v.recordTypeName,'Channel'))}">
+                                    <div class="slds-p-around_small">
+                                        <lightning:button variant="brand" 
+                                                          label="0. Create Business (Reseller)"
+                                                          onclick="{!c.showModal}"/>
+                                    </div>
+                                </aura:if>
+                                
+                            </aura:if>
+                        </aura:if>
+                    </aura:if>
+                    
+                    <!--<aura:if isTrue="{!and(equals(v.markcurrentStage,'Discovery'),equals(v.currentStage,'Discovery'))}">-->
+                    <aura:if isTrue="{!v.currentStage=='Qualify'}">
+                    <!--<aura:if isTrue="{!v.markcurrentStage=='Discovery'}">-->
+                        <lightning:layoutItem padding="around-small">
+                            <aura:if isTrue="{!v.objCommonWrap.objOpp.Opportunity_Sales_Segment__c=='Small Business'}">
+                                <lightning:button variant="brand" 
+                                              label="Discovery Started"
+                                              title="Discovery Started"
+                                              onclick="{!c.discoHeldAction}"/>
+                            </aura:if>
+                            
+                            <!--BIRD-142864-->
+                            <!--<aura:if isTrue="{!v.objCommonWrap.objOpp.Opportunity_Sales_Segment__c!='Small Business'}">-->
+                            <aura:if isTrue="{!and(v.objCommonWrap.objOpp.Opportunity_Sales_Segment__c!='Small Business', or(v.objCommonWrap.objOpp.Type!='Existing Business', or(v.objCommonWrap.objOpp.Upsell_Type__c=='Upsell Product', v.objCommonWrap.objOpp.Upsell_Type__c=='Upsell Multiple')))}">
+                                <aura:if isTrue="{!and(v.objCommonWrap.objOpp.Type=='Existing Business',v.objCommonWrap.objOpp.Opportunity_Sales_Segment__c!='Small Business')}">
+                                	<lightning:button variant="brand" 
+                                                  label="Discovery Started"
+                                                  title="Discovery Started"
+                                                  onclick="{!c.discoHeldAction}"/>
+                                    <aura:set attribute="else">
+                                        <lightning:button variant="brand" 
+                                                  label="1. Discovery Started"
+                                                  title="1. Discovery Started"
+                                                  onclick="{!c.discoHeldAction}"/>
+                                    </aura:set>
+                                </aura:if>
+                            </aura:if>
+                            
+                        </lightning:layoutItem>
+                    </aura:if>
+                    
+                    
+                    
+                    <!--aura:if isTrue="{!and(equals(v.markcurrentStage,'Align'),equals(v.currentStage,'Align'))}"-->
+                    <!--<aura:if isTrue="{!v.markcurrentStage=='Align'}">-->
+                    <aura:if isTrue="{!v.currentStage=='Discovery'}">
+                        <aura:if isTrue="{!and(!or(v.objCommonWrap.objOpp.Opportunity_Sales_Segment__c=='Small Business',v.objCommonWrap.objOpp.Opportunity_Sales_Segment__c=='Mid Market'),v.objCommonWrap.objOpp.Type=='New Business')}">
+                            <!-- BIRD-87419 -->
+                            <aura:if isTrue="{! and(v.objCommonWrap.objOpp.Type=='New Business', !or(equals(v.opportunitySalesSegment,'Small Business'), equals(v.opportunitySalesSegment,'Mid Market')))}">
+                                
+                                <lightning:layoutItem padding="around-small">
+                                    <lightning:button variant="brand" 
+                                                      label="1. Verify SAL"
+                                                      title="1. Verify SAL"
+                                                      onclick="{!c.salVerification}"
+                                                      disabled="{!and(v.objCommonWrap.objOpp.SAL_Verification_Status__c != null)}"/>
+                                </lightning:layoutItem>
+                            </aura:if>
+                            
+                            <aura:if isTrue="{!!or(v.objCommonWrap.objOpp.Sales_VP_SAL_Approval_Status__c=='In Progress',v.objCommonWrap.objOpp.Sales_VP_SAL_Approval_Status__c=='Approved')}">
+                                <lightning:layoutItem padding="around-small">
+                                    <lightning:button variant="brand" 
+                                                      label="2. Submit for Discovery Complete Approval"
+                                                      title="2. Submit for Discovery Complete Approval"
+                                                      onclick="{!c.SALVPApproval}"
+                                                      disabled="{!v.isDisabledBtn}"/>
+                                </lightning:layoutItem>
+                            </aura:if>
+                            
+                            <aura:if isTrue="{!v.objCommonWrap.objOpp.Sales_VP_SAL_Approval_Status__c!=null}">
+                                <lightning:layoutItem padding="around-small">
+                                    <lightning:button variant="brand" 
+                                                      label="View Discovery Complete Approval"
+                                                      title="View Discovery Complete Approval"
+                                                      onclick="{!c.ViewSALVPApproval}"/>
+                                </lightning:layoutItem>
+                            </aura:if>
+                            
+                            <lightning:layoutItem padding="around-small">
+                                <lightning:button variant="brand" 
+                                                  label="3. Demo Started"
+                                                  title="3. Demo Started"
+                                                  onclick="{!c.demoHeldAction}"
+                                                  disabled="{!and(or(v.objCommonWrap.objOpp.Sales_VP_SAL_Approval_Status__c!='Approved',v.objCommonWrap.objOpp.SQL_Exception_Approval_Status__c=='In Progress'),v.objCommonWrap.objOpp.Opportunity_Sales_Segment__c != 'Small Business')}"/>
+                            </lightning:layoutItem>
+                            
+                            <!--aura:if isTrue="{!v.objCommonWrap.objOpp.Demo_Call_Count__c=='Demo Done'}">
+                                <lightning:layoutItem padding="around-small">
+                                    <lightning:button variant="brand"
+                                                  label="Exception Approval for Moving to Align"
+                                                  title="Select this button to request Head of Sales SQL Approval for single threaded opportunity."
+                                                  onclick="{!c.demoApprovalAction}"
+                                                  disabled="{!and(or(v.objCommonWrap.objOpp.Sales_VP_SAL_Approval_Status__c!='Approved',or(v.objCommonWrap.objOpp.SQL_Exception_Approval_Status__c=='In Progress',v.objCommonWrap.objOpp.SQL_Exception_Approval_Status__c=='Approved')),v.objCommonWrap.objOpp.Opportunity_Sales_Segment__c != 'Small Business')}"/>
+                                </lightning:layoutItem>
+                            </aura:if-->
+                            <aura:set attribute="else">
+                                <!-- BIRD-87419 -->
+                                <aura:if isTrue="{! and(v.objCommonWrap.objOpp.Type=='New Business', !Or(or(equals(v.opportunitySalesSegment,'Small Business'),equals(v.opportunitySalesSegment,'Mid Market')), equals(v.opportunitySalesSegment,'Channel')))}">
+                                    <lightning:layoutItem padding="around-small">
+                                        <lightning:button variant="brand" 
+                                                          label="1. Verify SAL"
+                                                          title="1. Verify SAL"
+                                                          onclick="{!c.salVerification}"/>
+                                    </lightning:layoutItem>
+                                </aura:if>
+                                <lightning:layoutItem padding="around-small">
+                                    <aura:if isTrue="{!or(v.objCommonWrap.objOpp.Opportunity_Sales_Segment__c=='Small Business',v.objCommonWrap.objOpp.Opportunity_Sales_Segment__c=='Mid Market')}">
+                                        <lightning:button variant="brand" 
+                                                          label="Demo Started"
+                                                          title="Demo Started"
+                                                          onclick="{!c.demoHeldAction}"
+                                                          />
+                                    </aura:if>
+                                    
+                                    <!--BIRD-142864-->
+                                    <!--<aura:if isTrue="{!v.objCommonWrap.objOpp.Opportunity_Sales_Segment__c!='Small Business'}">-->
+                                    <aura:if isTrue="{!and(!or(v.objCommonWrap.objOpp.Opportunity_Sales_Segment__c=='Small Business',v.objCommonWrap.objOpp.Opportunity_Sales_Segment__c=='Mid Market'), or(v.objCommonWrap.objOpp.Type!='Existing Business', or(v.objCommonWrap.objOpp.Upsell_Type__c=='Upsell Product', v.objCommonWrap.objOpp.Upsell_Type__c=='Upsell Multiple')))}">
+                                        <aura:if isTrue="{!and(v.objCommonWrap.objOpp.Type=='Existing Business',v.objCommonWrap.objOpp.Opportunity_Sales_Segment__c!='Small Business')}">
+                                        	<lightning:button variant="brand" 
+                                                          label="Demo Started"
+                                                          title="Demo Started"
+                                                          onclick="{!c.demoHeldAction}"
+                                                          />
+                                            <aura:set attribute="else">
+                                                <lightning:button variant="brand" 
+                                                          label="2. Demo Started"
+                                                          title="2. Demo Started"
+                                                          onclick="{!c.demoHeldAction}"
+                                                          />
+                                            </aura:set>
+                                        </aura:if>
+                                        
+                                    </aura:if>
+                                </lightning:layoutItem>
+                            </aura:set>
+                        </aura:if>
+                        
+                    </aura:if>
+                    
+                    <aura:if isTrue="{!and(v.currentStage=='Align',v.objCommonWrap.objOpp.Lead_Campaign__c!='tradeshow')}">
+                        <aura:if isTrue="{!and(!or(v.objCommonWrap.objOpp.Opportunity_Sales_Segment__c=='Small Business',v.objCommonWrap.objOpp.Opportunity_Sales_Segment__c=='Mid Market'),v.objCommonWrap.objOpp.Type=='New Business')}">
+                            <lightning:layoutItem padding="around-small">
+                                <lightning:button variant="brand" 
+                                                  label="1. Demo Started"
+                                                  title="1. Demo Started"
+                                                  onclick="{!c.demoHeldAction}"
+                                                  disabled="{!and(or(v.objCommonWrap.objOpp.SQL_VP_Approval_Status__c!='Approved',v.objCommonWrap.objOpp.SQL_Exception_Approval_Status__c=='In Progress'),!or(v.objCommonWrap.objOpp.Opportunity_Sales_Segment__c == 'Small Business',v.objCommonWrap.objOpp.Opportunity_Sales_Segment__c=='Mid Market'))}"/>
+                            </lightning:layoutItem>
+                            <lightning:layoutItem padding="around-small">
+                                <lightning:button variant="brand"
+                                                  label="2. Multi-threading Exception Approval"
+                                                  title="Select this button to request Head of Sales SQL Approval for single threaded opportunity."
+                                                  onclick="{!c.demoApprovalAction}"
+                                                  disabled="{!and(or(v.objCommonWrap.objOpp.SQL_VP_Approval_Status__c!='Approved',or(v.objCommonWrap.objOpp.SQL_Exception_Approval_Status__c=='In Progress',v.objCommonWrap.objOpp.SQL_Exception_Approval_Status__c=='Approved')),!or(v.objCommonWrap.objOpp.Opportunity_Sales_Segment__c == 'Small Business',v.objCommonWrap.objOpp.Opportunity_Sales_Segment__c=='Mid Market'))}"/>
+                            </lightning:layoutItem>
+                            
+                            <aura:if isTrue="{!!or(v.objCommonWrap.objOpp.SQL_VP_Approval_Status__c=='In Progress',v.objCommonWrap.objOpp.SQL_VP_Approval_Status__c=='Approved')}">
+                                <lightning:layoutItem padding="around-small">
+                                    <lightning:button variant="brand" 
+                                                      label="3. Submit for Align Complete Approval"
+                                                      title="3. Submit for Align Complete Approval"
+                                                      onclick="{!c.SQLVPApproval}"
+                                                      disabled="{!v.isDisabledBtn}"/>
+                                </lightning:layoutItem>
+                            </aura:if>
+                            
+                            <aura:if isTrue="{!v.objCommonWrap.objOpp.SQL_VP_Approval_Status__c!=null}">
+                                <lightning:layoutItem padding="around-small">
+                                    <lightning:button variant="brand" 
+                                                      label="View Align Complete Approval"
+                                                      title="View Align Complete Approval"
+                                                      onclick="{!c.ViewSALVPApproval}"/>
+                                </lightning:layoutItem>
+                            </aura:if>
+                        </aura:if>
+                    </aura:if>
+                    
+                    <aura:if isTrue="{!and(v.isCreateBusiness,v.hasEditAccess)}">
+                        <aura:if isTrue="{!or(empty(v.objCommonWrap.objOpp.Docusign_Status__c),or(equals(v.objCommonWrap.objOpp.Docusign_Status__c, 'Voided'), equals(v.objCommonWrap.objOpp.Docusign_Status__c, 'Declined')))}">
+                            <!-- Displaying Select/Modify Product Buttons, only when business is created into the system --> 
+                            <aura:if isTrue="{!!empty(v.objCommonWrap.objAcc.AccountNumber)}">
+                            </aura:if>
+                            
+                            <!-- BIRDEYE-XXXXXX - SMB Streamlining Changes-->
+                            <aura:if isTrue="{!and(or(v.showGenerateDoc,v.showProposalOnAcceptance),(equals(v.markcurrentStage,'Acceptance') || equals(v.markcurrentStage,'Negotiate') || (equals(v.selectedfieldSet,'Direct_SMB_Align') &amp;&amp; equals(v.markcurrentStage,'Align') &amp;&amp; equals(v.objCommonWrap.objOpp.RecordType.Name,'Direct - Small Business'))))}">
+                            
+                             <!--<aura:if isTrue="{!and(or(v.showGenerateDoc,v.showProposalOnAcceptance),or(equals(v.markcurrentStage,'Acceptance'),equals(v.markcurrentStage,'Negotiate')))}">-->
+                            <!--<aura:if isTrue="{!or(v.showGenerateDoc,v.showProposalOnAcceptance)}">-->  
+                            <!--<aura:if isTrue="{!or(and(!or(equals(v.ApprovalStatus, 'Approved'),equals(v.ApprovalStatus,'In Progress')),or(v.objCommonWrap.objOpp.Require_Approval__c,!empty(v.objCommonWrap.objOpp.Special_Terms__c))),and(!or(equals(v.ApprovalStatus, 'Approved'),equals(v.ApprovalStatus,'In Progress')),!v.objCommonWrap.objOpp.Renewal_Term_Approval__c))}">   -->
+                           <!--BIRDEYE-91120 -Prevent Partner deals with less than 70% locations-->
+                           <!--aura:if  isTrue="{!and(!or(equals(v.ApprovalStatus, 'Approved'),equals(v.ApprovalStatus,'In Progress')),or(or(v.objCommonWrap.objOpp.Require_Approval__c,v.objCommonWrap.objOpp.Prevent_Partner_Approval__c),v.objCommonWrap.objOpp.Renewal_Term_Approval__c))}"-->   
+                                
+                                <!--aura:if  isTrue="{!and(!or(equals(v.ApprovalStatus, 'Approved'),equals(v.ApprovalStatus,'In Progress')),or(or(or(v.objCommonWrap.objOpp.Require_Approval__c,!empty(v.objCommonWrap.objOpp.Special_Terms__c)),or(v.objCommonWrap.objOpp.Renewal_Term_Approval__c,v.showIndustryApproval)),v.objCommonWrap.objOpp.Prevent_Partner_Approval__c))}"-->
+                            </aura:if>
+                        </aura:if>
+                    </aura:if>
+                    
+                   <aura:if isTrue="{!v.smbSelfServeOpp !=True}">
+                        
+                        <aura:if isTrue="{!and(and(equals(v.markcurrentStage,'Finalize'),v.showPaymentAction), OR (equals(v.objCommonWrap.objOpp.Docusign_Status__c, 'Completed'),equals(v.objCommonWrap.objOpp.Docusign_Status__c, 'Pilot Completed')))}">
+                       
+                          <aura:if isTrue="{!!or(equals(v.objCommonWrap.objOpp.Payment_Status__c, 'Paid'),equals(v.objCommonWrap.objOpp.Payment_Status__c, 'Paid Pilot'))}">
+                            
+                            <!--<aura:if isTrue="{!!equals(v.objCommonWrap.objOpp.Upsell_Type__c, 'Product Swap')}">-->
+                                
+                                <!--BIRDEYE-100480 -SFDC:Automate a way to send payment link to clients-->
+                            <!--<aura:if isTrue="{!and (equals(v.objCommonWrap.objOpp.Account_Segment__c, 'Small Business'), and(equals(v.objCommonWrap.objOpp.Free_Months_Included__c,'No') , (and(or(equals(v.objCommonWrap.objOpp.Payment_Mode__c, 'Credit Card'),equals(v.objCommonWrap.objOpp.Payment_Mode__c, 'ACH')),or(equals(v.objCommonWrap.objOpp.Type, 'New Business'),and(equals(v.objCommonWrap.objOpp.Type, 'New Business'),equals(v.objCommonWrap.objOpp.Upsell_Type__c,'Reactivation')))))))}"> part changes condition added #BIRDEYE-113448-->
+                         <aura:if isTrue="{!and(and(equals(v.objCommonWrap.objOpp.Account.Birdeye_Entity__c,'Birdeye UK'),equals(v.objCommonWrap.objOpp.Type, 'New Business')), (and (!equals(v.objCommonWrap.objOpp.Payment_Mode__c,'Manual Invoice'),!equals(v.objCommonWrap.objOpp.Account_Segment__c, 'Channel'))))}">	
+  
+                            <!--<aura:if isTrue="{!v.today >= v.objCommonWrap.objOpp.Paid_Period_Start_Date__c}">--> 
+                            <!--    <aura:if isTrue="{!v.objCommonWrap.objOpp.Manual_Contract__c==false}"> -->
+                                    <lightning:layoutItem padding="around-small">
+                                        <lightning:button variant="brand" 
+                                                          label="Send Payment Link"
+                                                          title="Send Payment Link"
+                                                          onclick="{!c.opencontactforpayment}"
+                                                          disabled="{!v.DisablepaymentLink}" 
+                                                          />
+                                    </lightning:layoutItem>
+                               <!-- 	</aura:if>-->
+                                <!--</aura:if>-->
+                            </aura:if>
+                            
+                            <!--Payment Link for Birdeye UK-->
+                            <!--<aura:if isTrue="{!and(equals(v.objCommonWrap.objOpp.Account.Birdeye_Entity__c,'Birdeye UK'),equals(v.objCommonWrap.objOpp.Type, 'New Business'))}">-->
+                    <!--    <aura:if isTrue="{!and(and(equals(v.objCommonWrap.objOpp.Account.Birdeye_Entity__c,'Birdeye UK'),equals(v.objCommonWrap.objOpp.Type, 'New Business')), and(!equals(v.objCommonWrap.objOpp.Payment_Mode__c,'Manual Invoice'),!equals(v.objCommonWrap.objOpp.Account_Segment__c, 'Channel')))}">	         
+	
+                                <lightning:layoutItem padding="around-small">
+                                    <lightning:button variant="brand" 
+                                                      label="Send Payment Link"
+                                                      title="Send Payment Link"
+                                                      onclick="{!c.opencontactforpayment}"
+                                                      disabled="{!v.DisablepaymentLink}" 
+                                                      />
+                                </lightning:layoutItem>
+                            
+                            </aura:if> -->
+                            
+                            <!--    <aura:if isTrue="{!!and(equals(v.objCommonWrap.objOpp.Account.Birdeye_Entity__c,'Birdeye UK'), equals(v.objCommonWrap.objOpp.Type, 'New Business'), (equals(v.objCommonWrap.objOpp.Payment_Mode__c,'Credit Card') ||  equals(v.objCommonWrap.objOpp.Payment_Mode__c,'ACH')))}"> -->
+                             <!--  	<aura:if isTrue="{!!and(and(equals(v.objCommonWrap.objOpp.Account.Birdeye_Entity__c,'Birdeye UK'), equals(v.objCommonWrap.objOpp.Type, 'New Business')) , or(equals(v.objCommonWrap.objOpp.Payment_Mode__c,'Credit Card'), equals(v.objCommonWrap.objOpp.Payment_Mode__c,'ACH')) )}"> -->
+                 <aura:if isTrue="{!!and(and(equals(v.objCommonWrap.objOpp.Account.Birdeye_Entity__c,'Birdeye UK'), and (equals(v.objCommonWrap.objOpp.Type, 'New Business'), !equals(v.objCommonWrap.objOpp.Account_Segment__c, 'Channel'))) , or(or(equals(v.objCommonWrap.objOpp.Payment_Mode__c,'Credit Card'), equals(v.objCommonWrap.objOpp.Payment_Mode__c,'BACS')), equals(v.objCommonWrap.objOpp.Payment_Mode__c,'ACH')) )}">
+            
+			    <aura:if isTrue="{!v.objCommonWrap.objOpp.Payment_Status__c !='In progress'}">
+                                   <!--<aura:if isTrue="{!v.objCommonWrap.objOpp.Manual_Contract__c==false}"> -->
+                                        <aura:if isTrue="{!!v.hideMakePayment}">
+                                           <lightning:layoutItem padding="around-small">
+                                                <lightning:button variant="brand" 
+                                                                  label="Make Payment"
+                                                                  title="Make Payment"
+                                                                  onclick="{!c.sendForRecurly}"/>
+                                            </lightning:layoutItem>
+                                    		</aura:if>
+                                        <!--	</aura:if> -->
+                                    </aura:if>
+                                </aura:if>
+                                <aura:if isTrue="{!and(and(equals(v.objCommonWrap.objOpp.Type, 'New Business'),v.objCommonWrap.purchasedQTY>1), !or(equals(v.objCommonWrap.objOpp.Account_Segment__c, 'Channel'),equals(v.objCommonWrap.objOpp.Account_Segment__c, 'Small Business')))}">
+                                    <lightning:layoutItem padding="around-small">
+                                        <lightning:button variant="brand" 
+                                                          label="Location Level Payment"
+                                                          title="Location Level Payment"
+                                                          onclick="{!c.locationPayment}"/>
+                                    </lightning:layoutItem>
+                                </aura:if>
+                            <!--</aura:if>-->
+                            
+                        </aura:if> 
+                        <!--<aura:if isTrue="{!and(!equals(v.objCommonWrap.objOpp.Type, 'Renewal'),and(equals(v.objCommonWrap.objOpp.Payment_Status__c, 'Paid'),empty(v.objCommonWrap.objOpp.Onboard_Status__c)))}">-->
+                        
+                        <!-- Showing Schedule onboard button for renewal new change for channel-->
+                        <!--<aura:if isTrue="{!and(and(equals(v.objCommonWrap.objOpp.Type, 'Renewal'),(equals(v.objCommonWrap.objOpp.Account_Segment__c,'Channel'))),and(equals(v.objCommonWrap.objOpp.Payment_Status__c, 'Paid'),empty(v.objCommonWrap.objOpp.Onboard_Status__c)))}">-->
+                        
+      <!--<aura:if isTrue="{!or(and(and(equals(v.objCommonWrap.objOpp.Type, 'Renewal'),(equals(v.objCommonWrap.objOpp.Account_Segment__c,'Channel'))),and(equals(v.objCommonWrap.objOpp.Payment_Status__c, 'Paid'),empty(v.objCommonWrap.objOpp.Onboard_Status__c))),and(!equals(v.objCommonWrap.objOpp.Type, 'Renewal'),and(equals(v.objCommonWrap.objOpp.Payment_Status__c, 'Paid'),empty(v.objCommonWrap.objOpp.Onboard_Status__c))))}">-->
+                            <aura:if isTrue="{!or(and(and(equals(v.objCommonWrap.objOpp.Type, 'Renewal'),(equals(v.objCommonWrap.objOpp.Account_Segment__c,'Channel'))),and( (v.objCommonWrap.objOpp.Payment_Status__c =='Paid' || v.objCommonWrap.objOpp.Payment_Status__c =='In progress' || v.objCommonWrap.objOpp.Payment_Status__c =='Paid Pilot' ),empty(v.objCommonWrap.objOpp.Onboard_Status__c))),and(!equals(v.objCommonWrap.objOpp.Type, 'Renewal'),and((v.objCommonWrap.objOpp.Payment_Status__c =='Paid' || v.objCommonWrap.objOpp.Payment_Status__c =='In progress' || v.objCommonWrap.objOpp.Payment_Status__c =='Paid Pilot' ),empty(v.objCommonWrap.objOpp.Onboard_Status__c))))}">
+                             <!--<aura:if isTrue="{!and(equals(v.objCommonWrap.objOpp.Payment_Status__c, 'Paid'),empty(v.objCommonWrap.objOpp.Onboard_Status__c))}">-->
+                            <aura:if isTrue="{!!equals(v.objCommonWrap.objOpp.Upsell_Type__c, 'Product Swap')}">
+                                <lightning:layoutItem padding="around-small">
+                                    <lightning:button variant="brand" 
+                                                      label="Schedule Onboard"
+                                                      title="Schedule Onboard"
+                                                      onclick="{!c.scheduleOnboard}"/>
+                                </lightning:layoutItem>
+                            </aura:if>
+                        </aura:if>
+                       </aura:if>
+                    </aura:if>
+                    
+                    <!-- BIRD-151927 - Start --> 
+                    <aura:if isTrue="{!equals(v.smbSelfServeUSOpp,True)}">
+                        <aura:if isTrue="{!equals(v.showScheduleObButton,True)}">                         
+                            <lightning:layoutItem padding="around-small">
+                                <lightning:button variant="brand" 
+                                                  label="Schedule Onboard"
+                                                  title="Schedule Onboard"
+                                                  onclick="{!c.scheduleOnboard}"/>
+                            </lightning:layoutItem>
+                        </aura:if>
+                    </aura:if>
+                    <!-- BIRD-151927 - End -->
+                    
+                    
+                    <!--<aura:if  isTrue="{!and(equals(v.smbSelfServeOpp,True),equals(v.markcurrentStage,'Finalize'))}">-->
+                        <aura:if  isTrue="{!and(equals(v.smbSelfServeOpp,True),or(equals(v.markcurrentStage,'Finalize'),equals(v.markcurrentStage,'Closed Won')))}">
+                        <aura:if isTrue="{!and(equals(v.showContractGeneration,True),equals(v.showConGenButton,True))}">
+  <c:sendProposalforCPQ aura:id="sendProposalforCPQId"></c:sendProposalforCPQ>
+    
+                                       <lightning:layoutItem padding="around-small">
+                                           
+                                    <lightning:button variant="brand" 
+                                                      label="Generate Contract"
+                                                      title="Generate Contract" aura:id="genProposal" value="generate"
+                                                      onclick="{!c.generateProposalQuote}"/>
+                                </lightning:layoutItem>         
+                    </aura:if>
+                    </aura:if>
+                </lightning:layout>
+            </center>
+            
+        </div>
+        <!-- aura:if isTrue="{!v.launchOrderFlow}">
+            <c:OpportunityOrder recordId="{!v.recordId}"/>
+        </aura:if -->
+        <aura:if isTrue="{!v.showEditSection}">
+           <lightning:messages />
+            <aura:if isTrue="{!!and(v.objCommonWrap.objOpp.Type=='Existing Business',and(v.objCommonWrap.objOpp.Opportunity_Sales_Segment__c!='Small Business',or(v.currentStage=='Negotiate',or(v.currentStage=='Acceptance',or(v.currentStage=='Align',or(v.currentStage=='Qualify',v.currentStage=='Discovery'))))))}">
+                <span class="bodyHeader slds-grid slds-grid_align-spread slds-path__coach-title" data-aura-rendered-by="2226:0">
+                    <h2 class="title" data-aura-rendered-by="2227:0">Key Fields</h2>
+                    <a class="actionLink" title="Edit Key Fields" data-aura-rendered-by="2229:0" href="javascript:void(0);">
+                        <p class="slds-button slds-button_reset slds-text-body_small" data-aura-rendered-by="2230:0"></p>
+                        <span class="slds-assistive-text" data-aura-rendered-by="2232:0">Edit Key Fields</span></a></span>
+            </aura:if>
+            <div class="THIS">                                 
+                    <lightning:notificationsLibrary aura:id="notifLib"/>
+
+                 <!--<aura:if isTrue="{!!or(v.currentStage=='Dead',v.currentStage=='Closed Lost')}">-->
+                
+                <aura:if isTrue="{!and(v.objCommonWrap.objOpp.Type=='Existing Business',and(v.objCommonWrap.objOpp.Opportunity_Sales_Segment__c!='Small Business',or(v.currentStage=='Align',or(v.currentStage=='Qualify',v.currentStage=='Discovery'))))}">
+                    <aura:if isTrue="{!and(v.currentStage=='Align',v.selectedfieldSet == 'Upmarket_Channel_Existing_Align')}">
+                        <span class="bodyHeader slds-grid slds-grid_align-spread slds-path__coach-title slds-p-top_medium" data-aura-rendered-by="2226:0">
+                            <h2 class="title" data-aura-rendered-by="2227:0">Discovery and Demo Details</h2>
+                        </span>
+                    </aura:if>
+                    <lightning:recordForm
+                                          recordId="{!v.recordId}"
+                                          objectApiName="Opportunity"
+                                          fields="{!v.fieldsList}"
+                                          columns="2"
+                                          mode="{!v.mode}"
+                                          onsuccess="{!c.myAction}"
+                                          density="comfy"
+                                          onsubmit = "{!c.submitButton}"
+                                          onerror="{!v.handleError}"
+                                          />
+                    
+                    <aura:if isTrue="{!and(v.currentStage=='Discovery',v.selectedfieldSet == 'Upmarket_Channel_Existing_Discovery')}">
+                        <span class="bodyHeader slds-grid slds-grid_align-spread slds-path__coach-title slds-p-top_medium" data-aura-rendered-by="2226:0">
+                            <h2 class="title" data-aura-rendered-by="2227:0">Discovery Details</h2>
+                        </span>
+                        
+                        <lightning:recordForm	recordId="{!v.recordId}"
+                                              objectApiName="Opportunity"
+                                              fields="{!v.discoveryDetails}"
+                                              columns="2"
+                                              mode="{!v.mode}"
+                                              onsuccess="{!c.myAction}"
+                                              density="comfy"
+                                              onsubmit = "{!c.submitButton}"
+                                              onerror="{!v.handleError}"/>
+                        <span class="bodyHeader slds-grid slds-grid_align-spread slds-path__coach-title slds-p-top_medium" data-aura-rendered-by="2226:0">
+                            <h2 class="title" data-aura-rendered-by="2227:0">Other Notes</h2>
+                        </span>
+                        
+                        <lightning:recordForm	recordId="{!v.recordId}"
+                                              objectApiName="Opportunity"
+                                              fields="{!v.discoveryOtherNotes}"
+                                              columns="2"
+                                              mode="{!v.mode}"
+                                              onsuccess="{!c.myAction}"
+                                              density="comfy"
+                                              onsubmit = "{!c.submitButton}"
+                                              onerror="{!v.handleError}"/>
+                        
+                        
+                    </aura:if>
+                    <aura:if isTrue="{!and(v.currentStage=='Align',v.selectedfieldSet == 'Upmarket_Channel_Existing_Align')}">
+                        <span class="bodyHeader slds-grid slds-grid_align-spread slds-path__coach-title slds-p-top_medium" data-aura-rendered-by="2226:0">
+                            <h2 class="title" data-aura-rendered-by="2227:0">Key Contacts</h2>
+                        </span>
+                        
+                        <lightning:recordForm	recordId="{!v.recordId}"
+                                              objectApiName="Opportunity"
+                                              fields="{!v.alignKeyContacts}"
+                                              columns="2"
+                                              mode="{!v.mode}"
+                                              onsuccess="{!c.myAction}"
+                                              density="comfy"
+                                              onsubmit = "{!c.submitButton}"
+                                              onerror="{!v.handleError}"/>
+                        <span class="bodyHeader slds-grid slds-grid_align-spread slds-path__coach-title slds-p-top_medium" data-aura-rendered-by="2226:0">
+                            <h2 class="title" data-aura-rendered-by="2227:0">Competition</h2>
+                        </span>
+                        
+                        <lightning:recordForm	recordId="{!v.recordId}"
+                                              objectApiName="Opportunity"
+                                              fields="{!v.alignCompetition}"
+                                              columns="2"
+                                              mode="{!v.mode}"
+                                              onsuccess="{!c.myAction}"
+                                              density="comfy"
+                                              onsubmit = "{!c.submitButton}"
+                                              onerror="{!v.handleError}"/>
+                    <!--    <aura:if isTrue="{!!equals(v.objCommonWrap.objOpp.Upsell_Type__c, 'Product Swap')}">-->
+                            <span class="bodyHeader slds-grid slds-grid_align-spread slds-path__coach-title slds-p-top_medium" data-aura-rendered-by="2226:0">
+                                <h2 class="title" data-aura-rendered-by="2227:0">Mutual Action Plan</h2>
+                            </span>
+                            
+                            <lightning:recordForm	recordId="{!v.recordId}"
+                                                  objectApiName="Opportunity"
+                                                  fields="{!v.alignMutualActionPlan}"
+                                                  columns="2"
+                                                  mode="{!v.mode}"
+                                                  onsuccess="{!c.myAction}"
+                                                  density="comfy"
+                                                  onsubmit = "{!c.submitButton}"
+                                                  onerror="{!v.handleError}"/>
+                      <!--  </aura:if>-->
+                        <span class="bodyHeader slds-grid slds-grid_align-spread slds-path__coach-title slds-p-top_medium" data-aura-rendered-by="2226:0">
+                            <h2 class="title" data-aura-rendered-by="2227:0">Other Details</h2>
+                        </span>
+                        
+                        <lightning:recordForm	recordId="{!v.recordId}"
+                                              objectApiName="Opportunity"
+                                              fields="{!v.alignOtherDetails}"
+                                              columns="2"
+                                              mode="{!v.mode}"
+                                              onsuccess="{!c.myAction}"
+                                              density="comfy"
+                                              onsubmit = "{!c.submitButton}"
+                                              onerror="{!v.handleError}"/>
+                        
+                        
+                    </aura:if>
+                    <aura:set attribute="else">
+                        <aura:if isTrue="{!!(v.currentStage=='Dead'|| v.currentStage=='Closed Lost' || v.currentStage=='Closed Won')}">
+                            <lightning:recordForm
+                                                  recordId="{!v.recordId}"
+                                                  objectApiName="Opportunity"
+                                                  fields="{!v.fieldsList}"
+                                                  columns="2"
+                                                  mode="{!v.mode}"
+                                                  onsuccess="{!c.myAction}"
+                                                  density="comfy"
+                                                  onsubmit = "{!c.submitButton}"
+                                                  onerror="{!v.handleError}"
+                                                  />
+                            <aura:if isTrue="{!v.objCommonWrap.objOpp.Account.Birdeye_Entity__c == 'Birdeye AU'}">
+                                <aura:if isTrue="{! OR( AND(
+                                                 (v.currentStage=='Negotiate' || v.currentStage=='Acceptance' || v.currentStage=='Align'),
+                                                 (v.objCommonWrap.objOpp.Opportunity_Sales_Segment__c  == 'Commercial' ||
+                                                 v.objCommonWrap.objOpp.Opportunity_Sales_Segment__c  == 'Enterprise' ||
+                                                 v.objCommonWrap.objOpp.Opportunity_Sales_Segment__c  == 'Channel'    ||
+                                                 v.objCommonWrap.objOpp.Opportunity_Sales_Segment__c  == 'Mid Market')
+                                                 ),
+                                                 AND(
+                                                 v.currentStage=='Align',
+                                                 v.objCommonWrap.objOpp.Opportunity_Sales_Segment__c == 'Small Business'
+                                                 )
+                                                 )}">
+                                    
+                                    <lightning:recordForm
+                                                          aura:id="accountForm"
+                                                          recordId="{!v.objCommonWrap.objAcc.Id}"
+                                                          objectApiName="Account"
+                                                          fields="{!v.accFields}"
+                                                          columns="2"
+                                                          density="comfy"
+                                                          mode="{!v.mode}"
+                                                          onsubmit = "{!c.submitAccountForm}"
+                                                          />
+                                </aura:if>
+                            </aura:if>    
+                        </aura:if>
+                        <!--<aura:if isTrue="{!or(v.currentStage=='Dead',v.currentStage=='Closed Lost')}">-->
+                        <aura:if isTrue="{!(v.currentStage=='Dead'|| v.currentStage=='Closed Lost' || v.currentStage=='Closed Won')}">
+                            <aura:if isTrue="{!v.showSpinner}">
+                                <lightning:spinner variant="brand" alternativeText="Loading" size="large" />
+                            </aura:if>                   
+                            <aura:if isTrue="{!v.isViewWinLoss==true}">
+                                <table>
+                                    <tr>
+                                        <!--div class="editwinloss" onclick="{!c.inlineStageEdit}"-->
+                                        <div class="editwinloss">                                    
+                                            <lightning:recordForm
+                                                                  aura:id="myRecordForm"
+                                                                  recordId="{!v.recordId}"
+                                                                  objectApiName="Opportunity"
+                                                                  fields="{!v.fieldsList}"
+                                                                  columns="2"
+                                                                  mode="readonly"
+                                                                  onload="{!c.handleOnLoad}"
+                                                                  onerror="{!v.handleError}">
+                                                <lightning:messages />  
+                                            </lightning:recordForm>
+                                            <div class="slds-align_absolute-center">
+                                                <aura:if isTrue="{!v.hasEditAccess}">
+                                                    <button onclick="{!c.inlineStageEdit}" class="slds-button slds-button_brand slds-m-top_small" tabindex="0" title="Edit">
+                                                        <!--lightning:icon iconName="utility:edit" size="xx-small" alternativeText="edit"/-->
+                                                        Edit
+                                                    </button>
+                                                </aura:if>                                       
+                                            </div>
+                                        </div>
+                                    </tr>
+                                </table>                      
+                            </aura:if>
+                            <aura:if isTrue="{!v.isViewWinLoss==false}">
+                                <lightning:recordEditForm aura:id="winLossRecordForm" recordId="{!v.recordId}" objectApiName="Opportunity" onload="{!c.handleLoad}" onsubmit="{!c.submitWinloss}"  onsuccess="{!c.myAction}"  onerror="{!c.handleError}">
+                                    
+                                    <!--lightning:messages /-->
+                                    
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_6-of-12" style="display:none;">
+                                            <lightning:inputField fieldName="StageName" value="" aura:id="stageNameid" disabled="false"/>
+                                        </div>                                                        
+                                    </div>
+                                    <div class="slds-grid slds-wrap">
+                                        <aura:iteration items="{!v.fieldsList}" var="fieldName" indexVar="index" >                           
+                                            
+                                            <div class="slds-col slds-size_6-of-12">
+                                                <lightning:inputField fieldName="{!fieldName}"/>
+                                            </div> 
+                                        </aura:iteration>
+                                    </div>
+									<aura:if isTrue="{!and( v.currentStage=='Closed Lost',v.objCommonWrap.objOpp.Type == 'Renewal')}">
+                                        <aura:if isTrue="{!v.showPrimaryChurnReason}">
+                                            <div class="slds-grid slds-wrap">
+                                                <div class="slds-col slds-size_6-of-12">
+                                                    <lightning:select name="primaryChurnReason"
+                                                                      label="Primary Churn Reason"
+                                                                      aura:id="primaryChurnReason"
+                                                                      value="{!v.primaryChurnReasonValue}"
+                                                                      required="true">
+                                                        <aura:iteration items="{!v.churnReasonOptions}" var="item">
+                                                            <option value="{!item.value}">{!item.label}</option>
+                                                        </aura:iteration>
+                                                    </lightning:select>
+                                                </div>
+                                            </div>
+                                        </aura:if>
+                                    </aura:if>
+                                    <div class="slds-align_absolute-center">
+                                        <lightning:button variant="brand" class="slds-m-top_small" type="submit" label="Save" />
+                                        <lightning:button variant="brand" class="slds-m-top_small" type="button" label="Cancel" onclick="{!c.winlossCancel}"/>
+                                    </div>
+                                    
+                                </lightning:recordEditForm>
+                            </aura:if> 
+                        </aura:if>  
+                        
+                    </aura:set>
+                </aura:if>
+            </div> 
+        </aura:if>
+        
+        <!-- Display Message if there is no value for selected Key field set -->
+        <aura:if isTrue="{!v.noKeyFields}">
+            <span style="margin-left: 339px;color:#ff0000;font-size: 12px;">
+                <!-- There is no key fields associated with this stage {!v.currentStage}-->
+            </span>
+        </aura:if>
+        
+        <!--BIRDEYE-126218 - Display the new field named Partner Utilization for Channel Opps below Key Fields Section -->
+        
+        <!--<aura:if isTrue="{!AND (OR(v.currentStage=='Acceptance',v.currentStage=='Negotiate'),v.objCommonWrap.objOpp.Opportunity_Sales_Segment__c  == 'Channel')}">-->
+        <aura:if isTrue="{!AND ((v.currentStage=='Align' || v.currentStage=='Acceptance'),v.objCommonWrap.objOpp.Type  == 'New Business')}">
+            <aura:if isTrue="{!v.showSpinner}">
+                <lightning:spinner variant="brand" alternativeText="Loading" size="small" />
+            </aura:if>
+            <div style="color:#333333;font-size: 14px;">
+                <strong>Onboarding (Pre-Sales)</strong>
+            </div>
+            <lightning:recordForm
+                                  aura:id="onboardingPreSales"
+                                  recordId="{!v.objCommonWrap.objOpp.Id}"
+                                  objectApiName="Opportunity"
+                                  fields="{!v.oppOnbordingFields}"
+                                  columns="2"
+                                  density="comfy"
+                                  mode="{!v.mode}"
+                                  onsubmit = "{!c.submitOppOnbordingFields}"
+                                  oncancel = "{!c.refreshSubmitForm}"
+                                  />
+        </aura:if>
+        
+        
+        <aura:if isTrue="{!AND ((v.currentStage=='Acceptance' || v.currentStage=='Negotiate' || v.currentStage=='Discovery' || v.currentStage=='Qualify'),v.objCommonWrap.objOpp.Opportunity_Sales_Segment__c  == 'Channel')}">    
+            <aura:if isTrue="{!v.showSpinner}">
+                <lightning:spinner variant="brand" alternativeText="Loading" size="small" />
+            </aura:if>
+            <div style="color:#333333;font-size: 14px;">
+                <strong>Reseller Section</strong>
+            </div>
+            <aura:if isTrue = "{!v.currentStage=='Qualify'}">
+            <lightning:recordForm
+                                  aura:id="employeeCountForm"
+                                  recordId="{!v.objCommonWrap.objAcc.Id}"
+                                  objectApiName="Account"
+                                  fields="{!v.accEmployeeFields}"
+                                  columns="2"
+                                  density="comfy"
+                                  mode="{!v.mode}"
+                                  onsubmit = "{!c.submitAccEmployeeFields}"
+                                  oncancel = "{!c.refreshSubmitForm}"
+                                  />
+            </aura:if>
+            <lightning:recordForm
+                                  aura:id="partnerClientForm"
+                                  recordId="{!v.objCommonWrap.objAcc.Id}"
+                                  objectApiName="Account"
+                                  fields="{!v.accPartnerFields}"
+                                  columns="2"
+                                  density="comfy"
+                                  mode="{!v.mode}"
+                                  onsubmit = "{!c.submitPatnerClientForm}"
+                                  oncancel = "{!c.refreshSubmitForm}"
+                                  />
+            
+        </aura:if>
+        <!--  BIRDEYE-126218 -->
+        
+        <!-- Implementation Details -->
+        <aura:if isTrue="{!v.showImplementationOnFinalize}">
+        <!--<aura:if isTrue="{!v.showProposalOnAcceptance}">-->
+            <div style="margin-top: -85px;">
+                
+                <lightning:layout pullToBoundary="small">
+                    
+                    <table style="margin-top:5%">
+                        <aura:if isTrue="{!v.showSpinner}">
+                            <lightning:spinner variant="brand" alternativeText="Loading" size="large" />
+                        </aura:if>
+                        <!--
+                        <tr>
+                            <td>
+                                <div style="color:#333333;font-size: 14px;padding: 14px;">
+                                    <strong> Key Fields </strong>
+                                </div>
+                            </td>
+                        </tr>
+                        -->
+                        <br/>
+                        <tr>
+                            <td>
+                                <div style="color:#333333;font-size: 14px;padding: 14px;">
+                                    <strong>Implementation Details</strong>
+                                </div>
+                            </td>
+                        </tr>
+                        <aura:if isTrue="{!!v.isImpEditable}">
+                            <aura:if isTrue="{!and(v.objCommonWrap.objAcc.Birdeye_Entity__c == 'Birdeye US',and(v.objCommonWrap.objOpp.Type=='New Business',v.objCommonWrap.objOpp.RecordType.Name!='Channel'))}">
+                            <tr> 
+                                <aura:if isTrue="{!v.nameEditMode == false}">
+                                     <td ondblclick="{!c.inlineEditName}">
+                                            <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                                                <div class="labelContainer">
+                                                    <span class="pop-up-label">10DLC Registration Type (US)</span>
+                                                    <button onclick="{!c.inlineEditName}" class="slds-button slds-button_icon slds-cell-edit__button slds-m-left_x-small" tabindex="0" title="Edit Name">
+                                                        <lightning:icon iconName="utility:edit" size="xx-small" alternativeText="edit"/>
+                                                    </button>
+                                                    <!--<i>{!v.objCommonWrap.objOpp.Payment_System__c}</i>-->
+                                                    <i>{!v.objCommonWrap.objAcc.No_Texting_Registration__c}</i>
+                                                </div>
+                                            </span>
+                                        </td>
+                                    <aura:set attribute="else">
+                                        <td>
+                                            <aura:if isTrue="{!v.nameEditMode == true}">
+                                                <span class="slds-grid " style="width:100%;">
+                                                    <div class="inputContainer">
+                                                        <lightning:layoutItem flexibility="auto" padding="horizontal-medium">
+                                                            <div class="custom-box" style="width:100%">
+                                                                <span class="labelName">10DLC Registration Type (US)</span>
+                                                                <lightning:combobox aura:id="NoTextingRegistration" name="general" label="" value="{!v.objCommonWrap.objAcc.No_Texting_Registration__c}" placeholder="Select an Option" options="{!v.optionsNoText}" variant="label-hidden" disabled="{!v.objCommonWrap.objOpp.X10DLC_Texting_Type__c=='Disable Texting'}"/>
+                                                            </div>
+                                                        </lightning:layoutItem> 
+                                                    </div>
+                                                </span>
+                                            </aura:if>
+                                        </td>
+
+                                    </aura:set>
+                                </aura:if>
+                                
+                                <aura:if isTrue="{!v.nameEditMode == false}">
+                                    <td ondblclick="{!c.inlineEditName}">
+                                        <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                                            <div class="labelContainer">
+                                                <lightning:layoutItem flexibility="auto">
+                                                    <div class="custom-box" style="width:100%">
+                                                        <div style="display: inline-flex;">
+                                                            <span class="pop-up-label" style="padding-right:5px;">Business/Tax Registration Number</span>
+                                                            <lightning:helptext content="ABN (AU), NZBN(NZ), VAT(UK), EIN(US), CBN (Canada)" />
+                                                        </div>
+                                                        <button onclick="{!c.inlineEditName}" class="slds-button slds-button_icon slds-cell-edit__button slds-m-left_x-small" tabindex="0" title="Edit Name">
+                                                            <lightning:icon iconName="utility:edit" size="xx-small" alternativeText="edit"/>
+                                                        </button>
+                                                        <i>{!v.objCommonWrap.objAcc.ABN_NZBN_VAT_Number__c}</i>                                
+                                                        
+                                                    </div>
+                                                </lightning:layoutItem>    
+                                            </div>
+                                        </span>
+                                    </td>
+                                    
+                                    <aura:set attribute="else">
+                                        <td style="width: 50%;">
+                                            <aura:if isTrue="{!v.nameEditMode == true}">
+                                                <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                                                    <div class="inputContainer">
+                                                        <lightning:layoutItem flexibility="auto" padding="horizontal-small">
+                                                            <div class="custom-box" style="width:100%">
+                                                            	<div style="display: inline-flex;">
+                                                                    <span class="labelName">Business/Tax Registration Number</span>
+                                                                	<lightning:helptext content="ABN (AU), NZBN(NZ), VAT(UK), EIN(US), CBN (Canada)" />
+                                                                </div>
+                                                                <aura:if isTrue="{!v.objCommonWrap.objAcc.BillingCountry=='United States'}">
+                                                                    	<lightning:input type="text" aura:id="ABN_NZBN_VAT" name="ABN_NZBN_VAT" placeholder="xx-xxxxxxx" pattern="^\d{2}-\d{7}$" messageWhenPatternMismatch="Please enter number in xx-xxxxxxx format" value="{!v.objCommonWrap.objAcc.ABN_NZBN_VAT_Number__c}"  maxlength="10" messageWhenTooLong="You have exceeded the limit of 10 characters"/>
+                                                                	<aura:set attribute="else">
+                                                                        <lightning:input type="text" aura:id="ABN_NZBN_VAT" name="ABN_NZBN_VAT" value="{!v.objCommonWrap.objAcc.ABN_NZBN_VAT_Number__c}" minlength="5" maxlength="25" messageWhenTooShort="Minimum 5 characters needed" messageWhenTooLong="You have exceeded the limit of 25 characters"/>
+                                                                    </aura:set>
+                                                                </aura:if>
+                                                                
+                                                            </div>
+                                                        </lightning:layoutItem> 
+                                                    </div>
+                                                </span>
+                                            </aura:if>
+                                        </td>
+                                    </aura:set>
+                                </aura:if>
+                            </tr>
+                            </aura:if>
+                            <tr>                                
+                                <aura:if isTrue="{!v.nameEditMode == false}">
+                                    <td ondblclick="{!c.inlineEditName}">
+                                        <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                                            <div class="labelContainer">
+                                                <lightning:layoutItem flexibility="auto">
+                                                    <div class="custom-box" style="width:100%">
+                                                        <span class="pop-up-label">CRM Name</span>
+                                                        <button onclick="{!c.inlineEditName}" class="slds-button slds-button_icon slds-cell-edit__button slds-m-left_x-small" tabindex="0" title="Edit Name">
+                                                            <lightning:icon iconName="utility:edit" size="xx-small" alternativeText="edit"/>
+                                                        </button>
+                                                        <i>{!v.objCommonWrap.objAcc.CRM_Detail__r.Name}</i>
+                                                        
+                                                        <!--<i>{!v.objCommonWrap.objAcc.Implementation_Plan__c}</i>-->
+                                                    </div>
+                                                </lightning:layoutItem>    
+                                            </div>
+                                        </span>
+                                    </td>
+                                    
+                                    <aura:set attribute="else">
+                                        <td style="width: 50%;">
+                                            <aura:if isTrue="{!v.nameEditMode == true}">
+                                                <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                                                    <div class="inputContainer">
+                                                        <lightning:layoutItem flexibility="auto" padding="horizontal-small">
+                                                            <div class="custom-box" style="width:100%">
+                                                                <span class="labelName"> CRM Name<!--<span style="color:red;font-size:18px;">*</span>--></span><lightning:combobox aura:id="crmName" name="general" label="" value="{!v.crmName}" placeholder="Select an Option" options="{!v.options}" onchange="{!c.handlechangeCRM}" variant="label-hidden" required="true" readonly = "{!v.disableCRM}"/>
+                                                            </div>
+                                                        </lightning:layoutItem> 
+                                                    </div>
+                                                </span>
+                                            </aura:if>
+                                        </td>
+                                    </aura:set>
+                                </aura:if>
+                                <aura:if isTrue="{!v.nameEditMode == false}">
+                                    <td ondblclick="{!c.inlineEditName}">
+                                        <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                                            <div class="labelContainer">
+                                                <span class="pop-up-label">CRM Version</span>
+                                                <button onclick="{!c.inlineEditName}" class="slds-button slds-button_icon slds-cell-edit__button slds-m-left_x-small" tabindex="0" title="Edit Name">
+                                                    <lightning:icon iconName="utility:edit" size="xx-small" alternativeText="edit"/>
+                                                </button>
+                                                <i>{!v.objCommonWrap.objAcc.CRM_Version__c}</i>
+                                            </div>
+                                        </span>
+                                    </td>  
+                                    <aura:set attribute="else">
+                                        <td style="width: 50%;">
+                                            <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                                                <div class="inputContainer">
+                                                    <lightning:layoutItem flexibility="auto" padding="horizontal-small">
+                                                        <div class="custom-box" style="width:100%">
+                                                            <span class="labelName">CRM Version</span><lightning:combobox aura:id="selectedVersion" name="general" label="" value="{!v.crmVersion}" placeholder="Select an Option" options="{!v.versionOption}" required="{!v.isVersionReq}" variant="label-hidden"/>
+                                                        </div>
+                                                    </lightning:layoutItem> 
+                                                </div>
+                                            </span>
+                                        </td>
+                                    </aura:set>
+                                </aura:if>
+                                   
+                                <!--<aura:if isTrue="{!v.nameEditMode == false}">
+                                     <td ondblclick="{!c.inlineEditName}">
+                                            <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                                                <div class="labelContainer">
+                                                    <span class="pop-up-label">Payment System</span>
+                                                    <button onclick="{!c.inlineEditName}" class="slds-button slds-button_icon slds-cell-edit__button slds-m-left_x-small" tabindex="0" title="Edit Name">
+                                                        <lightning:icon iconName="utility:edit" size="xx-small" alternativeText="edit"/>
+                                                    </button>
+                                                    <i>{!v.objCommonWrap.objOpp.Payment_System__c}</i>
+                                                    <i>{!v.objCommonWrap.objAcc.Payment_System_Acc__c}</i>
+                                                </div>
+                                            </span>
+                                        </td>
+                                    <aura:set attribute="else">
+                                        <td>
+                                            <aura:if isTrue="{!v.nameEditMode == true}">
+                                                <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                                                    <div class="inputContainer">
+                                                        <lightning:layoutItem flexibility="auto" padding="horizontal-medium">
+                                                            <div class="custom-box" style="width:100%">
+                                                                <span class="labelName">Payment System</span>  
+                                                                <lightning:input type="text" aura:id="paymentSystem" name="paymentSystem"  value="{!v.paymentSystem}"/>
+                                                            </div>
+                                                        </lightning:layoutItem> 
+                                                    </div>
+                                                </span>
+                                            </aura:if>
+                                        </td>
+
+                                    </aura:set>
+                                </aura:if>-->
+                            </tr>
+                            
+                            <!-- BIRD-31131-Sushant-Start-->
+                            <tr>
+                                <aura:if isTrue="{!or(equals(v.crmName,'Others'))}">
+                                    <td style="width: 50%;">
+                                        <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                                            <!-- show input and output section based on boolean flag -->
+                                            <aura:if isTrue="{!v.nameEditMode == false}">
+                                                <div class="labelContainer">
+                                                    <span class="pop-up-label">CRM(Other)</span>
+                                                    <button onclick="{!c.inlineEditName}" class="slds-button slds-button_icon slds-cell-edit__button slds-m-left_x-small" tabindex="0" title="Edit Name">
+                                                        <lightning:icon iconName="utility:edit" size="xx-small" alternativeText="edit"/>
+                                                    </button>
+                                                    <i>{!v.objCommonWrap.objAcc.Other_CRM__c}</i>
+                                                </div>
+                                                <!-- Inline Edit Section in else case-->
+                                                <aura:set attribute="else">
+                                                    <div class="inputContainer">
+                                                        <lightning:layoutItem flexibility="auto" padding="horizontal-medium">
+                                                            <div class="custom-box" style="width:100%">
+                                                                <span class="labelName">CRM(Other)</span>
+                                                                <lightning:input name="input2" aura:id="crmOther" label="" value="{!v.objCommonWrap.objAcc.Other_CRM__c}"/>
+                                                            </div>
+                                                        </lightning:layoutItem> 
+                                                    </div>
+                                                </aura:set>
+                                            </aura:if>
+                                        </span>
+                                    </td>
+                                </aura:if>
+                            </tr>
+                            <!-- BIRD-31131-Sushant-End-->
+                            
+                            <tr>
+                                <!--<aura:if isTrue="{!v.nameEditMode == false}">
+                                    <td ondblclick="{!c.inlineEditName}">
+                                        <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                                            <div class="labelContainer">
+                                                <span class="pop-up-label">CRM Version</span>
+                                                <button onclick="{!c.inlineEditName}" class="slds-button slds-button_icon slds-cell-edit__button slds-m-left_x-small" tabindex="0" title="Edit Name">
+                                                    <lightning:icon iconName="utility:edit" size="xx-small" alternativeText="edit"/>
+                                                </button>
+                                                <i>{!v.objCommonWrap.objAcc.CRM_Version__c}</i>
+                                            </div>
+                                        </span>
+                                    </td>  
+                                    <aura:set attribute="else">
+                                        <td style="width: 50%;">
+                                            <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                                                <div class="inputContainer">
+                                                    <lightning:layoutItem flexibility="auto" padding="horizontal-small">
+                                                        <div class="custom-box" style="width:100%">
+                                                            <span class="labelName">CRM Version</span><lightning:combobox aura:id="selectedVersion" name="general" label="" value="{!v.crmVersion}" placeholder="Select an Option" options="{!v.versionOption}" required="{!v.isVersionReq}" variant="label-hidden"/>
+                                                        </div>
+                                                    </lightning:layoutItem> 
+                                                </div>
+                                            </span>
+                                        </td>
+                                    </aura:set>
+                                </aura:if>-->
+                                 <!--<aura:if isTrue="{!v.nameEditMode == false}">
+                                    <td ondblclick="{!c.inlineEditName}">
+                                        <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                                            <div class="labelContainer">
+                                                <lightning:layoutItem flexibility="auto">
+                                                    <div class="custom-box" style="width:100%">
+                                                        <span class="pop-up-label">Billing System</span>
+                                                        <button onclick="{!c.inlineEditName}" class="slds-button slds-button_icon slds-cell-edit__button slds-m-left_x-small" tabindex="0" title="Edit Name">
+                                                            <lightning:icon iconName="utility:edit" size="xx-small" alternativeText="edit"/>
+                                                        </button>
+                                                        <i>{!v.objCommonWrap.objOpp.Billing_System__c}</i>
+                                                        <i>{!v.objCommonWrap.objAcc.Billing_System_Acc__c}</i>
+                                                    </div>      
+                                                </lightning:layoutItem>    
+                                            </div>
+                                        </span>
+                                    </td>
+                                    <aura:set attribute="else">
+                                        <td>
+                                            <aura:if isTrue="{!v.nameEditMode == true}">
+                                                <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                                                    <div class="inputContainer">
+                                                        <lightning:layoutItem flexibility="auto" padding="horizontal-small">
+                                                            <div class="custom-box" style="width:100%">
+                                                                <span class="labelName"> Billing System</span>
+                                                                <lightning:input type="text" aura:id="billingSystem" name="billingSystem"  value="{!v.billingSystem}"/>
+                                                            </div>
+                                                        </lightning:layoutItem> 
+                                                    </div>
+                                                </span>
+                                            </aura:if>
+                                        </td>
+                                    </aura:set>
+                                </aura:if>-->
+                            </tr>
+                            
+                           <tr>
+                                <aura:if isTrue="{!v.nameEditMode == false}">
+                                    <td ondblclick="{!c.inlineEditName}" width="50%">
+                                        <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                                            <!-- show input and output section based on boolean flag -->
+                                            <div class="labelContainer">
+                                                <span class="pop-up-label">Integration Type</span>
+                                                <button onclick="{!c.inlineEditName}" class="slds-button slds-button_icon slds-cell-edit__button slds-m-left_x-small" tabindex="0" title="Edit Name">
+                                                    <lightning:icon iconName="utility:edit" size="xx-small" alternativeText="edit"/>
+                                                </button>
+                                               <!-- <i>{!v.objCommonWrap.objAcc.Implementation_Type__c}</i>-->
+                                                <i>{!v.objCommonWrap.objAcc.Integration_Type__c}</i>
+
+                                            </div>
+                                        </span>
+                                    </td>
+                                    <!-- Inline Edit Section in else case-->
+                                    <aura:set attribute="else">
+                                        <td>
+                                            <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                                                <div class="inputContainer">
+                                                    <lightning:layoutItem flexibility="auto" padding="horizontal-small">
+                                                        <div class="custom-box" style="width:100%">
+                                                            <span class="labelName">Integration Type<!--<span style="color:red;font-size:18px;">*</span>--></span>
+                                                            <lightning:combobox aura:id="intType" name="general" label="" value="{!v.intType}" placeholder="Select an Option" options="{!v.intgerationOption}"  required="true" variant="label-hidden"  readonly = "{!v.disableIntegrationType}" />
+                                                        </div>
+                                                    </lightning:layoutItem> 
+                                                </div>
+                                            </span>
+                                        </td>
+                                    </aura:set>
+                                </aura:if>
+                               <aura:if isTrue="{!!and(v.objCommonWrap.objOpp.Type=='Existing Business',v.objCommonWrap.objOpp.Opportunity_Sales_Segment__c!='Small Business')}">
+                                <aura:if isTrue="{!or(equals(v.objCommonWrap.objAcc.Industry,'Dental'))}">
+                                    <aura:if isTrue="{!v.nameEditMode == true}">
+                                        <td>
+                                            <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                                                
+                                                <div class="inputContainer">
+                                                    <lightning:layoutItem flexibility="auto" padding="horizontal-medium">
+                                                        <div class="custom-box" style="width:100%">
+                                                            <span class="labelName">New patients every month<!--<span style="color:red;font-size:18px;">*</span>--></span>  
+                                                            <!--<lightning:helptext content="Estimated number of new check-ins every month."/>-->
+                                                            <lightning:input type="number" title="Estimated number of new check-ins every month" aura:id="expectedCheckin" name="expectedCheckin"  value="{!v.chekingExpected}"/>
+                                                        </div>
+                                                    </lightning:layoutItem> 
+                                                </div>
+                                            </span>
+                                        </td>
+                                        
+                                        <aura:set attribute="else">
+                                            <aura:if isTrue="{!v.nameEditMode == false}">
+                                                <td ondblclick="{!c.inlineEditName}">
+                                                    <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                                                        <div class="labelContainer">
+                                                            <span class="pop-up-label">New patients every month</span>
+                                                            <button onclick="{!c.inlineEditName}" class="slds-button slds-button_icon slds-cell-edit__button slds-m-left_x-small" tabindex="0" title="Edit Name">
+                                                                <lightning:icon iconName="utility:edit" title="Estimated number of new check-ins every month" size="xx-small" alternativeText="edit"/>
+                                                            </button>
+                                                            <i>{!v.objCommonWrap.objAcc.Number_of_New_Customers_Month__c}</i>
+                                                        </div>
+                                                    </span>
+                                                </td>
+                                                <aura:set attribute="else">
+                                                    <td>
+                                                        <div class="inputContainer">
+                                                            <lightning:layoutItem flexibility="auto" padding="horizontal-medium">
+                                                                <div class="custom-box" style="width:100%">
+                                                                    <span class="labelName">New patients every month<!--<span style="color:red;font-size:18px;">*</span>--></span>  
+                                                                    <lightning:input type="number" title="Estimated number of new check-ins every month" aura:id="expectedCheckin" name="expectedCheckin"  value="{!v.chekingExpected}"/>
+                                                                </div>
+                                                            </lightning:layoutItem> 
+                                                        </div>
+                                                    </td>
+                                                </aura:set>
+                                            </aura:if>
+                                        </aura:set>
+                                    </aura:if>
+                                    
+                                    
+                                    <aura:set attribute="else">
+                                        <aura:if isTrue="{!v.nameEditMode == true}">
+                                            <td>
+                                                <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                                                    
+                                                    <div class="inputContainer">
+                                                        <lightning:layoutItem flexibility="auto" padding="horizontal-medium">
+                                                            <div class="custom-box" style="width:100%">
+                                                                <span class="labelName">New patients every month<!--<span style="color:red;font-size:18px;">*</span>--></span>  
+                                                                <!--<lightning:helptext content="Estimated number of new check-ins every month."/>-->
+                                                                <lightning:input type="number" title="Estimated number of new check-ins every month" aura:id="expectedCheckin" name="expectedCheckin"  value="{!v.chekingExpected}"/>
+                                                            </div>
+                                                        </lightning:layoutItem> 
+                                                    </div>
+                                                </span>
+                                            </td>
+                                            
+                                            <aura:set attribute="else">
+                                                <aura:if isTrue="{!v.nameEditMode == false}">
+                                                    <td ondblclick="{!c.inlineEditName}">
+                                                        <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                                                            <div class="labelContainer">
+                                                                <span class="pop-up-label">New customers every month</span>
+                                                                <button onclick="{!c.inlineEditName}" class="slds-button slds-button_icon slds-cell-edit__button slds-m-left_x-small" tabindex="0" title="Edit Name">
+                                                                    <lightning:icon iconName="utility:edit" title="Estimated number of new check-ins every month" size="xx-small" alternativeText="edit"/>
+                                                                </button>
+                                                                <i>{!v.objCommonWrap.objAcc.Number_of_New_Customers_Month__c}</i>
+                                                            </div>
+                                                        </span>
+                                                    </td>
+                                                    <aura:set attribute="else">
+                                                        <td>
+                                                            <div class="inputContainer">
+                                                                <lightning:layoutItem flexibility="auto" padding="horizontal-medium">
+                                                                    <div class="custom-box" style="width:100%">
+                                                                        <span class="labelName">New customers every month<!--<span style="color:red;font-size:18px;">*</span>--></span>  
+                                                                        <lightning:input type="number" title="Estimated number of new check-ins every month" aura:id="expectedCheckin" name="expectedCheckin"  value="{!v.chekingExpected}"/>
+                                                                    </div>
+                                                                </lightning:layoutItem> 
+                                                            </div>
+                                                        </td>
+                                                    </aura:set>
+                                                </aura:if>
+                                            </aura:set>
+                                        </aura:if>
+                                        
+                                        </aura:set>
+                                    </aura:if>
+                                    <aura:set attribute="else">
+                                        <aura:if isTrue="{!v.nameEditMode == false}">
+                                            <td ondblclick="{!c.inlineEditName}">
+                                                <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                                                    <div class="labelContainer">
+                                                        <span class="pop-up-label">Desired Outcome</span>
+                                                        <button onclick="{!c.inlineEditName}" class="slds-button slds-button_icon slds-cell-edit__button slds-m-left_x-small" tabindex="0" title="Edit Name">
+                                                            <lightning:icon iconName="utility:edit" size="xx-small" alternativeText="edit"/>
+                                                        </button>
+                                                        <i>{!v.objCommonWrap.objAcc.Desired_Outcome__c}</i>
+                                                    </div>
+                                                </span>
+                                            </td>
+                                            <aura:set attribute="else">
+                                                <td>
+                                                    <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                                                        <div class="inputContainer">
+                                                            <lightning:layoutItem flexibility="auto" padding="horizontal-medium">
+                                                                <div class="custom-box" style="width:100%">
+                                                                    <span class="labelName">Desired Outcome<!--<span style="color:red;font-size:18px;">*</span>--></span>  
+                                                                    <!-- <lightning:textarea aura:id="desiredOutCome" name="desiredOutCome"  value="{!v.objCommonWrap.objAcc.Desired_Outcome__c}" />-->
+                                                                    <lightning:input type="text" aura:id="desiredOutCome" name="desiredOutCome"  value="{!v.desiredOutCome}"/>
+                                                                </div>
+                                                            </lightning:layoutItem> 
+                                                        </div>
+                                                    </span>
+                                                </td>
+                                                
+                                            </aura:set>
+                                        </aura:if>
+                                        
+                                    </aura:set>
+                                </aura:if>
+                            </tr>
+                            
+                            <tr>
+                               <!-- <aura:if isTrue="{!or(or(equals(v.intType,'Manual Check in'),equals(v.intType,'Google Sheet')),equals(v.intType,'Manual Excel Upload'))}">-->
+                                <aura:if isTrue="{!or(equals(v.intType,'Manual Check-in'))}">
+                                    <td>
+                                        <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                                        </span>
+                                    </td>
+                                    <aura:if isTrue="{!v.nameEditMode == false}">
+                                        <td ondblclick="{!c.inlineEditName}">
+                                            <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                                                <aura:if isTrue="{!v.nameEditMode == false}">
+                                                    <div class="labelContainer">
+                                                        <span class="pop-up-label">Onboarding Plan</span>
+                                                        <button onclick="{!c.inlineEditName}" class="slds-button slds-button_icon slds-cell-edit__button slds-m-left_x-small" tabindex="0" title="Edit Name">
+                                                            <lightning:icon iconName="utility:edit" size="xx-small" alternativeText="edit"/>
+                                                        </button>
+                                                        <i>{!v.objCommonWrap.objAcc.Implementation_Plan__c}</i>
+                                                    </div>
+                                                </aura:if>
+                                            </span>
+                                        </td>
+                                        <aura:set attribute="else">
+                                            <td style="width: 50%;">
+                                                <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                                                    <div class="inputContainer">
+                                                        <lightning:layoutItem flexibility="auto" padding="horizontal-medium">
+                                                            <div class="custom-box" style="width:100%">
+                                                                <span class="labelName">Onboarding Plan<!--<span style="color:red;font-size:18px;">*</span>--></span>
+                                                                <lightning:input name="input2" aura:id="implementationPlan" label="" value="{!v.objCommonWrap.objAcc.Implementation_Plan__c}"/>
+                                                            </div>
+                                                        </lightning:layoutItem> 
+                                                    </div>
+                                                </span>
+                                            </td>
+                                        </aura:set>
+                                    </aura:if>
+                                </aura:if>
+                            </tr>
+                            
+                             <tr>
+                             <aura:if isTrue="{!v.nameEditMode == false}">
+                                    <td ondblclick="{!c.inlineEditName}">
+                                        <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                                            <div class="labelContainer">
+                                                <span class="pop-up-label">Website</span>
+                                                <button onclick="{!c.inlineEditName}" class="slds-button slds-button_icon slds-cell-edit__button slds-m-left_x-small" tabindex="0" title="Edit Name">
+                                                    <lightning:icon iconName="utility:edit" size="xx-small" alternativeText="edit"/>
+                                                </button>
+                                                <i>{!v.objCommonWrap.objAcc.Website}</i>
+                                            </div>
+                                        </span>
+                                    </td>
+                                    <aura:set attribute="else">
+                                        <td style="width: 50%;">
+                                            <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                                                <div class="inputContainer">
+                                                    <lightning:layoutItem flexibility="auto" padding="horizontal-medium">
+                                                        <div class="custom-box" style="width:100%">
+                                                            <span class="labelName">Website</span>  
+                                                            <lightning:input type="url" pattern="^(https?:\/\/)?([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)*\/?$" aura:id="website" name="website"  value="{!v.website}"/>
+                                                        </div>
+                                                    </lightning:layoutItem> 
+                                                </div>
+                                            </span>
+                                        </td>
+                                    </aura:set>
+                                </aura:if>
+                             <aura:if isTrue="{!!and(v.objCommonWrap.objOpp.Type=='Existing Business',v.objCommonWrap.objOpp.Opportunity_Sales_Segment__c!='Small Business')}">
+                             <aura:if isTrue="{!v.nameEditMode == false}">
+                                     <td ondblclick="{!c.inlineEditName}">
+                                            <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                                                <div class="labelContainer">
+                                                    <span class="pop-up-label">Desired Outcome</span>
+                                                    <button onclick="{!c.inlineEditName}" class="slds-button slds-button_icon slds-cell-edit__button slds-m-left_x-small" tabindex="0" title="Edit Name">
+                                                        <lightning:icon iconName="utility:edit" size="xx-small" alternativeText="edit"/>
+                                                    </button>
+                                                    <i>{!v.objCommonWrap.objAcc.Desired_Outcome__c}</i>
+                                                </div>
+                                            </span>
+                                        </td>
+                                    <aura:set attribute="else">
+                                        <td>
+                                        <span class="slds-grid slds-grid_align-spread" style="width:100%;">
+                                            <div class="inputContainer">
+                                                <lightning:layoutItem flexibility="auto" padding="horizontal-medium">
+                                                    <div class="custom-box" style="width:100%">
+                                                        <span class="labelName">Desired Outcome<!--<span style="color:red;font-size:18px;">*</span>--></span>  
+                                                        <!-- <lightning:textarea aura:id="desiredOutCome" name="desiredOutCome"  value="{!v.objCommonWrap.objAcc.Desired_Outcome__c}" />-->
+                                                        <lightning:input type="text" aura:id="desiredOutCome" name="desiredOutCome"  value="{!v.desiredOutCome}"/>
+                                                    </div>
+                                                </lightning:layoutItem> 
+                                            </div>
+                                        </span>
+                                    </td>
+
+                                    </aura:set>
+                                 </aura:if>
+                                </aura:if>  
+                            </tr>
+                        </aura:if>
+                      
+                            
+                        <aura:if isTrue="{!v.nameEditMode}">
+                            <tr>
+                                <td colspan="2" class="btnContainer">
+                                    <lightning:button  label="Cancel" title="Brand action" onclick="{! c.onCancelImpDetails}"/>
+                                    <lightning:button variant="brand" label="Save" title="Brand action" onclick="{! c.onSaveImpDetails}"/>
+                                </td>
+                                <td>
+                                    
+                                </td>
+                            </tr>
+                        </aura:if>
+                    </table>
+                    
+                </lightning:layout>
+            </div> 
+        </aura:if>
+    </div>  
+    <aura:if isTrue="{!v.showCB}">
+        <!--<c:CreateBusinessComponent showCB="{!v.showCB}" recordId="{!v.OpportunitId}" singleRec="{!v.objCommonWrap.objAcc}" />-->
+        <c:CreateBusinessComponent recordTypeName="{!v.recordTypeName}" showCB="{!v.showCB}" recordId="{!v.OpportunitId}" singleRec="{!v.objCommonWrap.objAcc}" />
+    </aura:if>
+     <!--BIRDEYE-100480 SFDC:Automate a way to send payment link to clients-->
+    <aura:if isTrue="{!v.ShowContactforpayment}" >
+        <c:ChooseContactForPayment ShowContactforpayment="{!v.ShowContactforpayment}" recordId="{!v.OpportunitId}" aura:id="cComp"/>
+    </aura:if>
+    
+</aura:component>

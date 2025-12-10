@@ -1,0 +1,117 @@
+<aura:component controller="RetentionScoreController" implements="flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId" access="global" >
+	<aura:attribute name="recordId" type="String" /> 
+    <aura:attribute name="advice" type="String" /> 
+    <aura:attribute name="objAdvice" type="LIST" default="[]" />
+     <aura:attribute name="objName" type="String" default="Lead" /> 
+    <aura:attribute name="helpImprove" type="String" default=""/> 
+    <aura:attribute name="isDisplay" type="Boolean" default="false"/> 
+    <aura:attribute name="displayAnnualOnlyUs" type="Boolean" default="false"/>
+	<aura:attribute name="displayAnnualOnlyAu" type="Boolean" default="false"/>  
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:attribute name="retentionObject" type="Object" default="{}"/>
+    
+    <aura:if isTrue="{!v.isDisplay}">
+        <div class="slds-box" style="background: white;">
+            <div>
+                <aura:if isTrue="{!or(v.objName=='Lead',v.objName=='Opportunity')}">
+                	<h3 style="background: #f3f3f3;font-size: 1.3em;"><b>Deal Quality</b></h3>
+                </aura:if>
+                <aura:if isTrue="{!v.objName=='Account'}">
+                    <h3 style="background: #f3f3f3;font-size: 1.3em;"><b>Expected Retention</b></h3>
+                </aura:if>
+                <div>
+                    <div class="custom-box" style="background: #ffffff; border-bottom-style: ridge; padding: 7PX;">
+                        <aura:if isTrue="{!or(v.objName=='Lead',v.objName=='Opportunity')}">
+                        	<h3 style="font-size: 1.1em;">Deal Quality Score <lightning:helptext content="The Deal Quality Score represents the likelihood of retaining this customer in the future, and it should be above 80%. Please refer to the steps below for guidance on improving the deal quality score." /></h3>
+                        </aura:if>
+                        <aura:if isTrue="{!v.objName=='Account'}">
+                        	<h3 style="font-size: 1.1em;">Retention Score <lightning:helptext content="The Retention Score represents the likelihood of retaining this customer in the future, and it should be above 80%. Please refer to the steps below for guidance on improving the retention score." /></h3>
+                        </aura:if>
+                        <div style="padding-left: 10px;">
+                            <aura:if isTrue="{!v.retentionObject.score>=80}">
+                                <b style="padding: 3px;">{!v.retentionObject.score}%</b>
+                                <aura:set attribute="else">
+                                    <b style="color: red; padding: 3px;">{!v.retentionObject.score}%</b>
+                                </aura:set>
+                            </aura:if>   
+                        </div>
+                    </div>                
+                    <div style="padding-bottom: 2px;"></div>
+                    <div class="custom-box" style="background: #ffffff;border-bottom-style: ridge;padding: 7PX;">
+                        <aura:if isTrue="{!v.objName=='Account'}">
+                        	<h3 style="font-size: 1.1em;">Current contributors to retention score <lightning:helptext class="paddingCls" content="Looking at historic customers, we identified 8 major factors that drive higher retention. Below are the factors with their weights contributing to the retention score." /></h3>
+                        </aura:if>
+                        <aura:if isTrue="{!or(v.objName=='Lead',v.objName=='Opportunity')}">
+                        	<h3 style="font-size: 1.1em;">Current contributors to deal quality score <lightning:helptext class="paddingCls" content="Looking at historic customers, we identified 8 major factors that improve deal quality score. Below are the factors with their weights contributing to the deal quality score." /></h3>
+                        </aura:if>
+                        <div style="padding-left: 10px;">
+                            <ul class="slds-list_dotted">                            
+                            <aura:iteration items="{!v.retentionObject.weights}" var="contVar">
+                                <!--aura:if isTrue="{!and(v.objName=='Account',contVar.name!='Google listings available')}">
+                                    <li><p style="padding: 0px;"> {!contVar.name}: <span style="color:#35dd35;">{!contVar.value}&nbsp;</span><span style="color:blue;">({!contVar.weight}%)</span></p> </li>
+                                </aura:if>
+                                <aura:if isTrue="{!v.objName!='Account'}">
+                                    <li><p style="padding: 0px;"> {!contVar.name}: <span style="color:#35dd35;">{!contVar.value}&nbsp;</span><span style="color:blue;">({!contVar.weight}%)</span></p> </li>
+                                </aura:if-->
+                                <li><p style="padding: 0px;"> {!contVar.name}: <b>{!contVar.value}&nbsp;</b><span>({!contVar.weight}%)</span></p> </li>
+                     
+                            </aura:iteration>
+                            </ul>
+                        </div>	
+                    </div>
+                    <div style="padding-bottom: 2px;"></div>
+                    <div class="custom-box" style="background: #ffffff;padding: 7PX;">
+                        <aura:if isTrue="{!v.objName=='Lead'}">
+                            <h3 style="font-size: 1.1em;">Steps to improve deal quality score <lightning:helptext class="helpImprove" content="Do you want to make this customer more sticky?
+Here's what you can do to improve the deal quality score.
+The score is recalculated in real time with every change, providing you with an estimate of the deal quality score." />
+                            </h3>
+                        </aura:if>
+                        <aura:if isTrue="{!v.objName=='Opportunity'}">
+                            <h3 style="font-size: 1.1em;">Steps to improve deal quality score <lightning:helptext class="helpImprove" content="Do you want to make this customer more sticky?
+Here's what you can do to improve the deal quality score.
+The score is recalculated in real time with every change, providing you with an estimate of the deal quality score.
+Note: The deal quality score is ONLY calculated for new business opportunities. It is NOT calculated for renewal, upsell, or downsell opportunities." />
+                            </h3>
+                        </aura:if>
+                        <aura:if isTrue="{!v.objName=='Account'}">
+                            <h3 style="font-size: 1.1em;">Steps to improve retention score <lightning:helptext class="helpImprove" content="Do you want to make this customer more sticky?
+Here's what you can do to improve the retention score.
+The score is recalculated in real time with every change, providing you with an estimate of the retention score.
+Note: For the Upmarket segment, the retention score is calculated ONLY at the parent account level and is not applicable to child locations. However, in the Channel segment, instead of the reseller level, the retention score is available at each business level." />
+                            </h3>
+                        </aura:if>
+                        <!--div style="padding-left: 10px;">
+                            <p style="padding: 3px;"><aura:unescapedHtml value="{!v.retentionObject.advice}" /></p>
+                        </div-->
+                        
+                        <div style="padding-left: 10px;">
+                            <ul class="slds-list_dotted">                            
+                                <aura:iteration items="{!v.objAdvice}" var="contVar">                               
+                                    <li><p style="padding: 0px;"><aura:unescapedHtml value="{!contVar}" /></p> </li>
+                                </aura:iteration>
+                            </ul>
+                        </div>
+                    </div>
+                    <div style="padding-bottom: 2px;"></div>
+                </div>
+                <div style="background: #ffffff;border-bottom-style: ridge;padding: 7PX;"></div><br/>
+                <div>
+                    <aura:if isTrue="{!v.displayAnnualOnlyUs}">
+                        <aura:if isTrue="{!v.objName=='Opportunity'}">
+                            <h3 style="font-size: 1.1em;">Allowed Contract/Billing <lightning:helptext content="This opportunity can only be generated with an 'Annual' billing frequency due to the permitted combination of 'Google Review Count' and 'Industry'." /></h3>
+                            <b style="color: red; padding: 3px;">Annual Only</b>
+                        </aura:if> 
+                    </aura:if>
+					<aura:if isTrue="{!v.displayAnnualOnlyAu}">
+                        <aura:if isTrue="{!v.objName=='Opportunity'}">
+                            <h3 style="font-size: 1.1em;">Allowed Contract/Billing <lightning:helptext content="This quote can only be generated with an 'Annual' billing frequency based on the Opportunity’s sub-industry criteria." /></h3>
+                            <b style="color: red; padding: 3px;">Annual Only</b>
+                        </aura:if> 
+                    </aura:if>
+                </div>
+            </div>
+        </div>
+    </aura:if>
+    
+</aura:component>

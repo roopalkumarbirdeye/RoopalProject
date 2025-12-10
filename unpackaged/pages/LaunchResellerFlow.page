@@ -1,0 +1,32 @@
+<apex:page standardController="Opportunity" extensions="ResellerFlowCtrl" showHeader="false">
+    <apex:includeLightning />    
+    <div id="LightningComponentid" />  
+    <apex:slds />
+    <script>
+    //Launch Aura Flow
+    
+    $Lightning.use("c:ResellerFlowApp", function() {
+        $Lightning.createComponent("c:ResellerMasterFlow",
+                                   {
+                                       OpportunityId: '{!OpportunityId}'
+                                   },
+                                   "LightningComponentid",
+                                   function(cmp) {
+                                       console.log('LWC Componenet added in VF page');
+                                   });
+    });
+    
+    /*
+    // Launch LWC Flow
+    $Lightning.use("c:ResellerFlowApp", function() {
+        $Lightning.createComponent("c:ResellerMaster",
+                                   {
+                                       oppid: '{!OpportunityId}'
+                                   },
+                                   "LightningComponentid",
+                                   function(cmp) {
+                                       console.log('LWC Componenet added in VF page');
+                                   });
+    });*/
+    </script>
+</apex:page>

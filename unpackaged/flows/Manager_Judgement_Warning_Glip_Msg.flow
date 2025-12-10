@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Manager_Judgement_Warning</name>
+        <label>Manager Judgement Warning</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <actionName>04kPA0000009LWfNotFound</actionName>
+        <actionType>outboundMessage</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+    </actionCalls>
+    <apiVersion>62.0</apiVersion>
+    <environments>Default</environments>
+    <interviewLabel>Manager Judgement Warning Glip Msg {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Manager Judgement Warning Glip Msg</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Manager_Judgement_Warning</targetReference>
+        </connector>
+        <filterFormula>AND(
+OR(
+ISPICKVAL({!$Record.Type}, &apos;New Business&apos;),
+ISPICKVAL({!$Record.Type}, &apos;Existing Business&apos;)
+),
+ISPICKVAL({!$Record.Manager_Judgement__c}, &apos;&apos;),
+ISPICKVAL({!$Record__Prior.StageName}, &apos;Align&apos;),
+OR(
+ISPICKVAL({!$Record.StageName}, &apos;Acceptance&apos;),
+ISPICKVAL({!$Record.StageName}, &apos;Negotiate&apos;),
+ISPICKVAL({!$Record.StageName}, &apos;Finalize&apos;)
+),
+NOT({!$Record.IsClosed})
+)</filterFormula>
+        <object>Opportunity</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Obsolete</status>
+</Flow>

@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>58.0</apiVersion>
+    <decisions>
+        <name>Create_10_DLC_Case_Record</name>
+        <label>Create 10 DLC Case Record</label>
+        <locationX>182</locationX>
+        <locationY>431</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Create_Case</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>get_Account_Records</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>X10DLC_Registration_Case</targetReference>
+            </connector>
+            <label>Create Case</label>
+        </rules>
+    </decisions>
+    <description>BIRD-152565 Remove onboarding detail field ref. in Case description formula X10DLC_Reg_Reason_for_not_setup__c</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>CaseDescription</name>
+        <dataType>String</dataType>
+        <expression>&apos;10DLC Registration Failed, please reach out to customer to resolve and help with successful registration.&apos;</expression>
+    </formulas>
+    <formulas>
+        <name>CaseOwnerID</name>
+        <dataType>String</dataType>
+        <expression>IF(
+	AND(
+		ISPICKVAL({!get_Account_Records.Customer_Segment__c}, &apos;Small Business&apos;),
+		NOT(
+			OR(
+				ISPICKVAL({!get_Account_Records.Onboard_Status__c}, &apos;Implemented&apos;) ,
+				ISPICKVAL({!get_Account_Records.Onboard_Status__c}, &apos;Failed&apos;) ,
+				ISPICKVAL({!get_Account_Records.Onboard_Status__c}, &apos;Could not Onboard&apos;) 
+			)
+		)
+	), 
+	IF(NOT(ISBLANK( {!get_Account_Records.Onboard_Rep__c})),  {!get_Account_Records.Onboard_Rep__c}, &apos;005360000021APuAAM&apos;),
+	IF(NOT(ISBLANK( {!get_Account_Records.CC_Rep__c})),  {!get_Account_Records.CC_Rep__c}, &apos;005360000021APuAAM&apos;) 
+)</expression>
+    </formulas>
+    <formulas>
+        <name>CaseSubject</name>
+        <dataType>String</dataType>
+        <expression>&apos;10DLC Registration Failed for - &apos;+{!get_Account_Records.Name}</expression>
+    </formulas>
+    <interviewLabel>Create Cases for 10DLC Registration Failure {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Create Cases for 10DLC Registration Failure</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>X10DLC_Registration_Case</name>
+        <label>10DLC Registration Case</label>
+        <locationX>50</locationX>
+        <locationY>539</locationY>
+        <inputAssignments>
+            <field>AccountId</field>
+            <value>
+                <elementReference>get_Account_Records.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Auto_Assignment__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Case_Reason_dependent__c</field>
+            <value>
+                <stringValue>Task</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <elementReference>CaseDescription</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Modules__c</field>
+            <value>
+                <stringValue>Messenger</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Origin</field>
+            <value>
+                <stringValue>System generated</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>CaseOwnerID</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Sub_module__c</field>
+            <value>
+                <stringValue>10DLC Registration Failure</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>CaseSubject</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Type</field>
+            <value>
+                <stringValue>Support</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <name>get_Account_Records</name>
+        <label>get Account Records</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Create_10_DLC_Case_Record</targetReference>
+        </connector>
+        <filterLogic>1 AND (2 OR 3 OR 4 OR 5)</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Account__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Customer_Segment__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Small Business</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Customer_Segment__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Mid Market</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Customer_Segment__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Commercial</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Customer_Segment__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Enterprise</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>get_Account_Records</targetReference>
+        </connector>
+        <filterFormula>AND(
+ISCHANGED({!$Record.DLC_Registration_status__c}),
+ISPICKVAL({!$Record.DLC_Registration_status__c}, &apos;Failed&apos;),
+NOT(ISBLANK({!$Record.Account__c}))
+)</filterFormula>
+        <object>Onboarding_Detail__c</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>10DLC Registration Failure Case Creation</description>
+        <name>Create10DLCRegistrationFailure</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Case</objectType>
+    </variables>
+</Flow>

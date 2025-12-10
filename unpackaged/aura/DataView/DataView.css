@@ -1,0 +1,18 @@
+.THIS {
+   
+}
+
+.THIS .layoutItems {
+    background: aliceblue;
+    text-align: center;
+}
+
+.THIS .slds-button {
+    margin-top: 10px;
+	margin-bottom: 10px;
+}
+
+.THIS .headercls {
+    padding-top: 10px;
+    
+}

@@ -1,0 +1,4 @@
+<aura:event type="COMPONENT">
+    <aura:attribute name="childLocationName" type="String"/>
+    <aura:attribute name="billingSelectedOption" type="String"/>
+</aura:event>

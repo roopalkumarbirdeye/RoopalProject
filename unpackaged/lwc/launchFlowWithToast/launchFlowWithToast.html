@@ -1,0 +1,15 @@
+<template>
+    <template if:true={approvalStatus}>
+        <lightning-card>
+            <!-- Centered title -->
+            <h1 style="text-align:center; font-size:1.2rem; font-weight:bold; padding-top: 0.5rem;">
+                Approved And Saved On Opportunity Failed
+            </h1>
+
+            <!-- Centered, bold, big red text -->
+            <div style="color:red; white-space:pre-wrap; text-align:center; font-weight:bold; font-size:1.1rem; padding: 1rem 0;">
+                {approvalStatus}
+            </div>
+        </lightning-card>
+    </template>
+</template>

@@ -1,0 +1,25 @@
+.THIS .upsellDataContainer {
+	padding-bottom: 30px;
+}
+.THIS .selectListPlan{
+}
+.THIS .selectListPlan table th {
+	background-color: #999;
+    color: #999;
+}
+
+.THIS .selectListPlan table td {
+	padding: 10px 30px;
+}
+
+.THIS .toggleBtn {
+    background: #999;
+    color:#fff;
+}
+.THIS .selectList table td:first-child {
+    text-align: left;
+}
+.THIS .slds-button:hover {
+    background: #999;
+    color: #fff;
+}

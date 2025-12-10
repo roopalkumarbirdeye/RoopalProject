@@ -1,0 +1,229 @@
+<aura:component controller="LocationLevelBillingController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+	<aura:attribute name="locationObj" type="LIST" default="[{'name':'','countryCode':'','zip':'','phoneNumberOnly':'','phone':'','alias':'','isCorporateVal': false,'isCorporate': 0,'phoneLabel':'','isdCode':'','message':''}]" />
+    <aura:attribute name="billingoptions" type="List" default="[
+    {'label': 'Use the same billing information for all locations', 'value': 'Location Level Billing-Same Billing'},
+    {'label': 'Use separate billing information for each location', 'value': 'Location Level Billing-Separate Billing'}
+    ]"/>
+    <aura:attribute name="billingSelectedOption" type="String" default="Location Level Billing-Same Billing"/>
+    <aura:attribute name="selectedlocationData" type="LIST" default="[]"/>
+    <aura:attribute name="locationData" type="LIST" default="[]"/>
+    <aura:attribute name="countryData" type="LIST" default="[]"/>
+    <aura:attribute name="stateData" type="LIST" default="[]"/>
+    <aura:attribute name="isLoader" type="Boolean" default="false" />
+    <aura:attribute name="selectAll" type="Boolean" default="false" />
+    <aura:attribute name="oppData" type="Opportunity" default="{}" />
+    <aura:attribute name="showSection" type="String" default="Billing"/>
+    <aura:attribute name="NoOfLocation" type="Integer" default="0"/>
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:registerEvent name="locationLevelEvent" type="c:LocationLevelComponentEvent"/>
+	<ltng:require scripts="{!join(',', $Resource.jquery351, $Resource.libphonenumber)}" afterScriptsLoaded="{!c.initJQuery}"/>
+
+    <aura:if isTrue="{!v.isLoader}">
+        <div class="loader">
+            <lightning:spinner alternativeText="Loading" size="large" />
+        </div>
+    </aura:if>
+    
+    <div id="mainDivId" class="slds-box" style="background: ghostwhite;">
+        <aura:if isTrue="{!v.showSection=='Billing'}">
+            <div style="display: flex;">
+                <div style="width: 80%;">
+                    <lightning:radioGroup name="radioGroupRequired"
+                                          label="Billing Options"
+                                          options="{!v.billingoptions }"
+                                          value="{!v.billingSelectedOption }"
+                                          type="radio"
+                                          required="true"
+                                          onchange="{! c.billingOption }"/>
+                </div>
+                <div style="text-align: right;width: -webkit-fill-available;">
+                    <lightning:button variant="brand" label="Refresh" title="Refresh" onclick="{! c.doInit }" />
+                    <lightning:button variant="brand" label="Create locations in BE dashboard" title="Create locations in BE dashboard" onclick="{! c.addLocation }" />
+                </div>
+            </div>
+            <div style="display: flex; padding-top:10px;padding-bottom:10px;">
+                <div style="width: 80%;">
+                    <b>Purchased Location: {!v.NoOfLocation}</b>
+                    <b style="padding-left:20px;">Dashboard Location: {!v.locationData.length}</b>
+                    
+                </div>
+                <div style="text-align: right;width: -webkit-fill-available;"><b>Selected Location: {!v.selectedlocationData.length}</b></div>
+            
+            </div>
+            <div id="displayTableId" style="display: flex;">
+                    <div class="wrapperDiv" id="modal-content-id-1" style="overflow-x: auto;width: 40%;height: 200px;">
+                        <aura:if isTrue="{!v.locationData.length>0}">  
+                        <table id="customers">
+                            <thead>
+                                <tr>
+                                    <th style="width: 35%;">Location Name</th>
+                                    <th style="width: 5%;">
+                                        <lightning:input type="checkbox" label="" name="" checked="{!v.selectAll}" onchange="{! c.selectAll }" size="xx-small"/>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <aura:iteration items="{!v.locationData}" var="contVar" indexVar="index">
+                                <tr>
+                                    <td style="word-break: break-all;">
+                                        <b>{!contVar.name}-({!contVar.businessnumber})</b>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <aura:if isTrue="{!v.billingSelectedOption=='Location Level Billing-Same Billing'}">
+                                            <lightning:input type="checkbox" label="" name="{!index}" checked="{!contVar.isSelected}" onchange="{! c.selectLocation }" size="xx-small"/>
+                                            
+                                        </aura:if>
+                                        <aura:if isTrue="{!v.billingSelectedOption!='Location Level Billing-Same Billing'}">
+                                            <lightning:input type="checkbox" label="" name="{!index}" checked="{!contVar.isSelected}"  onchange="{! c.selectLocation }" size="xx-small"/>
+                                        </aura:if>
+                                    </td>
+                                </tr>
+                            </aura:iteration>
+                        </table>
+                    
+                    <aura:set attribute="else">
+                        <b>Location not found in Dashboard.Please create location in dashboard.</b>
+                    </aura:set>
+                </aura:if>
+                </div>
+                <div style="width: 60%;padding-left: 50px;">
+                    <div class="wrapperDiv" style="overflow-x: auto;height: 200px;">
+                        <aura:if isTrue="{!v.selectedlocationData.length>0}">  
+                            <table id="customers">
+                                <tr>
+                                    <th style="width: 30%;">Location Name</th>
+                                    <th style="width: 10%;">Payment Status</th>
+                                    <aura:if isTrue="{!v.billingSelectedOption=='Location Level Billing-Separate Billing'}">
+                                        <th style="width: 10%;">Action</th>
+                                    </aura:if>
+                                </tr>
+                                <aura:iteration items="{!v.selectedlocationData}" var="contVar" indexVar="index">
+                                    <tr>
+                                        <td style="word-break: break-all;">
+                                            <b>{!contVar.name}-({!contVar.businessnumber})</b>
+                                        </td>
+                                        <td style="text-align: center;">
+                                            <b>{!contVar.paymentStatus}</b>
+                                        </td>
+                                        <aura:if isTrue="{!v.billingSelectedOption=='Location Level Billing-Separate Billing'}">
+                                            <td style="text-align: center;">
+                                                <span><lightning:button variant="brand" name="{!index}" label="Payment" title="Payment" onclick="{!c.makePayment }" disabled="{!contVar.paymentStatus=='Paid'}"/></span>
+                                            </td>
+                                        </aura:if>
+                                    </tr>
+                                </aura:iteration>
+                            </table>
+                        </aura:if>
+                    </div>
+                    <aura:if isTrue="{!AND(v.billingSelectedOption=='Location Level Billing-Same Billing',v.selectedlocationData.length>0)}">
+                        <div style="padding: inherit;text-align: center;">
+                            <span><lightning:button variant="brand" name="0" label="Payment" title="Payment" onclick="{!c.makePayment }"/></span>
+                        </div>
+                    </aura:if>
+                </div>
+                
+            </div>
+        </aura:if>
+        <aura:if isTrue="{!v.showSection=='AddLocation'}">
+            <div class="c-container">
+                <lightning:layout multipleRows="true">
+                    <lightning:layoutItem padding="around-small" size="12">
+                        <div class="page-section page-header " style="padding: inherit;text-align: center;">
+                            <h5 style="font-size: 1.5em;">You can add upto 5 locations at a time</h5>
+                        </div>
+                    </lightning:layoutItem>
+                </lightning:layout>
+                <aura:iteration items="{!v.locationObj}" var="contVar" indexVar="index">
+                    <div>
+                        <aura:if isTrue="{!index!=0}">
+                            <div style="BORDER-TOP: black 1px solid;"></div>
+                        </aura:if>
+                        <aura:if isTrue="{!v.locationObj.length>1}">                            
+                            <div style="text-align: right;padding-top: 10px;">
+                                <span style="padding: inherit;text-align: center;">
+                                    <lightning:button variant="brand" name="{!index}" label="Remove" title="Remove" onclick="{!c.removeLocation}"/>
+                                </span>
+                            </div>
+                        </aura:if>
+                        <aura:if isTrue="{!contVar.message!=''}">
+                            <div class="slds-notify slds-notify_alert slds-alert_warning" role="alert">
+                                <span class="slds-assistive-text">warning</span>
+                                <h2 style="color: white;">{!contVar.message}</h2>
+                            </div>
+                            <br/>
+                        </aura:if>
+                        <lightning:layout multipleRows="true">
+                            
+                            <lightning:layoutItem padding="around-small" size="6">
+                                <div class="page-section page-header">
+                                    <lightning:input name="input4" aura:id="reqField" required="true" value="{!contVar.name}" label="Location name" placeholder="Please enter location name."/>
+                                </div>
+                            </lightning:layoutItem>
+                            <lightning:layoutItem padding="around-small" size="6">
+                                <div class="page-section page-header">
+                                    <!--lightning:input name="input4" value="{!contVar.countryCode}" label="Country" /-->
+                                    <lightning:select name="{!index}" aura:id="selectId" required="true" label="Country" value="{!contVar.countryCode}" onchange="{!c.changeCountry}">
+                                        <option text="None" value=""/>
+                                        <aura:iteration items="{!v.countryData}" var="option">
+                                            <option text="{!option.name}" value="{!option.code}"/>
+                                        </aura:iteration>
+                                    </lightning:select>
+                                </div>
+                            </lightning:layoutItem>
+                            <lightning:layoutItem padding="around-small" size="6">
+                                <div class="page-section page-header">
+                                    <lightning:input name="input4" aura:id="reqField" value="{!contVar.zip}" label="Zipcode" required="true" placeholder="Please enter zipcode"/>
+                                </div>
+                            </lightning:layoutItem>
+                            <lightning:layoutItem padding="around-small" size="2">
+                                <div class="page-section page-header">
+                                    <lightning:select name="{!index}" aura:id="selectId" label="ISD Code"  required="true" value="{!contVar.phoneLabel}" onchange="{!c.changePhone}">
+                                        <option text="None" value=""/>
+                                        <aura:iteration items="{!v.countryData}" var="option">
+                                            <option text="{!option.displayLabel}" value="{!option.displayLabel}"/>
+                                        </aura:iteration>
+                                    </lightning:select>
+                                </div>
+                            </lightning:layoutItem>
+                            <lightning:layoutItem padding="around-small" size="4">
+                                <div class="page-section page-header" id="phoneId">
+                                    <lightning:input name="input4" aura:id="reqField" value="{!contVar.phoneNumberOnly}" label="Phone" placeholder="Please enter number"  required="true" class="inputPhone" disabled="{!or(contVar.phoneLabel=='',contVar.phoneLabel=='None')}" />
+                                </div>
+                            </lightning:layoutItem>
+                            <lightning:layoutItem padding="around-small" size="6">
+                                <div class="page-section page-header">
+                                    <lightning:input name="input4" value="{!contVar.alias}" label="Alias name" placeholder="Please enter alias"/>
+                                </div>
+                            </lightning:layoutItem>
+                            <lightning:layoutItem padding="around-small" size="6">
+                                <div class="slds-form-element__label">
+                                    <b>Mark as corporate</b>
+                                </div>
+                                <div class="page-section page-header">
+                                    <lightning:input type="checkbox" label="" name="" checked="{!contVar.isCorporateVal}"  size="xx-small"/>
+                                </div>
+                            </lightning:layoutItem>
+                        </lightning:layout>
+                    </div>
+                </aura:iteration>
+                <aura:if isTrue="{!v.locationObj.length!=5}">
+                <lightning:layout>
+                    <lightning:layoutItem padding="around-small" size="12">
+                        <div style="text-align: left;">
+                            <span style="padding: inherit;text-align: center;"><lightning:button variant="brand" name="0" label="Add another location" title="Add another location" onclick="{!c.addMoreLocation }"/></span>
+                    	</div>
+                    </lightning:layoutItem>
+                </lightning:layout>
+                </aura:if>
+                <lightning:layout>
+                    <lightning:layoutItem padding="around-small" size="12">
+                        <div style="padding: inherit;text-align: center;">
+                            <span style="padding: inherit;text-align: center;"><lightning:button variant="brand" name="0" label="Cancel" title="Cancel" onclick="{!c.cancelLocation }"/></span>
+                            <span style="padding: inherit;text-align: center;"><lightning:button variant="brand" name="0" label="Save" title="Save" onclick="{!c.saveNewLocation }"/></span>                       	
+                        </div>
+                    </lightning:layoutItem>
+                </lightning:layout>
+            </div>
+        </aura:if>
+    </div>
+</aura:component>

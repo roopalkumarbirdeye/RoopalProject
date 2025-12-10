@@ -1,0 +1,15 @@
+.THIS {
+}
+
+.THIS label{
+    display:block!important;
+}
+
+.THIS .inputContainer{
+    width: inherit;
+}
+
+.THIS .title{
+    font-size: large!important;
+    font-weight: bold!important;
+}

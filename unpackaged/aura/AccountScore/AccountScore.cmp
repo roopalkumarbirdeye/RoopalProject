@@ -1,0 +1,38 @@
+<aura:component controller="AccountScoreClass" implements="flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId" access="global" >
+	<aura:attribute name="recordId" type="String" />
+    <aura:attribute name="accountScoreObject" type="Object" default="{}"/>
+    <aura:attribute name="accScore" type="Integer" default="0"/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    
+    <div class="slds-box" style="background: white;">
+            <div>
+                <h3 style="background: #f3f3f3;font-size: 1.3em;"><b>Account Score: <lightning:formattedNumber value="{!v.accScore}" maximumFractionDigits="0"/> % </b></h3>
+                <div>
+             
+                    <div style="padding-bottom: 2px;"></div>
+                    <div class="custom-box" style="background: #ffffff;border-bottom-style: ridge;padding: 7PX;">
+                        <div style="padding-left: 10px;">
+                            <ul class="slds-list_dotted">                            
+                                <aura:iteration items="{!v.accountScoreObject}" var="accmain">
+                                    <div style="display: flex;">
+                                        <li><p style="padding: 0px;"><b>{!accmain.sectionName}: {!accmain.mainSectionscore}&nbsp;</b><span>%</span></p> </li>
+                                        <lightning:helptext content="{!accmain.helpText}"></lightning:helptext>
+                                    </div>
+                                        <ul class="slds-list_dotted">                            
+                                        <aura:iteration items="{!accmain.subSection}" var="accSec">
+
+                                            	<li><p style="padding: 0px;" class="{!accSec.colorCode}"> {!accSec.scoreLabel}: <b>{!accSec.scoreText}</b></p> </li>
+					                                            
+                                            
+                                        </aura:iteration>
+                                    </ul>
+                                </aura:iteration>
+                            </ul>
+                        </div>	
+                    </div>
+                    <div style="padding-bottom: 2px;"></div>
+                </div>
+            </div>
+        </div>
+    
+</aura:component>

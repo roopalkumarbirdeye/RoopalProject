@@ -1,0 +1,5 @@
+<apex:page standardController="Lead" showHeader="false">
+  <apex:pageBlock >
+        <apex:iframe src="https://lead.birdeye.com/LeadEnrichment/Prospector/activity.php?leadId={!Lead.Id}" scrolling="true" id="theIframe"/>
+    </apex:pageBlock>
+</apex:page>

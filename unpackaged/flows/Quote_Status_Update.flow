@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <decisions>
+        <name>Envelope_Status_Change</name>
+        <label>Envelope Status Change</label>
+        <locationX>578</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Status_Sent</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.dsfs__Envelope_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Sent</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Quote_Status_Change</targetReference>
+            </connector>
+            <label>Status Sent</label>
+        </rules>
+        <rules>
+            <name>Status_Completed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.dsfs__Envelope_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Completed</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Quote_Status_Change_2</targetReference>
+            </connector>
+            <label>Status Completed</label>
+        </rules>
+        <rules>
+            <name>Status_Voided</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.dsfs__Envelope_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Voided</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Quote_Status_Change_3</targetReference>
+            </connector>
+            <label>Status Voided</label>
+        </rules>
+        <rules>
+            <name>Status_Declined</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.dsfs__Envelope_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Declined</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Quote_Status_Voided</targetReference>
+            </connector>
+            <label>Status Declined</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <interviewLabel>Quote Status Update {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Quote Status Update</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Quote_Status_Change</name>
+        <label>Quote Status Change</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <inputAssignments>
+            <field>SBQQ__Status__c</field>
+            <value>
+                <stringValue>Contract Sent</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.Quote__r</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Quote_Status_Change_2</name>
+        <label>Quote Status Change 2</label>
+        <locationX>314</locationX>
+        <locationY>431</locationY>
+        <inputAssignments>
+            <field>SBQQ__Status__c</field>
+            <value>
+                <stringValue>Contract Signed</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.Quote__r</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Quote_Status_Change_3</name>
+        <label>Quote Status Change 3</label>
+        <locationX>578</locationX>
+        <locationY>431</locationY>
+        <inputAssignments>
+            <field>SBQQ__Status__c</field>
+            <value>
+                <stringValue>Contract Voided</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.Quote__r</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Quote_Status_Voided</name>
+        <label>Quote Status Voided</label>
+        <locationX>842</locationX>
+        <locationY>431</locationY>
+        <inputAssignments>
+            <field>SBQQ__Status__c</field>
+            <value>
+                <stringValue>Contract Voided</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.Quote__r</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>452</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Envelope_Status_Change</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Quote__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>dsfs__DocuSign_Status__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

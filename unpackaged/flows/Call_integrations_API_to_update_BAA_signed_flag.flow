@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>BAA_Flag_Update</name>
+        <label>BAA Flag Update</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>Account.BAA_Flag_Update</actionName>
+        <actionType>outboundMessage</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <nameSegment>Account.BAA_Flag_Update</nameSegment>
+    </actionCalls>
+    <apiVersion>56.0</apiVersion>
+    <description>Migrated from the: Call integrations API to update BAA signed flag workflow rule
+Workflow rule description: BIRDEYE-50046: Call integrations API to update BAA signed flag&quot;</description>
+    <label>Call integrations API to update BAA signed flag</label>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>BAA_Flag_Update</targetReference>
+        </connector>
+        <filterFormula>AND(ISBLANK({!$Record.ParentId}) ,
+ ISCHANGED( {!$Record.BAA_Signed_Flag__c} ) ,
+ NOT( ISBLANK( {!$Record.AccountNumber} ) )
+)</filterFormula>
+        <object>Account</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

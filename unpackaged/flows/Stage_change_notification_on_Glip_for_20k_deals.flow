@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Opportunity_stage_change_notification_on_Glip_for_20k_deals</name>
+        <label>Opportunity stage change notification on Glip for 20k+ deals</label>
+        <locationX>64</locationX>
+        <locationY>544</locationY>
+        <actionName>Opportunity.Opportunity_stage_change_notification_on</actionName>
+        <actionType>outboundMessage</actionType>
+        <connector>
+            <targetReference>Check_if_Oppty_is_closed_lost</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <nameSegment>Opportunity.Opportunity_stage_change_notification_on</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>Send_Notification_on_Opportunity_Closed</name>
+        <label>Send Notification on Opportunity Closed</label>
+        <locationX>637</locationX>
+        <locationY>570</locationY>
+        <actionName>Opportunity.Send_Notification_on_Opportunity_Closed</actionName>
+        <actionType>outboundMessage</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <nameSegment>Opportunity.Send_Notification_on_Opportunity_Closed</nameSegment>
+    </actionCalls>
+    <apiVersion>55.0</apiVersion>
+    <decisions>
+        <name>Check_if_Oppty_is_closed_lost</name>
+        <label>Check if Oppty is closed lost</label>
+        <locationX>314</locationX>
+        <locationY>459</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Check_if_Oppty_is_closedlost</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record__Prior.StageName</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Closed Lost</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Closed Lost</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Send_Notification_on_Opportunity_Closed</targetReference>
+            </connector>
+            <label>Check if Oppty is closed lost</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Glip_for_20k_deals</name>
+        <label>Glip for 20k+ deals</label>
+        <locationX>50</locationX>
+        <locationY>328</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Oppty_is_closed_lost</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Glip_for_20kdeals</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.StageName</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Dead</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ACV_USD__c</leftValueReference>
+                <operator>GreaterThanOrEqualTo</operator>
+                <rightValue>
+                    <numberValue>10000.0</numberValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Stage_Prior_Value__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Opportunity_stage_change_notification_on_Glip_for_20k_deals</targetReference>
+            </connector>
+            <label>Glip for 20k+ deals</label>
+        </rules>
+    </decisions>
+    <description>BIRDEYE-108975 - Replaced ACV check with ACV (USD) check
+Migrated from the: Stage change notification on Glip for 20k+ deals workflow rule
+Workflow rule description: https://birdeye.atlassian.net/browse/BIRDEYE-85105&quot;</description>
+    <environments>Default</environments>
+    <interviewLabel>Opportunity- Stage change notification on Glip for 20k+ deals {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Opportunity- Stage change notification on Glip for 20k+ deals</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>637</locationX>
+        <locationY>125</locationY>
+        <connector>
+            <targetReference>Glip_for_20k_deals</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>StageName</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <object>Opportunity</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

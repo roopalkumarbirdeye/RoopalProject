@@ -1,0 +1,6 @@
+<apex:page standardController="task"  >
+<Apex:form >
+<h1 style='color:red;font-size:21px;'>You are not allowed to delete activity history.</h1><br/><br/>
+<apex:commandButton style="font-size:12px;" value="Back" action="{!cancel}"/>
+</Apex:form>
+</apex:page>

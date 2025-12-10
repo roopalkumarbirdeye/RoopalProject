@@ -1,0 +1,359 @@
+<aura:component controller="CreateBusinessCtrl" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickAction" 
+                access="global">
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:attribute name="objCommonWrap" type="CreateBusinessCtrl.CommonWrapper"/>
+    <aura:attribute name="countryStateWrap" type="CreateBusinessCtrl.CountryStateWrapper"/>
+    <aura:attribute name="recordId" type="String" />
+    <aura:attribute name="None" type="String" default="--None--" /> 
+    <aura:attribute name="objInfoForPicklistValues" type="account" default="{sobjectType : 'Account'}" description="object information to fetch picklist values"/>
+    <aura:attribute name="countryPicklist" type="string[]" description="store picklist options values"/>
+    <aura:attribute name="statePicklist" type="List" description="store picklist options values"/>
+    <aura:attribute name="showSaveCancelBtn" type="boolean"/>
+    <aura:attribute name="showErrorClass" type="boolean" default="false"/>
+    <aura:attribute name="currentLocation" type="String" default="Single Location"/>
+    <aura:attribute name="userpassword" type="String" />
+    <aura:attribute name="confirmPassword" type="String" />  
+    <aura:attribute name="Abnnumber" type="String"  />
+    <aura:attribute name="AbnbooleanUK" type="boolean" default="False" />
+    <aura:attribute name="AbnbooleanNZAU" type="boolean" default="False"/>
+    <aura:attribute name="showCB" type="boolean" default="False"/> 
+    <aura:attribute name="singleRec" type="sobject" default="{'sobjectType' : 'account',
+                                                             'Name' : '',
+                                                             'Website' : '',
+                                                             'AnnualRevenue' :'',
+                                                             'Rating': ''
+                                                             }"/>
+    
+    <aura:attribute name="listLocation" type="List" default="[
+                                                             {'label': 'Single Location', 'value': 'Single Location'},
+                                                             {'label': 'Multiple Location', 'value': 'Multiple Location'},
+                                                             ]"/>
+    
+    <aura:attribute name="spinner" type="boolean" default="False"/>
+    <aura:attribute name="showModal" type="boolean" default="false" />
+    <aura:attribute name="recordTypeName" type="String"/>
+        
+    <aura:attribute name="accountIds" type="List"/>
+    <aura:attribute name="showDuplicateDialog" type="boolean" default="false"/>
+    <aura:attribute name="disableCreateBusiness" type="boolean" default="false"/>
+    
+    <!--<aura:attribute name="accountIds" type="account[]" default="{sobjectType : 'Account'}" description="object information to fetch picklist values"/>-->
+
+  
+
+    <aura:if isTrue="{!v.showCB}">
+        <div style="width:70%;">  
+            <section role="dialog" tabindex="-1"  class="slds-modal slds-fade-in-open slds-modal_medium slds-scrollable_y" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" >
+                <header class="slds-modal__header" style="width:70%; height:12%; margin-left: 15%;">  
+                    <aura:if isTrue="{!equals(v.recordTypeName,'Channel')}">
+                        <h2 id="modal-heading-01" class="slds-modal__title slds-hyphenate"><strong>Create Business (Reseller)</strong></h2>
+                        <aura:set attribute="else">
+                            <h2 id="modal-heading-01" class="slds-modal__title slds-hyphenate"><strong>Create Business</strong></h2>
+                        </aura:set>
+                    </aura:if>
+                    
+                    <div style="margin-top:3px;">
+                        Create a demo business in the Birdeye dashboard
+                    </div>
+                </header>
+                <div class="slds-modal__container " style="background-color:white !important;padding-top:0px;">
+                    <!-- Loading spinner Start--> 
+                    <aura:if isTrue="{!v.spinner}">
+                        <div class="exampleHolder">
+                            <lightning:spinner alternativeText="Loading....Please wait" size="medium" />
+                        </div>
+                    </aura:if>
+                    <!-- Loading spinner end--> 
+                    
+                    <div class="detailCont">                           
+                        <div class="slds-section slds-is-open" aura:id="CBSection">
+                            <!--section header-->
+                            <h3 class="slds-section__title">
+                                <button aria-controls="CB" class="slds-button slds-section__title-action">                
+                                    <span class="slds-truncate" title="Business Information"><strong>Business Information</strong></span>
+                                </button>
+                            </h3>
+                            <!--section body-->
+                            
+                            <div class="slds-section__content" id="CBSection">    
+                                <aura:if isTrue="{!!equals(v.recordTypeName,'Channel')}">
+                                    <lightning:layout>
+                                        <h3 style="padding: 12px 0 10px 10px;margin-right: 96px;font-family: inherit;" >Business Type<span style="color:red">*</span></h3>
+                                        <lightning:radioGroup name="myFruits" 
+                                                              label=""
+                                                              options="{! v.listLocation }"
+                                                              value="{! v.currentLocation}"
+                                                              type="radio"
+                                                              class="customRadioCls"
+                                                              required = ""
+                                                              onchange ="{!c.onRadioChange}"
+                                                              />
+                                    </lightning:layout>
+                                </aura:if>
+                                <lightning:layout>
+                                    <lightning:layoutItem size="6" padding="around-small">
+                                        <label  style="font-family: inherit;"> Name<span style="color:red">*</span></label>
+                                        <!--<lightning:input type="text" label="Name" variant="label-stacked"  name="input5"  required="true" value="{!v.objCommonWrap.objAcc.Name}" messageWhenValueMissing="Name is mandatory."/>-->
+                                        <ui:inputText   aura:id="validName"
+                                                      label=""
+                                                      value="{!v.objCommonWrap.objAcc.Name}"
+                                                      />                           
+                                    </lightning:layoutItem>
+                                    
+                                    <!-- Display Phone Number only when it is single location business -->
+                                    <aura:if isTrue="{!and(equals(v.currentLocation, 'Single Location'), !equals(v.recordTypeName, 'Channel'))}">
+                                        
+                                        <lightning:layoutItem size="6" padding="around-small" >
+                                            <label style="font-family: inherit;">Phone number<span style="color:red">*</span></label>
+                                            <!--<lightning:input type="text" required="true" aura:id="Phone"  label="Phone number" variant="label-stacked" value="{!v.objCommonWrap.objAcc.Phone}" messageWhenValueMissing="Phone is mandatory."/>-->
+                                            
+                                            <ui:inputText   aura:id="validPhone"
+                                                          label=""
+                                                          value="{!v.objCommonWrap.objAcc.Phone}"
+                                                          />                         
+                                        </lightning:layoutItem>
+                                    </aura:if>
+                                </lightning:layout>
+                                
+                                <lightning:layout multiplerows="true">
+                                    <lightning:layoutItem size="6" padding="around-small" >
+                                        <label style="font-family: inherit;">Address<span style="color:red">*</span></label>
+                                        <!--<lightning:input type="text" required="true" label="Address" variant="label-stacked" aura:id="street" placeholder="Address of Account"  value="{!v.objCommonWrap.objAcc.BillingStreet}" messageWhenValueMissing="Billing Street is mandatory."/>-->
+                                        <ui:inputText   aura:id="validaddress"
+                                                      label=""
+                                                      placeholder="Address of Account"
+                                                      value="{!v.objCommonWrap.objAcc.BillingStreet}"
+                                                      />
+                                    </lightning:layoutItem>
+                                    
+                                    <lightning:layoutItem size="3"  padding="around-small">
+                                        <label style="font-family: inherit;">City<span style="color:red">*</span></label>
+                                        <!--<lightning:input type="text" required="true" label="City" variant="label-stacked" aura:id="city"  value="{!v.objCommonWrap.objAcc.BillingCity}" messageWhenValueMissing="Billing City is mandatory."/>-->
+                                        
+                                        <ui:inputText   aura:id="validcity"
+                                                      label=""
+                                                      value="{!v.objCommonWrap.objAcc.BillingCity}"
+                                                      />
+                                    </lightning:layoutItem>
+                                    
+                                    
+                                    <lightning:layoutItem size="3" padding="around-small" >
+                                        <label style="font-family: inherit;">Zip<span style="color:red">*</span></label>
+                                        <ui:inputText   aura:id="validPostal"
+                                                      label=""
+                                                      value="{!v.objCommonWrap.objAcc.BillingPostalCode}"
+                                                      /> 
+                                        <!--<lightning:input type="text" name="input5" label="" required="" value="{!v.objCommonWrap.objAcc.BillingPostalCode}" />-->
+                                    </lightning:layoutItem>
+                                </lightning:layout>
+                                <lightning:layout multiplerows="true">
+                                    <lightning:layoutItem  size="3" padding="around-small">
+                                        <label style="font-family: inherit;">State<span style="color:red">*</span></label>
+                                        <ui:inputSelect aura:id="validstate"  label="" value="{!v.objCommonWrap.objAcc.BillingState}" disabled="{!or(equals(v.objCommonWrap.objAcc.BillingCountry,'--Select--'),empty(v.objCommonWrap.objAcc.BillingCountry))}">
+                                            <!--<ui:inputSelectOption text="" label=""/>-->
+                                            <aura:iteration items="{!v.statePicklist}" var="level">
+                                                <ui:inputSelectOption text="{!level}" label="{!level}"/>
+                                            </aura:iteration>
+                                        </ui:inputSelect>
+                                        
+                                    </lightning:layoutItem>
+                                    <lightning:layoutItem size="3" padding="around-small">
+                                        <label style="font-family: inherit;">Country<span style="color:red">*</span></label>
+                                        
+                                        <ui:inputSelect aura:id="validcountry" label="" value="{!v.objCommonWrap.objAcc.BillingCountry}" change="{! c.onChangeCountry}">
+                                            <!--<ui:inputSelectOption text="{!''}" label="{!''}"/>-->
+                                            <aura:iteration items="{!v.countryPicklist}" var="level">
+                                                <ui:inputSelectOption text="{!level}" label="{!level}" value="{!level == v.objCommonWrap.objAcc.BillingCountry}" />
+                                            </aura:iteration>
+                                        </ui:inputSelect>
+                                        
+                                    </lightning:layoutItem> 
+                                    
+                                     <aura:if isTrue="{!v.AbnbooleanNZAU}">
+                                     <lightning:layoutItem size="6" padding="around-small" >
+                                         <label style="font-family: inherit;">ABN / NZBN / VAT number</label>
+                                         <lightning:helptext content="ABN/NZBN/VAT number is a unique business identifier and would show up in Birdeye Customer Agreement. Please only enter the numbers, no letters."/>
+                                        <!--<lightning:input type="text" required="true" label="Address" variant="label-stacked" aura:id="street" placeholder="Address of Account"  value="{!v.objCommonWrap.objAcc.BillingStreet}" messageWhenValueMissing="Billing Street is mandatory."/>-->
+                                        <ui:inputText aura:id="ABNcode"  
+                                                      label=""
+                                                      placeholder=""
+                                                      value="{!v.objCommonWrap.objAcc.ABN_NZBN_VAT_Number__c}" 
+                                                      change="{! c.onChangeABNnumber}"
+                                                      />
+                                            <!--value="{!v.objCommonWrap.objAcc.ABN_NZBN_VAT_Number__c}"-->
+                                    </lightning:layoutItem>
+                                     </aura:if>
+                                    <aura:if isTrue="{!v.AbnbooleanUK}">
+                                     <lightning:layoutItem size="6" padding="around-small" >
+                                         <label style="font-family: inherit;">ABN / NZBN / VAT number</label>
+                                           <lightning:helptext content="ABN/NZBN/VAT number is a unique business identifier and would show up in Birdeye Customer Agreement. Please only enter the numbers, no letters."/>
+                                        <!--<lightning:input type="text" required="true" label="Address" variant="label-stacked" aura:id="street" placeholder="Address of Account"  value="{!v.objCommonWrap.objAcc.BillingStreet}" messageWhenValueMissing="Billing Street is mandatory."/>-->
+                                        <ui:inputText   aura:id="ABNcodeuk"
+                                                      label=""
+                                                      placeholder=""
+                                                       value="{!v.objCommonWrap.objAcc.ABN_NZBN_VAT_Number__c}" 
+                                                      change="{! c.onChangeABNnumber}"
+                                                     
+                                                      />
+                                            <!--value="{!v.objCommonWrap.objAcc.ABN_NZBN_VAT_Number__c}"-->
+                                    </lightning:layoutItem>
+                                     </aura:if>
+                                    
+                                </lightning:layout>
+                                
+                            </div>                   
+                        </div>               
+                        
+                        
+                        <!--
+                            <lightning:layout>
+                                
+                                <lightning:layoutItem size="6" padding="around-small">
+                                    <label style="font-family: inherit;font-size: 14px;">First Name</label><br/>
+                                    <ui:outputText aura:id="fName" value="{!v.objCommonWrap.objOpp.Business_Contact__r.FirstName}"/> 
+                                </lightning:layoutItem>
+                                
+                                <lightning:layoutItem size="6" padding="around-small">
+                                    <label style="font-family: inherit;font-size: 14px;">Last Name</label><br/>
+                                    <ui:outputText aura:id="fName" value="{!v.objCommonWrap.objOpp.Business_Contact__r.LastName}"/> 
+                                </lightning:layoutItem>
+                                
+                                
+                            </lightning:layout>
+                            -->
+                        <!-- Commented for BIRD-8367
+                        <div class="slds-section slds-is-open" aura:id="UInfoSection">
+                            Section header-->
+                            <!--
+                            <h3 class="slds-section__title">
+                                <button aria-controls="UInfo" class="slds-button slds-section__title-action">                
+                                    <span class="slds-truncate" title="User Information"><strong>User Information</strong></span>
+                                </button>
+                            </h3>
+                            section body-->
+                            <!--
+                            <div class="slds-section__content" id="UinfoSection">
+                                
+                                <lightning:layout>
+                                    <lightning:layoutItem size="6" padding="around-small">
+                                        <label style="font-family: inherit;">Email<span style="color:red">*</span></label>
+                                        lightning:input type="email" name="email4" disabled="true" value="{!v.objCommonWrap.contactEmail}" label="" />-->
+                                        <!--
+                                        <ui:inputEmail aura:id="validEmail" value="{!v.objCommonWrap.contactEmail}" disabled="true"/> 
+                                    </lightning:layoutItem>
+                                    
+                                    <lightning:layoutItem size="3" padding="around-small">
+                                        <label style="font-family: inherit;">Password<span style="color:red">*</span></label>
+                                        <lightning:input type="password" aura:id="validpassword" variant="label-hidden" name="input6" required="true" value="{!v.userpassword}" messageWhenValueMissing="Password is mandatory." />-->
+                                        <!--
+                                        <ui:inputSecret aura:id="validpassword" label="" class="field" value="{!v.userpassword}"/>
+                                    </lightning:layoutItem>  
+                                    
+                                    <lightning:layoutItem size="3" padding="around-small">
+                                        <label style="font-family: inherit;font-size: 14px;">Confirm Password<span style="color:red">*</span></label>
+                                        <ui:inputSecret aura:id="confirmPassword" label="" class="field" value="{!v.confirmPassword}" updateOn="change" change="{!c.confirmPass}" required="true"/>
+                                    </lightning:layoutItem>
+                                    
+                                </lightning:layout>
+                                
+                                 <lightning:layout>
+                                    <lightning:layoutItem size="6" padding="around-small">
+                                    </lightning:layoutItem>
+                                    
+                                    <lightning:layoutItem size="3" padding="around-small" class="paddingClass">
+                                        <p style="font-family: inherit;font-size: 14px;">Your Password must be atleast 8 Characters,including a number,an uppercase letter, and a lowercase letter.</p>
+                                    </lightning:layoutItem>  
+                                    
+                                    <lightning:layoutItem size="3" padding="around-small">
+                                    </lightning:layoutItem>
+                                    
+                                </lightning:layout>
+                                
+                            </div>                       
+                        </div>   
+                        -->
+                    </div>  
+                    
+                    <footer class="slds-modal__footer">
+                        <center>    
+                            <lightning:button variant="neutral" 
+                                              label="Cancel"
+                                              title="Cancel"
+                                              onclick="{!c.closeModel}"/>
+                            <lightning:button variant="brand" 
+                                              label="Create business"
+                                              title="Create business"
+                                              onclick="{!c.updateAccAndClose}"
+                                              disabled="{!v.disableCreateBusiness}"/>
+                        </center>    
+                    </footer>                    
+                    
+                </div>
+                <aura:if isTrue="{!v.showDuplicateDialog}">
+                    <div class="slds-m-around_xx-large">
+                        
+                        <!--Modal Box Start-->
+                        <div role="dialog" class="slds-modal slds-fade-in-open ">
+                            <div class="slds-modal__container">
+                                <!--Modal Box Header Start-->
+                                <header class="slds-modal__header" style="width:70%; height:12%; margin-left: 15%;">  
+                                    <h1 class="slds-text-heading--medium"><b>Duplicate Account</b></h1>
+                                </header>
+                                <!--Modal Box Header End-->
+                                
+                                <!--Modal Box Content Start-->
+                                <div class="slds-modal__header" style="width:70%; height:12%; margin-left: 15%;">
+                                    <center>
+                                        <table>
+                                            <tr>
+                                                <th style="background-color: #999999;color: #FFF;width: 50%;">
+                                                    Account Name
+                                                </th>
+                                                <th style="background-color: #999999;color: #FFF;width: 50%;">
+                                                    Account Number
+                                                </th>
+                                                <!--<th style="background-color: #999999;color: #FFF;width: 30%;">
+                                                    Account Link
+                                                </th>-->
+                                                
+                                            </tr>
+                                            
+                                            <aura:iteration items="{!v.accountIds}" var="acc" indexVar="index">
+                                                <tr>
+                                                    <td style="width: 50%;">
+                                                        <a href="#" id="{!acc.Id}" onclick="{!c.navigatetoRecord}">{!acc.Name}</a>
+                                                    </td>
+                                                    <td style="width: 50%;">
+                                                        {!acc.AccountNumber}
+                                                    </td>
+                                                   <!-- <td style="width: 30%;">
+                                                        <lightning:navigation aura:id="navService"/>
+                                                        <a href="#" id="{!acc.Id}" onclick="{!c.navigatetoRecord}">Account Link</a>
+                                                    </td>-->
+                                                </tr>         
+                                            </aura:iteration>
+                                            
+                                        </table>
+                                    </center>
+                                </div>
+                                <!--Modal Box Content End-->
+                                
+                                <!--Modal Box Button Start-->
+                                <aura:if isTrue="{!v.showDuplicateDialog}">    
+                                    <footer class="slds-modal__header" style="width:70%; height:12%; margin-left: 15%;">
+                                        <!--<lightning:button name='No' label='No' onclick='{!c.handleReactivationNo}'/>-->
+                                       <lightning:button variant="brand" name='Cancel' label='Cancel' onclick='{!c.handleCancel}'/>
+                                    </footer>
+                                </aura:if>      
+                                <!--Modal Box Button End-->                         
+                            </div>
+                        </div>
+                        <div class="slds-backdrop slds-backdrop--open"></div>
+                    </div>
+                    
+                </aura:if>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </div>
+    </aura:if>
+</aura:component>

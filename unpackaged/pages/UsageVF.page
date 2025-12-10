@@ -1,0 +1,124 @@
+<apex:page controller="UsageVFController" docType="html-5.0" sidebar="false" lightningStylesheets="true">
+<head>
+<style>
+tr { height: 20px !important; }
+</style>
+<link rel="stylesheet" href="https://cdn.datatables.net/1.10.19/css/jquery.dataTables.min.css"/>
+<script src="https://code.jquery.com/jquery-3.3.1.js"></script>
+<script src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.10.19/js/dataTables.bootstrap.min.js"></script>
+
+<script type="text/javascript">
+
+function createTable()
+{
+$(document).ready(function() {
+    $('#UsageTable').DataTable({
+        "lengthMenu": [[50, 100,150,-1], [50, 100, 150, "All"]],
+        fixedColumns:   {
+            heightMatch: 'auto'
+        }
+        
+        });
+} );
+
+}
+</script>
+
+</head>
+<apex:form styleClass="font-family: Arial,Helvetica,sans-serif;" >
+
+<apex:actionstatus id="refreshstatus" >  
+          <apex:facet name="start">  
+              <div class="waitingSearchDiv" id="el_loading" style="background-color: white; height:100%;opacity:0.75;width:100%;">  
+                  <div class="waitingHolder" >  
+                       <img class="waitingImage" src="{!$Resource.LightningSpinner}" title="Please Wait..." style="top:20%;height:50px;width:50px;" /> <br/> 
+                          <font color="Red"><b>Please wait we are loading....</b></font>   
+                  </div>  
+              </div>  
+          </apex:facet>  
+</apex:actionstatus> 
+
+<apex:pageMessages id="messages"></apex:pagemessages>
+
+<apex:pageblock id="pb" >
+
+<table Style="width:70%;">
+<tr>
+<td Style="width:8%;">
+<b>Range</b>&nbsp;
+<apex:selectList label="Range" size="1" value="{!selDate}" ><apex:selectOptions value="{!DateOptions}">
+</apex:selectOptions>
+<apex:actionSupport event="onchange" action="{!adjustDate}" reRender="pb,messages" status="refreshstatus" oncomplete="createTable();"/>
+</apex:selectList>
+</td>
+<td Style="width:7%;">
+<b>From</b>&nbsp;
+<apex:input type="date" label="From"  value="{!fromDate}" required="true">
+<apex:actionSupport event="onchange" action="{!setDateRange}" reRender="pb,messages" status="refreshstatus" oncomplete="createTable();"/>
+</apex:input>
+</td>
+<td Style="width:7%;">
+<b>To</b>&nbsp;
+<apex:input type="date" label="To"  value="{!toDate}" required="true">
+<apex:actionSupport event="onchange" action="{!setDateRange}" reRender="pb,messages" status="refreshstatus" oncomplete="createTable();"/>
+</apex:input>
+</td>
+<td Style="width:7%;">
+<apex:commandButton value="Run Report" action="{!getUsage}" reRender="pb,messages" oncomplete="createTable();" status="refreshstatus"/>
+</td>
+</tr>
+</table>
+<br/>
+
+<apex:outputPanel rendered="{!IF(lstResponse<>null && lstResponse.size>0,true,false)}">
+<table id="UsageTable" class="display compact"  style="width:100%;margin-top:10px;font-family: Arial,Helvetica,sans-serif;">
+<thead>
+
+<tr>
+<th>Account Name</th>
+<th>Account Owner</th>
+<th>Account Number</th>
+<th>Messages via Webchat</th>
+<th>Messages via SMS</th>
+<th>Business response via Web</th>
+<th>Business Response via App</th>
+<th>Messenger Enabled</th>
+<th>Webchat Enabled</th>
+<th>Webchat Installed</th>
+</tr>
+</thead>
+<apex:repeat value="{!lstResponse}" var="uVar" >
+<tr>
+
+<td>
+<!--<apex:outputText rendered="{!IF(mapAcc[uVar.accountnumber]<>'NA',true,false)}">{!uVar.accountName}</apex:outputText>-->
+<apex:outputLink rendered="{!IF(mapAcc[uVar.accountnumber]<>'NA',true,false)}" value="/{!uVar.sfdcId}" target="_blank" style="text-align: center" >{!uVar.accountName}</apex:outputLink>
+<apex:outputText rendered="{!IF(mapAcc[uVar.accountnumber]=='NA',true,false)}">{!uVar.accountName}</apex:outputText> 
+<!--<apex:outputText rendered="{!IF(mapAcc[uVar.accountnumber]<>'NA',true,false)}"><a href="{!IF(mapAcc<>null && mapAcc[uVar.accountnumber]<>null,'/'+mapAcc[uVar.sfdcId],'#')}" target="_blank">{!uVar.accountName}</a></apex:outputText>-->
+</td>
+<td>
+<apex:outputText rendered="{!IF(mapAcc[uVar.accountnumber]<>'NA',true,false)}">{!mapAcc[uVar.accountnumber]}</apex:outputText>
+<apex:outputText rendered="{!IF(mapAcc[uVar.accountnumber]=='NA',true,false)}">NA</apex:outputText>
+</td> 
+<td>{!uVar.accountNumber}</td>
+<td>{!uVar.webchatInitiated}</td>
+<td>{!uVar.customerSent}</td>
+<td>{!uVar.businessSentWeb}</td>
+<td>{!uVar.businessSentMob}</td>
+<!--<td>{!mapToAcc[uVar.accountnumber].Messenger_Enabled__c}</td>-->
+<td><apex:outputText rendered="{!IF(mapAcc[uVar.accountnumber]=='NA',true,false)}">NA</apex:outputText>
+<apex:outputText rendered="{!IF(mapAcc[uVar.accountnumber]<>'NA',true,false)}">{!mapToAcc[uVar.accountnumber].Messenger_Enabled__c}</apex:outputText></td>
+
+<td><apex:outputText rendered="{!IF(mapAcc[uVar.accountnumber]=='NA',true,false)}">NA</apex:outputText>
+<apex:outputText rendered="{!IF(mapAcc[uVar.accountnumber]<>'NA',true,false)}">{!mapToAcc[uVar.accountnumber].Web_Chat_Enabled__c}</apex:outputText></td>
+
+<td><apex:outputText rendered="{!IF(mapAcc[uVar.accountnumber]=='NA',true,false)}">NA</apex:outputText>
+</td>
+</tr>
+</apex:repeat>
+</table>
+</apex:outputpanel>
+</apex:pageblock>
+</apex:form>
+</apex:page>

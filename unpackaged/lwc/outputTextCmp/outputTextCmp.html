@@ -1,0 +1,55 @@
+<template>    
+    <div class="slds-form-element slds-hint-parent slds-form-element_edit slds-form-element_readonly is-stacked">
+        <dl >
+            <template lwc:if={labelname}>
+            <dt>
+                <div class="slds-form-element__label">
+                    <span class="labelcls">{labelname}</span>
+                </div>
+            </dt>
+            </template>
+            
+            <dd>
+                <div class="slds-form-element__control">
+                    <span class="slds-form-element__static slds-grow word-break-ie11">
+                        <template lwc:if={textfield}>
+                            {dvalue}
+                        </template>
+                        <template lwc:elseif={datefield}>
+                            <lightning-formatted-date-time value={dvalue} year="numeric" month="numeric" day="numeric" hour="2-digit"
+                                        minute="2-digit" time-zone={timeZone} hour12={ampm}>
+                                        </lightning-formatted-date-time>
+                        </template>
+                        <template lwc:elseif={datetimefield}>
+                            <lightning-formatted-date-time value={dvalue} year="numeric" month="numeric" day="numeric" hour="2-digit"
+                                        minute="2-digit" time-zone={timeZone} hour12={ampm}>
+                                        </lightning-formatted-date-time>
+                        </template>
+                        <template lwc:elseif={checkboxfield}>                            
+                            <span class="slds-checkbox slds-checkbox_standalone">
+                                <input type="checkbox" id="checkbox-unique-id-85" name="label" value="option" checked={dvalue} disabled=""/>
+                                <span class="slds-checkbox_faux"></span>
+                            </span>
+                        </template>
+                        <template lwc:elseif={currencyfield}>
+                            <lightning-formatted-number value={dvalue} format-style="currency" currency-code={currcode} currency-display-as="code" maximum-fraction-digits="4"></lightning-formatted-number>
+                        </template>
+                        <template lwc:elseif={decimalfield}>
+                            <lightning-formatted-number value={dvalue} maximum-fraction-digits="4"></lightning-formatted-number>
+                        </template>
+                        <template lwc:elseif={percentfield}>
+                           <lightning-formatted-number value={dvalue} maximum-fraction-digits="4"></lightning-formatted-number>%
+                        </template>
+                        <template lwc:elseif={richtextfield}>
+                           <lightning-formatted-rich-text value={dvalue}></lightning-formatted-rich-text>
+                        </template>
+
+                        
+                        
+                    </span>
+                </div>
+            </dd>
+        </dl>
+    </div>
+    
+</template>

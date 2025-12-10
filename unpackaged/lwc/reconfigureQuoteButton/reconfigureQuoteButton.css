@@ -1,0 +1,52 @@
+.custom-card {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Header like Salesforce modal */
+.custom-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25rem;
+    text-align: center;
+}
+
+.custom-header h2 {
+    font-size: 1.25rem; /* matches Salesforce modal title */
+    font-weight: 700;   /* bold */
+    margin: 0;
+}
+
+.info-icon {
+    cursor: pointer;
+}
+
+.custom-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 1rem;
+}
+
+.button-group {
+    display: flex;
+    gap: 1rem;
+}
+
+.custom-tooltip {
+    position: absolute;
+    z-index: 1000;
+    top: 1.5rem;
+    left: 0.5rem;
+    width: 280px;
+}
+
+/* Remove default lightning-card header space */
+.custom-card .slds-card__header {
+    display: none; /* hide default card header */
+}
+
+.custom-card .slds-card__body {
+    padding-top: 0; /* remove top padding */
+}

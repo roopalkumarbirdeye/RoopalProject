@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description>This flow is used to invoke the Batch class named - Batch_BEConnectorCaseCreation</description>
+        <name>InvokeBatchBEConnectorCaseCreation</name>
+        <label>InvokeBatchBEConnectorCaseCreation</label>
+        <locationX>176</locationX>
+        <locationY>158</locationY>
+        <actionName>InvokeBatchBEConnectorCaseCreation</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <nameSegment>InvokeBatchBEConnectorCaseCreation</nameSegment>
+    </actionCalls>
+    <apiVersion>56.0</apiVersion>
+    <description>BIRDEYE-115679 - Invoke Batch_BEConnectorCaseCreation</description>
+    <environments>Default</environments>
+    <interviewLabel>Invoke Batch_BEConnectorCaseCreation {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Invoke Batch_BEConnectorCaseCreation</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>InvokeBatchBEConnectorCaseCreation</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+</Flow>

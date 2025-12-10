@@ -1,0 +1,27 @@
+<aura:component controller="LeadColorClass" implements="flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId" access="global" >
+	<aura:attribute name="recordId" type="String" />    
+    <aura:attribute name="colorList" type="LIST" default="[]"/>
+    <aura:attribute name="colorObject" type="Object" default="{}"/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:handler event="force:refreshView"  action="{!c.doInit}"/>
+    <aura:if isTrue="{!v.colorList.length>0}">
+        <div class="c-container">
+            <div class="custom-box" style="background: #ffffff; border-bottom-style: outset">
+                <h1 style="font-size: 1.2em; font-weight: bold; padding: 15px;">Lead Score Weightings</h1>
+            </div>
+            <div class="custom-box" style="background: #ffffff;">
+                <lightning:layout multipleRows="true">
+                    <aura:iteration items="{!v.colorList}" var="contVar">
+                        <div style="{!'background:'+contVar.colorCode+';height: 50px; margin: 10px;'}">
+                            <lightning:helptext content="{!contVar.fieldValue+' &#60;'+contVar.colorDef+'&#62;'}" class="whiteIcon"/> 
+                           
+                            <lightning:layoutItem size="12" smallDeviceSize="6" mediumDeviceSize="4" largeDeviceSize="3" padding="around-small">
+                                <div class="custom-box" style="font-size: 16px;font-weight: bold; color: black;white-space: pre;margin-top: -15px">{!contVar.fieldName}</div>
+                            </lightning:layoutItem>	
+                        </div>			
+                    </aura:iteration>		
+                </lightning:layout>
+            </div>
+        </div>   
+    </aura:if>
+</aura:component>

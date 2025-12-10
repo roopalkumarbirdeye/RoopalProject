@@ -1,0 +1,4 @@
+<apex:component access="global" controller="StageAgeController">
+<apex:attribute name="objId" type="id" description="id of Opportunity" assignTo="{!objOppId}"/> 
+<apex:outputText value="{!Age}" escape="false"></apex:outputText>  
+</apex:component>

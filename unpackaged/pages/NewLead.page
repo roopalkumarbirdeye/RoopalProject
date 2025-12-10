@@ -1,0 +1,338 @@
+<apex:page standardController="lead" extensions="Newleadcontroller" id="page1" tabStyle="lead" title="New Lead" lightningStylesheets="true">
+    <apex:slds /> 
+    <script src="https://code.jquery.com/jquery-3.3.1.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.0/jquery.min.js"></script>
+    
+    <script src="https://code.jquery.com/jquery-3.1.1.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.3/css/select2.min.css" rel="stylesheet" />
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.3/js/select2.min.js"></script>
+    
+    <html>
+        <head>
+            <style>   
+                .radioOpt{
+                width: 780px; 
+                margin-top:-10px;
+                } 
+                .bPageBlock .detailList .dataCol input[type="radio"]{
+                margin-top:-2px!important;
+                }    
+            </style>
+            
+            <script type="text/javascript">
+            //alert("Checking.... "+"{!$User.UIThemeDisplayed}")
+            //alert("To Check.... "+"{!$User.UITheme}");
+            //alert(":: uiTheme --> "+"{!uiTheme}");
+            //tradeshow drop-down search feature
+            function tradeshows()
+            {
+                $('.searchSelect').select2();
+            }
+            
+            //format phone number
+            $( "input[id*='phone']" ).focusout(function() {
+                
+                function phoneFormat() {  
+                    
+                    phone = phone.replace(/[^0-9]/g, '');
+                    phone = phone.replace(/(\d{3})(\d{3})(\d{4})/, "($1) $2-$3");
+                    return phone;
+                }
+                var phone = $(this).val();
+                phone = phoneFormat(phone);
+                $(this).val(phone);
+            });
+            
+            //redirect on save
+            function redirect(id)
+            {
+                if(id=='')
+                {
+                    if($( "select[id*='LC']" ).val()!=undefined)
+                    {
+                        if($( "select[id*='LC']" ).val().length==0)
+                        {
+                            $( "div[id*='LCReq']" ).css('display','block');
+                        }
+                    }
+                    
+                    if($( "input[id*='CBusContactName']" ).val().length==0)
+                    {
+                        $( "div[id*='CBusContactNameReq']" ).css('display','block');
+                    }
+                    
+                    
+                    if($( "input[id*='CBusName']" ).val().length==0)
+                    {
+                        $( "div[id*='CBusNameReq']" ).css('display','block');
+                    }
+                    
+                    if($( "input[id*='CBusContactEmail']" ).val().length==0)
+                    {
+                        $( "div[id*='CBusContactEmailReq']" ).css('display','block');
+                    }
+                }
+                
+                if(id!='')
+                {
+                    setTimeout(function(){
+                        //alert("Checking.... "+"{!uiTheme}")
+                        //alert("To Check.... "+"{!$User.UITheme}");
+                        if("{!uiTheme}" == "Theme4d"){
+                            window.top.location = '/'+id;
+                        }else{
+                            window.top.location = '/' + id+'/e?retURL';
+                        }
+                        
+                    }, 2000);
+                    
+                }
+                
+            }
+            // BIRDEYE-91611-Convert Contact Name from Text to Lookup Field for Customer Referral leads
+                        var newWin=null;
+                        function openLookupPopup(name,id, email, account,accountid)
+                        {
+                            var accountid1=document.getElementById("{!$Component.page1.form1.pb1.Creferral1.item2.accountid}").value; 
+                               var accountname1=document.getElementById("{!$Component.page1.form1.pb1.Creferral1.item2.CBusName}").value;
+                            //  var inname=document.getElementById("{!$Component.page1.form1.pb1.Creferral1.item1.inputname}").value;
+                            var url="/apex/NewLeadlookup?namefield=" + name +"&idfield=" +id+"&emailfield=" +email +"&accountfield=" +account+"&accountidfield="+accountid+"&parentid="+accountid1 + "&parentname="+accountname1;
+                            newWin=window.open(url, 'Popup','height=500,width=600,left=100,top=100,resizable=no,scrollbars=yes,toolbar=no,status=no');
+                            if (window.focus)
+                            {
+                                newWin.focus();
+                            }
+                            
+                            return false;
+                        }
+                        function openaccountLookupPopup(name,email,account,accountid,id)
+                        {
+                           
+                             var url="/apex/NewLeadlookupAccount?namefield=" + name +"&emailfield=" +email + "&accountfield=" + account +"&accountidfield=" +accountid+"&idfield=" +id;
+                            newWin=window.open(url, 'Popup','height=500,width=600,left=100,top=100,resizable=no,scrollbars=yes,toolbar=no,status=no');
+                            if (window.focus)
+                            {
+                                newWin.focus();
+                            }
+                            
+                            return false;
+                        }
+                        
+                        function closeLookupPopup()
+                        {
+                            if (null!=newWin)
+                            {
+                                newWin.close();
+                            }
+                        }
+            // end
+                        
+            </script>
+        </head>
+        
+        <apex:form id="form1">
+            
+            <apex:pageBlock id="pb1" >
+                <!--<apex:pageMessages rendered=" {!($User.UIThemeDisplayed)!='Theme4d'}" ></apex:pageMessages>-->
+                <apex:pageMessages ></apex:pageMessages>
+                
+                <apex:actionstatus id="refreshstatus" >  
+                    <apex:facet name="start">  
+                        <div class="waitingSearchDiv" id="el_loading" style="background-color: white; height:100%;opacity:0.65;width:100%;">  
+                            <div class="waitingHolder" >  
+                                <img class="waitingImage" src="{!$Resource.Hloader}" title="Please Wait..." style="top:30%;"/>                              
+                            </div>  
+                        </div>  
+                    </apex:facet>  
+                </apex:actionstatus>
+                
+                <apex:pageblockButtons style="margin-bottom:50px" location="bottom">
+                    <apex:commandButton value="Submit" action="{!doSave}" status="refreshstatus" rerender="pb1" oncomplete="redirect('{!lead.id}');return false;" />
+                    <apex:commandButton value="Cancel" action="{!cancel}" />
+                </apex:pageblockButtons>
+                
+                
+                <apex:actionRegion >
+                    <apex:pageBlockSection title="Lead Source" >
+                        
+                        <apex:selectradio value="{!leadType}" label="Lead Source" layout="pageDirection"  styleClass="radioOpt" required="true"   >
+                            <apex:selectOptions value="{!leadsources}" />
+                            <apex:actionSupport event="onchange" rerender="pb1" action="{!onChangeType}" oncomplete="tradeshows();"/>
+                        </apex:selectradio>
+                        
+                    </apex:pageBlockSection>
+                </apex:actionRegion>
+                
+                <div style="border-top: 1px solid #dbdbdb;"></div>
+                
+                <apex:pageBlockSection id="basicinfo" title="Lead Details" rendered="{!leadtype!='Customer Referral' && NOT(ISBLANK(leadtype))}" >
+                    <apex:inputfield value="{!lead.firstname}" required="true"/>
+                    <apex:inputfield value="{!lead.lastname}" required="true" />
+                    
+                    <apex:inputfield value="{!lead.company}" />
+                    <apex:inputfield value="{!lead.Email}" required="true"/>
+                    <apex:inputfield id="phone" value="{!lead.phone}" style="maxlength:10;" required="true"/>
+                    <apex:inputfield value="{!lead.Industry__c}" label="Industry" required="true"  />
+                    <apex:inputfield value="{!lead.Business_Location__c}" label="Business Locations" required="true"  />
+                    <apex:inputfield value="{!lead.Description}" label="Description" style="width:170px;"/>
+                    
+                    <apex:inputField value="{!lead.TradeshowName__c}" id="searchSelect" styleClass="searchSelect" rendered="{!leadtype=='Trade Show'}" required="true"/>
+                    
+                    
+                    <apex:pageBlockSectionItem rendered="{!leadtype=='Inbound Email Response' || leadtype=='Live Chat'}" >
+                        <apex:outputLabel value="Lead Campaign"></apex:outputLabel>
+                        <apex:outputpanel layout="block" styleClass="requiredInput">
+                            <apex:outputpanel layout="block" styleClass="requiredBlock"/>
+                            <apex:selectList id="LC" value="{!leadCampaign}"  label="Lead Campaign" size="1"  styleClass="required"   required="true">
+                                <apex:selectOptions value="{!leadcampaigns}" />
+                            </apex:selectList>
+                            <apex:outputPanel id="LCReq" style="display:none;" layout="block" styleClass="errorMsg" ><strong>Error:</strong> You must enter a value</apex:outputPanel>
+                        </apex:outputpanel>
+                    </apex:pageBlockSectionItem>
+                    
+                    <apex:inputfield value="{!lead.Lead_Sub_Campaign__c}" required="true" rendered="{!leadtype=='Inbound Email Response' || leadtype=='Trade Show'}" />
+                    <apex:inputfield value="{!lead.Lead_Campaign_KW__c}" required="true" rendered="{!leadtype=='Inbound Email Response' || leadtype=='Trade Show'}" />
+                    <apex:inputfield value="{!lead.Campaign_Id__c}" required="true" rendered="{!leadtype=='Trade Show'}" />
+                    
+                    
+                </apex:pageBlockSection>
+                <!-- BIRDEYE-91611-Convert Contact Name from Text to Lookup Field for Customer Referral leads-->
+                <apex:pageblockSection id="Creferral1" title="Referrer Information" rendered="{!leadType=='Customer Referral'}">
+                    <apex:pageBlockSectionItem id="item1">
+                        
+                        <apex:outputLabel value="Business Contact Name"></apex:outputLabel>
+                        <apex:outputpanel layout="block" styleClass="requiredInput">
+                             <apex:inputHidden value="{!bookId}" id="inputid" />
+                            <apex:outputpanel layout="block" styleClass="requiredBlock"/>
+                           
+                            <apex:inputtext id="inputname"  value="{!bookName}"  label="Customer Contact Name" required="true"  />
+                            
+                            <a href="#" onclick="openLookupPopup('{!$Component.inputname}', '{!$Component.inputid}','{!$Component.page1.form1.pb1.Creferral1.item3.CBusContactEmail}','{!$Component.page1.form1.pb1.Creferral1.item2.CBusName}','{!$Component.page1.form1.pb1.Creferral1.item2.accountid}');return false ">
+                                <apex:image id="theImage" value="{!$Resource.lookupsearch}" width="20" height="20" alt="Description of image here"/>
+                              
+                            </a>
+                            <!--<apex:inputfield id="CBusContactName" styleClass="slds-input lookupInputClass" value="{!CBusContactName}" onclick="createAutocomplete(this, event); return false;" label="Customer Contact Name" required="true" /> -->
+                            <!--<apex:inputtext value="{!CBusContactName}" id="CBusContactName" label="Customer Contact Name" required="true" /> -->
+                            <apex:outputPanel id="CBusContactNameReq" style="display:none;" layout="block" styleClass="errorMsg" ><strong>Error:</strong> You must enter a value</apex:outputPanel>
+                        </apex:outputpanel>
+                    </apex:pageBlockSectionItem>
+                    
+                    
+                    
+                    <apex:pageBlockSectionItem id="item2">
+                        <apex:outputLabel value="Business Name"></apex:outputLabel>
+                        <apex:outputpanel layout="block" styleClass="requiredInput">
+                            <apex:outputpanel layout="block" styleClass="requiredBlock"/>
+                            <apex:inputHidden value="{!accountid}" id="accountid" />
+                            <apex:inputtext value="{!CBusName}" id="CBusName" label="Customer Contact Name" required="true">
+                             </apex:inputtext>
+                            <a href="#" onclick="openaccountLookupPopup('{!$Component.page1.form1.pb1.Creferral1.item1.inputname}','{!$Component.page1.form1.pb1.Creferral1.item3.CBusContactEmail}','{!$Component.page1.form1.pb1.Creferral1.item2.CBusName}', '{!$Component.page1.form1.pb1.Creferral1.item2.accountid}','{!$Component.page1.form1.pb1.Creferral1.item1.inputid}');return false ">
+                                <apex:image id="theImage" value="{!$Resource.lookupsearch}" width="20" height="20" alt="Description of image here"/>
+                              
+                            </a>
+                            <apex:outputPanel layout="block" style="display:none;" styleClass="errorMsg" id="CBusNameReq"><strong>Error:</strong> You must enter a value</apex:outputPanel>
+                        </apex:outputpanel>
+                    </apex:pageBlockSectionItem>
+                    
+                    <apex:pageBlockSectionItem id="item3">
+                        <apex:outputLabel value="Business Email"></apex:outputLabel>
+                        <apex:outputpanel layout="block" styleClass="requiredInput">
+                            <apex:outputpanel layout="block" styleClass="requiredBlock"/>
+                            <apex:inputtext value="{!CBusContactEmail}" id="CBusContactEmail" label="Customer Contact Name" required="true" />
+                            <apex:outputPanel layout="block" styleClass="errorMsg" id="CBusContactEmailReq" style="display:none;"><strong>Error:</strong> You must enter a value</apex:outputPanel>
+                        </apex:outputpanel>
+                    </apex:pageBlockSectionItem>
+                    
+                </apex:pageblockSection>
+                
+                <apex:pageblockSection id="Creferral2" title="Who do you want to refer?" rendered="{!leadType=='Customer Referral'}">
+                    <apex:inputfield value="{!lead.company}" label="Referral Business Name" />
+                    <apex:inputfield value="{!lead.Business_Location__c}" label="How many locations?" required="true"/>
+                    <apex:inputfield value="{!lead.firstname}" label="Referral First Name" required="true" />
+                    <apex:inputfield value="{!lead.lastname}" label="Referral Last Name"  />
+                    <apex:inputfield value="{!lead.phone}" label="Referral Phone number" required="true"  />
+                    <apex:inputfield value="{!lead.Email}" label="Referral Email" required="true"  />
+                    <apex:inputfield value="{!lead.Industry__c}" label="Referral Industry" required="true"  />
+                    
+                </apex:pageblockSection>
+                
+                <br/>
+                <apex:outputPanel rendered="{!matchingcontacts.size>0 || matchingleads.size>0}">
+                    <b><br/>You're creating a duplicate record. We recommend you use an existing record instead.</b>
+                    
+                    <apex:pageBlockSection title="Matching Leads" rendered="{!matchingleads<>null && matchingleads.size>0}">
+                        <apex:pageblockTable value="{!matchingleads}" var="lead" cellPadding="4" border="1" style="width:980px;" >
+                            <apex:column >
+                                <apex:facet name="header">Name</apex:facet>
+                                <apex:outputText value="{!IF(lead.firstname<>null,lead.firstname,'')}"></apex:outputText>        
+                                {!lead.lastname}
+                            </apex:column>
+                            <apex:column >
+                                <apex:facet name="header">Company</apex:facet>
+                                <apex:outputLink target="_blank" value="/{!lead.id}">{!lead.company}</apex:outputLink> 
+                            </apex:column>
+                            
+                            <apex:column >
+                                <apex:facet name="header">Phone</apex:facet>
+                                {!lead.Phone}
+                            </apex:column>
+                            
+                            <apex:column >
+                                <apex:facet name="header">Email</apex:facet>
+                                {!lead.email}
+                            </apex:column>
+                            
+                            <apex:column >
+                                <apex:facet name="header">Status</apex:facet>
+                                {!lead.status}
+                            </apex:column>
+                            
+                            <apex:column >
+                                <apex:facet name="header">Owner</apex:facet>
+                                {!lead.Owner.name}
+                            </apex:column>
+                            
+                        </apex:pageblockTable>
+                        
+                    </apex:pageBlockSection>
+                    
+                    <apex:pageBlockSection title="Matching Contacts" rendered="{!matchingcontacts<>null && matchingcontacts.size>0}">
+                        
+                        <apex:pageblockTable value="{!matchingcontacts}" var="contact" cellPadding="4" border="1" style="width:980px;" >
+                            <apex:column >
+                                <apex:facet name="header">Name</apex:facet>
+                                <apex:outputLink target="_blank" value="/{!contact.id}">
+                                    <apex:outputText value="{!IF(contact.firstname<>null,contact.firstname,'')}"></apex:outputText>
+                                    {!contact.firstname}
+                                </apex:outputLink>      
+                            </apex:column>
+                            <apex:column >
+                                <apex:facet name="header">Account Name</apex:facet>
+                                <apex:outputLink target="_blank" value="/{!contact.accountid}">
+                                    {!contact.account.name}
+                                </apex:outputLink>        
+                            </apex:column>
+                            <apex:column >
+                                <apex:facet name="header">Phone</apex:facet>
+                                {!contact.Phone}
+                            </apex:column>
+                            <apex:column >
+                                <apex:facet name="header">Email</apex:facet>
+                                {!contact.Email}
+                            </apex:column>
+                            
+                            <apex:column >
+                                <apex:facet name="header">Owner</apex:facet>
+                                {!contact.Owner.name}
+                            </apex:column>
+                        </apex:pageblockTable>
+                        
+                    </apex:pageBlockSection>
+                </apex:outputPanel>
+                
+                
+            </apex:pageBlock>
+            
+        </apex:form>  
+    </html>
+</apex:page>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Brand_Profile_Link_Email_Alert</name>
+        <label>Brand Profile Link Email Alert</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>Account.BrandProfileLinkAlert</actionName>
+        <actionType>emailAlert</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Account.BrandProfileLinkAlert</nameSegment>
+    </actionCalls>
+    <apiVersion>64.0</apiVersion>
+    <description>BIRD-154420</description>
+    <environments>Default</environments>
+    <interviewLabel>Brand Profile Link Email Msg {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Brand Profile Link Email Msg</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Brand_Profile_Link_Email_Alert</targetReference>
+        </connector>
+        <filterFormula>AND(
+    ISCHANGED({!$Record.Birdeye_Brand_Profile__c}),
+    NOT(ISBLANK({!$Record.Birdeye_Brand_Profile__c})),
+    {!$Record.Birdeye_Brand_Profile__c} &lt;&gt; &quot;Not available - Locations not found for this brand&quot;
+)</filterFormula>
+        <object>Account</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Obsolete</status>
+</Flow>

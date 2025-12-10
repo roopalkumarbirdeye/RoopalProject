@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>User_active_status_update</name>
+        <label>User active status update</label>
+        <locationX>176</locationX>
+        <locationY>431</locationY>
+        <actionName>User.User_active_status_update</actionName>
+        <actionType>outboundMessage</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <nameSegment>User.User_active_status_update</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>User_Deactivation_Email_Notification</name>
+        <label>User.User_Deactivation_Email_Notification</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <actionName>User.User_Deactivation_Email_Notification</actionName>
+        <actionType>emailAlert</actionType>
+        <connector>
+            <targetReference>User_active_status_update</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>User.User_Deactivation_Email_Notification</nameSegment>
+    </actionCalls>
+    <apiVersion>52.0</apiVersion>
+    <description>Migrated from the: User Deactivation Email Alert workflow rule
+Workflow rule description: User Deactivation Email Alert&quot;</description>
+    <environments>Default</environments>
+    <interviewLabel>User- User Deactivation Email Alert {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>User Deactivation Email Alert</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>User_Deactivation_Email_Notification</targetReference>
+        </connector>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterFormula>AND (
+{!$Record.IsActive}= false,
+NOT(CONTAINS({!$Record.Username}, &apos;integration&apos;)), 
+NOT(CONTAINS({!$Record.Email}, &apos;sfdcadmin&apos;))
+)</filterFormula>
+        <object>User</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

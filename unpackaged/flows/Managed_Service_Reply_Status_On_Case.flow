@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>managed_service_reply_post_status</name>
+        <label>managed-service-reply-post-status</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <actionName>Case.ms_reply_post_status</actionName>
+        <actionType>outboundMessage</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <nameSegment>Case.ms_reply_post_status</nameSegment>
+    </actionCalls>
+    <apiVersion>63.0</apiVersion>
+    <environments>Default</environments>
+    <interviewLabel>Managed Service Reply Status On Case {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Managed Service Reply Status On Case</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>managed_service_reply_post_status</targetReference>
+        </connector>
+        <filterFormula>AND(
+ISPICKVAL({!$Record.Modules__c}, &apos;Review Response&apos;),
+ISPICKVAL({!$Record.Type}, &apos;Support&apos;),
+ISCHANGED({!$Record.Status}),
+OR(
+ISPICKVAL({!$Record.Status}, &apos;On Hold&apos;),
+ISPICKVAL({!$Record.Status}, &apos;Closed&apos;)
+),
+NOT(ISBLANK( TEXT({!$Record.Sub_module__c} ) )),
+NOT(ISBLANK( TEXT({!$Record.Status} ) ))
+)</filterFormula>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,5 @@
+<apex:page standardController="Opportunity"  sidebar="false" showHeader="false" lightningStylesheets="true">     
+
+ <c:customTaskList recId="{!Opportunity.Id}" />
+
+</apex:page>

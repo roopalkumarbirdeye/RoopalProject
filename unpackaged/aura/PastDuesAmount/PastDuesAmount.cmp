@@ -1,0 +1,13 @@
+<aura:component controller="PastDuesController" implements="flexipage:availableForRecordHome,force:hasRecordId" access="global" >
+	
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:attribute name="totalAmount" type="Decimal" />
+    
+    <lightning:card title="Total Past Due" iconName="utility:money">
+        
+         <div class="slds-m-around_medium">
+      		<p><b>Total Past Dues Amount : {!v.totalAmount}</b></p>
+      
+    	</div>
+    </lightning:card>
+</aura:component>

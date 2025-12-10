@@ -1,0 +1,5 @@
+<apex:page standardController="Account"  sidebar="false" showHeader="false" lightningStylesheets="true">     
+
+ <c:customTaskList recId="{!Account.Id}" />
+
+</apex:page>

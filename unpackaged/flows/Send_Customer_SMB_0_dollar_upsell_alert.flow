@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Small_Business_0_Dollar_upsell_Alert</name>
+        <label>Small Business 0 Dollar upsell Alert</label>
+        <locationX>314</locationX>
+        <locationY>431</locationY>
+        <actionName>Opportunity.Small_Business_0_Dollar_upsell_Alert</actionName>
+        <actionType>emailAlert</actionType>
+        <connector>
+            <targetReference>Create_Email_message</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Opportunity.Small_Business_0_Dollar_upsell_Alert</nameSegment>
+    </actionCalls>
+    <apiVersion>62.0</apiVersion>
+    <decisions>
+        <name>check_Business_Contact</name>
+        <label>check Business Contact</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>Small_Business_0_Dollar_upsell_Alert</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Business_Contact_check</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Business_Contact__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Business_Contact_Error</targetReference>
+            </connector>
+            <label>Business Contact check</label>
+        </rules>
+    </decisions>
+    <description>Add custom Error for Business Contact.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>Businesscontactname</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.Business_Contact__r.FirstName}+&apos; &apos;+{!$Record.Business_Contact__r.LastName}</expression>
+    </formulas>
+    <interviewLabel>Send Customer 0 dollar {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Send Customer SMB 0 dollar upsell alert</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Create_Email_message</name>
+        <label>Create Email message</label>
+        <locationX>314</locationX>
+        <locationY>539</locationY>
+        <inputAssignments>
+            <field>FromAddress</field>
+            <value>
+                <elementReference>$User.Email</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>HtmlBody</field>
+            <value>
+                <elementReference>EmailBodyHTML</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>RelatedToId</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <stringValue>Confirmation: Your Product Activation</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ToAddress</field>
+            <value>
+                <elementReference>$Record.Business_Contact__r.Email</elementReference>
+            </value>
+        </inputAssignments>
+        <object>EmailMessage</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>check_Business_Contact</targetReference>
+        </connector>
+        <filterFormula>ISPICKVAL({!$Record.Account.Customer_Segment__c}, &apos;Small Business&apos; ) &amp;&amp; 
+ISPICKVAL( {!$Record.Type} ,  &apos;Existing Business&apos; ) &amp;&amp; 
+ISPICKVAL( {!$Record.Upsell_Type__c},  &apos;Upsell Product&apos;) &amp;&amp; 
+ISCHANGED({!$Record.StageName}) &amp;&amp; 
+ISPICKVAL({!$Record.StageName}, &apos;Closed Won&apos; ) &amp;&amp; 
+{!$Record.Annual_Revenue__c} = 0 &amp;&amp;
+NOT(
+	AND( 
+		{!$Record.Is_Organic__c},
+		ISPICKVAL( {!$Record.Pilot_Type__c},  &apos;Free Trial&apos;)
+	)
+)</filterFormula>
+        <object>Opportunity</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>Emailbody</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <stringValue>Hi {!$Record.Business_Contact__r.Name},  We’re excited to let you know that your {!$Record.Products_upsell__c} has been successfully activated! You can enjoy all its features until {!$Record.Contract_End_Date__c}.  At Birdeye, we truly value your partnership and are here to support you and your business. If you have any questions or need assistance, please don’t hesitate to reach out to our dedicated support team—we’re just an email or call away!  Thank you for choosing us. We look forward to helping you succeed!  Sincerely, Birdeye Support</stringValue>
+        </value>
+    </variables>
+    <variables>
+        <name>EmailBodyHTML</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <stringValue>Hi {!Businesscontactname}, &lt;br&gt;&lt;br&gt; We’re excited to let you know that your {!$Record.Products_upsell__c} has been successfully activated! You can enjoy all its features until {!$Record.Contract_End_Date__c}. &lt;br&gt;&lt;br&gt;At Birdeye, we truly value your partnership and are here to support you and your business. If you have any questions or need assistance, please don’t hesitate to reach out to our dedicated support team—we’re just an email or call away! &lt;br&gt;&lt;br&gt; Thank you for choosing us. We look forward to helping you succeed! &lt;br&gt;&lt;br&gt; Sincerely, &lt;br&gt;Birdeye Support</stringValue>
+        </value>
+    </variables>
+</Flow>

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>56.0</apiVersion>
+    <description>Migrated from the: Update Product manager for Modules workflow rule
+Workflow rule description: OR(ISCHANGED(Type),ISCHANGED(Modules__c),ISNEW(),ISBLANK( Product_Manager__c ),ISCHANGED( Case_Reason_dependent__c ))&quot;
+
+PMs updated as per BIRDEYE-104683</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>Update_PMFormula</name>
+        <dataType>String</dataType>
+        <expression>IF(
+NOT(ISBLANK(TEXT($Record.Type))),
+IF(
+OR(
+ISPICKVAL($Record.Modules__c,&apos;Account&apos;), 
+ISPICKVAL($Record.Modules__c,&apos;Reports&apos;)),
+&apos;Abhijeet Srivastava&apos;,
+
+IF(OR(
+ISPICKVAL($Record.Modules__c,&apos;Referrals&apos;),
+ISPICKVAL($Record.Modules__c,&apos;Surveys&apos;),
+ISPICKVAL($Record.Modules__c,&apos;Ticketing&apos;),
+ISPICKVAL($Record.Modules__c,&apos;Campaign&apos;)),     
+&apos;Aditya Gupta&apos;,
+
+IF(OR(
+ISPICKVAL($Record.Modules__c,&apos;Web Chat&apos;),                
+ISPICKVAL($Record.Modules__c,&apos;Mobile App&apos;),
+ISPICKVAL($Record.Modules__c,&apos;Messenger&apos;),
+ISPICKVAL($Record.Modules__c,&apos;Mass Texting&apos;)),         
+&apos;Asif Idris&apos;,
+
+IF(OR(
+ISPICKVAL($Record.Modules__c,&apos;Overview&apos;)),
+&apos;Dhaivat&apos;,
+
+IF( OR(
+ISPICKVAL($Record.Modules__c,&apos;Payments&apos;)),         
+&apos;Naveen S&apos;,
+
+IF(OR(
+ISPICKVAL($Record.Modules__c,&apos;Free Profile&apos;),  
+ISPICKVAL($Record.Modules__c,&apos;Profile&apos;),        
+ISPICKVAL($Record.Modules__c,&apos;Website&apos;)),            
+&apos;Prashant Pracheta&apos;,
+
+IF(OR(
+ISPICKVAL($Record.Modules__c,&apos;Billing Flow&apos;)),      
+&apos;Sachin Gupta&apos;,
+
+IF(OR(
+ISPICKVAL($Record.Modules__c,&apos;Business Systems&apos;),          
+ISPICKVAL($Record.Modules__c,&apos;Salesforce&apos;)),   
+&apos;Sameera&apos;, 
+
+IF(OR(
+ISPICKVAL($Record.Modules__c,&apos;Listings&apos;),
+ISPICKVAL($Record.Modules__c,&apos;Insights&apos;),
+ISPICKVAL($Record.Modules__c,&apos;Reviews&apos;),
+ISPICKVAL($Record.Modules__c,&apos;Review Response&apos;),        
+ISPICKVAL($Record.Modules__c,&apos;Google Seller Ratings&apos;),
+ISPICKVAL($Record.Modules__c,&apos;Aggregation&apos;),
+ISPICKVAL($Record.Modules__c,&apos;Competitors&apos;)),
+&apos;Sathyajith V&apos;,  
+
+IF(
+OR(
+ISPICKVAL($Record.Modules__c,&apos;Appointments&apos;),   
+ISPICKVAL($Record.Modules__c,&apos;Integrations&apos;)),  
+&apos;Shivani Deo&apos;,
+
+IF( OR(
+ISPICKVAL($Record.Modules__c,&apos;Social&apos;),
+ISPICKVAL($Record.Modules__c,&apos;Settings&apos;)),        
+&apos;Gunjan Pilania&apos;,&apos;Abhijeet Srivastava&apos;)
+)   )  )  )  )  )  )  )  )  ),&apos;&apos;)</expression>
+    </formulas>
+    <interviewLabel>Update Product manager for Modules {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Update Product manager for Modules</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>mainUpdate</name>
+        <label>mainUpdate</label>
+        <locationX>616</locationX>
+        <locationY>359</locationY>
+        <inputAssignments>
+            <field>Product_Manager__c</field>
+            <value>
+                <elementReference>Update_PMFormula</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>490</locationX>
+        <locationY>48</locationY>
+        <connector>
+            <targetReference>mainUpdate</targetReference>
+        </connector>
+        <filterFormula>OR
+(ISCHANGED({!$Record.Modules__c}),
+ISNEW())</filterFormula>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

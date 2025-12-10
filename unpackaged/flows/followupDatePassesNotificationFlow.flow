@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description>Followup Date Passed Glip Notification</description>
+        <name>Followup_Date_Passed_Glip_Notification</name>
+        <label>Followup Date Passed Glip Notification</label>
+        <locationX>50</locationX>
+        <locationY>455</locationY>
+        <actionName>04k5b000000GudxNotFound</actionName>
+        <actionType>outboundMessage</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+    </actionCalls>
+    <apiVersion>56.0</apiVersion>
+    <decisions>
+        <description>Check the condition if CanIFireFollowupNotifaction checkbox set to true</description>
+        <name>FollowUpDateGlipNotifation</name>
+        <label>FollowUpDateGlipNotifation</label>
+        <locationX>182</locationX>
+        <locationY>335</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>CheckIfCanIFireFollowUpGlipNotificationSetToTrueOrNot</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record__Prior.CanIFireFollowUpGlipNotification__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.CanIFireFollowUpGlipNotification__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Followup_Date_Passed_Glip_Notification</targetReference>
+            </connector>
+            <label>CheckIfCanIFireFollowUpGlipNotificationSetToTrueOrNot</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <interviewLabel>followupDatePassesNotificationFlow {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>followupDatePassesNotificationFlow</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>FollowUpDateGlipNotifation</targetReference>
+        </connector>
+        <object>Opportunity</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Obsolete</status>
+</Flow>

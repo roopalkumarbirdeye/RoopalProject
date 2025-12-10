@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Upsell_Debook_30_Days</name>
+        <label>Upsell Debook 30 Days</label>
+        <locationX>50</locationX>
+        <locationY>384</locationY>
+        <actionName>Opportunity.Upsell_Debook</actionName>
+        <actionType>outboundMessage</actionType>
+        <connector>
+            <targetReference>Set_Debook_true_30_Days</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <nameSegment>Opportunity.Upsell_Debook</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>X60_Days_Outbound_Message</name>
+        <label>60 Days Outbound Message</label>
+        <locationX>578</locationX>
+        <locationY>384</locationY>
+        <actionName>Opportunity.Upsell_Debook</actionName>
+        <actionType>outboundMessage</actionType>
+        <connector>
+            <targetReference>Set_Debook_true_60_Days</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <nameSegment>Opportunity.Upsell_Debook</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>X90_Days_Outbound_Message</name>
+        <label>90 Days Outbound Message</label>
+        <locationX>1106</locationX>
+        <locationY>384</locationY>
+        <actionName>Opportunity.Upsell_Debook</actionName>
+        <actionType>outboundMessage</actionType>
+        <connector>
+            <targetReference>Set_Debook_true_90_Days</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <nameSegment>Opportunity.Upsell_Debook</nameSegment>
+    </actionCalls>
+    <apiVersion>61.0</apiVersion>
+    <decisions>
+        <name>Decision_1</name>
+        <label>Decision 1</label>
+        <locationX>182</locationX>
+        <locationY>276</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Send_Request</name>
+            <conditionLogic>(1 OR 2) And  3</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Account.Onboard_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Upsell - OB Failed</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Account.Onboard_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Upsell - Reassigned to Sales</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.CloseDate</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>Day30</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Upsell_Debook_30_Days</targetReference>
+            </connector>
+            <label>Send Request</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Request_2</name>
+        <label>Request 2</label>
+        <locationX>710</locationX>
+        <locationY>276</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Send_60_Day_Request</name>
+            <conditionLogic>(1 OR 2) And 3</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Account.Onboard_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Upsell - OB Failed</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Account.Onboard_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Upsell - Reassigned to Sales</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.CloseDate</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>day60</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>X60_Days_Outbound_Message</targetReference>
+            </connector>
+            <label>Send 60 Day Request</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>X90_Days_Decision</name>
+        <label>90 Days Decision</label>
+        <locationX>1238</locationX>
+        <locationY>276</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Send_Request_90_Days</name>
+            <conditionLogic>(1 OR 2) And 3</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Account.Onboard_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Upsell - OB Failed</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Account.Onboard_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Upsell - Reassigned to Sales</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.CloseDate</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>day90</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>X90_Days_Outbound_Message</targetReference>
+            </connector>
+            <label>Send Request 90 Days</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>Day30</name>
+        <dataType>Date</dataType>
+        <expression>(NOW() - 30)</expression>
+    </formulas>
+    <formulas>
+        <name>day60</name>
+        <dataType>Date</dataType>
+        <expression>(TODAY() - 60)</expression>
+    </formulas>
+    <formulas>
+        <name>day90</name>
+        <dataType>Date</dataType>
+        <expression>(TODAY() - 90)</expression>
+    </formulas>
+    <interviewLabel>Upsells - Customer not ready to onboard upsold products {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Upsells - Customer not ready to onboard upsold products</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Set_Debook_true_30_Days</name>
+        <label>Set Debook true 30 Days</label>
+        <locationX>50</locationX>
+        <locationY>492</locationY>
+        <inputAssignments>
+            <field>Debook_Request_Sent__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Set_Debook_true_60_Days</name>
+        <label>Set Debook true 60 Days</label>
+        <locationX>578</locationX>
+        <locationY>492</locationY>
+        <inputAssignments>
+            <field>Debook_Request_Sent__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Set_Debook_true_90_Days</name>
+        <label>Set Debook true 90 Days</label>
+        <locationX>1106</locationX>
+        <locationY>492</locationY>
+        <inputAssignments>
+            <field>Debook_Request_Sent__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>386</locationX>
+        <locationY>0</locationY>
+        <filterFormula>AND(
+ISPICKVAL( {!$Record.Type}, &apos;Existing Business&apos;),
+ISPICKVAL({!$Record.StageName}, &apos;Closed Won&apos;),
+NOT({!$Record.Debook_Request_Sent__c}),
+NOT(ISBLANK({!$Record.CloseDate})),
+(TODAY() - {!$Record.CloseDate}) &lt;= 90
+)</filterFormula>
+        <object>Opportunity</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <scheduledPaths>
+            <name>X30_Days</name>
+            <connector>
+                <targetReference>Decision_1</targetReference>
+            </connector>
+            <label>30 Days</label>
+            <offsetNumber>30</offsetNumber>
+            <offsetUnit>Days</offsetUnit>
+            <recordField>CloseDate</recordField>
+            <timeSource>RecordField</timeSource>
+        </scheduledPaths>
+        <scheduledPaths>
+            <name>X60_days</name>
+            <connector>
+                <targetReference>Request_2</targetReference>
+            </connector>
+            <label>60 days</label>
+            <offsetNumber>60</offsetNumber>
+            <offsetUnit>Days</offsetUnit>
+            <recordField>CloseDate</recordField>
+            <timeSource>RecordField</timeSource>
+        </scheduledPaths>
+        <scheduledPaths>
+            <name>X90_Days</name>
+            <connector>
+                <targetReference>X90_Days_Decision</targetReference>
+            </connector>
+            <label>90 Days</label>
+            <offsetNumber>90</offsetNumber>
+            <offsetUnit>Days</offsetUnit>
+            <recordField>CloseDate</recordField>
+            <timeSource>RecordField</timeSource>
+        </scheduledPaths>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

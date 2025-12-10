@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlowDefinition xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionNumber>4</activeVersionNumber>
+    <description>Migrated from the: Stage change notification on Glip for 20k+ deals workflow rule
+Workflow rule description: https://birdeye.atlassian.net/browse/BIRDEYE-85105&quot;
+
+BIRDEYE-106867</description>
+    <masterLabel>Opportunity- Stage change for 20k+ deals &amp;Closed Lost</masterLabel>
+</FlowDefinition>

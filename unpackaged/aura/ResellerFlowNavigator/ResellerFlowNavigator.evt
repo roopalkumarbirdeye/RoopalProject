@@ -1,0 +1,63 @@
+<aura:event type="APPLICATION" description="Event template">
+    
+    <!-- *************************** Aura object attributes *************************** -->
+    <aura:attribute name="objOpportunity" type="Opportunity" default=""/>
+    <aura:attribute name="resellerWrapper" type="ResellerFlowCtrl.ResellerFlowWrapper" default=""/>
+    <aura:attribute name="resellerPlans" type="ResellerFlowCtrl.ResellerPlans[]" default=""/>
+    <aura:attribute name="resellerProds" type="ResellerFlowCtrl.ResellerProducts" default=""/>
+    <aura:attribute name="resellerSelectedPlan" type="ResellerFlowCtrl.ResellerSelectedPlans" default=""/>
+    
+    <!-- *************************** Aura attributes *************************** -->
+    <aura:attribute name="navigateTo" type="String"/>
+    <aura:attribute name="defaultLoad" type="String"/>
+    <aura:attribute name="subscriptionMonths" type="Integer"/>
+    <!--prime-->
+    <aura:attribute name="MainProductQuantity" type="Integer" default="0"/>
+    
+    
+    
+    
+    
+    
+    <aura:attribute name="googleSrvc" type="String"/>
+    <aura:attribute name="professionalSrvc" type="String"/>
+    <aura:attribute name="managedSrvc" type="String"/>
+    
+    <aura:attribute name="selectProdId" type="String"/>
+    <aura:attribute name="selectProdName" type="String"/>
+
+    <aura:attribute name="billFrequency" type="String" default=""/>
+    <aura:attribute name="isProfsPlan" type="Boolean" default="false"/>
+    <aura:attribute name="isManagedPlan" type="Boolean" default="false"/>
+    <aura:attribute name="isSetupFeeChanged" type="Boolean" default="false"/>
+    <aura:attribute name="promoCode" type="String"/>
+    <aura:attribute name="isPromoApplied" type="Boolean" default="false"/>
+    <aura:attribute name="oldPlanQty" type="Integer" default="1"/>
+    <aura:attribute name="approver" type="String"/>
+    <aura:attribute name="specialTerms" type="String"/>
+    <aura:attribute name="discountReason" type="String"/>
+    <!--BIRDEYE-90722-Capture Reasons for 12 month agreements-->
+    <aura:attribute name="ReasonYear" type="String"/>
+    <aura:attribute name="subscriptionDate" type="String"/>
+    <aura:attribute name="discount" type="Decimal"/>
+    <aura:attribute name="promoDiscount" type="Decimal"/>
+    <!-- This attribute will contain upsell type value -->
+    <aura:attribute name="upsellType" type="String"/>
+    
+    <aura:attribute name="payment" type="String"/>
+    <aura:attribute name="invoicTerm" type="String"/>
+    <aura:attribute name="nextDate" type="Date" />
+    <aura:attribute name="billingtype" type="String" default=""/>
+    
+        
+    <aura:attribute name="noofinvoices" type="Integer" default="0"/>
+    <aura:attribute name="paidDate" type="String"/>
+    <aura:attribute name="setupFeesCharged" type="String" default=""/>
+    <aura:attribute name="freeMonths" type="String" default="No"/>
+    <aura:attribute name="monthlyInvoice" type="String" default=""/>
+    
+    <!--BIRD-75140-->
+    <aura:attribute name="setupFeeDiscountReason" type="String"/>
+
+
+</aura:event>

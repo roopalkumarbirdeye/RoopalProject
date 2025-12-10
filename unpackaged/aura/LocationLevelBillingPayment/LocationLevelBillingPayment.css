@@ -1,0 +1,42 @@
+.THIS th{
+    text-align: left;
+    padding: 0px;
+    border: 2px solid lightgrey;
+    background: lightgrey;
+    text-align: center;
+    position: sticky;
+
+}
+
+.THIS thead {
+  position: sticky; 
+  top: 0;
+  z-index: 2;
+}
+
+.THIS td{
+    background: bisque;
+    text-align: left;
+    padding: 0px;
+    border: 2px solid lightgrey;
+    background: #faf4f4;
+}
+
+.THIS .slds-radio__label{
+    font-weight: bolder;
+}
+
+.THIS label{
+   font-weight: bold;
+}
+
+
+.THIS .slds-modal__content{
+    height : 330px !important;
+    max-height: 330px !important;
+}
+
+.THIS .slds-spinner_container{
+    top:18%;
+    bottom:20%
+}

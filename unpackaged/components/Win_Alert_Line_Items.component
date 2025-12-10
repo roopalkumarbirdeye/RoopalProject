@@ -1,0 +1,4 @@
+<apex:component access="global" controller="WinAlertLineItemsCntr" >
+<apex:attribute name="optyId" type="Id" description="id of Opportunity" assignTo="{!objId}"/> 
+<apex:outputText value="{!Products}" escape="false"></apex:outputText>  
+</apex:component>

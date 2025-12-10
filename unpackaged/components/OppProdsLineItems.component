@@ -1,0 +1,212 @@
+<apex:component controller="OppProdsLineItemsCtrl" access="global">
+    <apex:attribute name="oppId" type="Id" description="Id of the account" assignTo="{!opportunityId}"/>
+    
+    <strong>Opportunity Details:</strong><br/><br/>
+    <b>Opportunity Name:</b> <a href="{!LEFT($Api.Partner_Server_URL_280, FIND(".com/",$Api.Partner_Server_URL_280)+3)}/{!opportunityId}">{!opptys[0].Name}</a><br/><br/>
+    <b>Business Name:</b> {!opptys[0].Account.Name}<br/><br/>
+    <apex:outputPanel layout="none" rendered="{!opptys[0].Opportunity_Sales_Segment__c == 'Small Business' && NOT(ISBLANK(opptys[0].Retention_Score__c))}">
+        <b>Retention Score:</b> <apex:outputText rendered="{!opptys[0].Retention_Score__c>79}"><b style="color:black;">{!opptys[0].Retention_Score__c}%</b></apex:outputText>
+        <apex:outputText rendered="{!opptys[0].Retention_Score__c<80}"><b style="color:red;">{!opptys[0].Retention_Score__c}%</b></apex:outputText>
+        <br/><br/>
+        <b>Steps to improve retention score:</b><br/> <apex:outputText value="{!opptys[0].Step_To_Improve_Retention_Score__c}" escape="false"/><br/><br/>
+    </apex:outputPanel>
+    <apex:outputPanel layout="none" rendered="{!NOT(ISBLANK(opptys[0].Approval_Type__c))}">
+        <b>Approval triggers:</b><br/>
+    <apex:outputText value="{!opptys[0].Approval_Type__c}" escape="false" /><br/><br/>
+    </apex:outputPanel>
+    <b>ACV:</b>  <apex:outputText value="{0,number}">{! opptys[0].CurrencyIsoCode}&nbsp;<apex:param value="{!opptys[0].Annual_Revenue__c}" /></apex:outputText><br/><br/><!--${!opptys[0].Annual_Revenue__c}<br/><br/>-->
+    <b>Amount:</b>  <apex:outputText value="{0,number}">{! opptys[0].CurrencyIsoCode}&nbsp;<apex:param value="{!opptys[0].Amount}" /></apex:outputText><br/><br/>
+    <b>Discount:</b>{!opptys[0].TotalDiscount__c}%<br/><br/>
+    <!--BIRDEYE-91120 -Prevent Partner deals with less than 70% locations-->
+   <apex:outputPanel layout="none" rendered="{!opptys[0].RecordType.Name != 'Channel' && !NOT(ISBLANK(opptys[0].Business_Locations_new__c))}">
+       <b> Business Locations:</b>
+    <apex:outputText value="{!opptys[0].Business_Locations_new__c}" escape="false" /><br/><br/>
+    </apex:outputPanel>
+    <!--BIRDEYE-91120 -Prevent Partner deals with less than 70% locations-->
+    <apex:outputPanel layout="none" rendered="{!NOT(ISBLANK(opptys[0].Billed_Locations__c))}">
+        <b>Purchased Locations:</b>
+    <apex:outputText value="{!opptys[0].Billed_Locations__c}" escape="false" /><br/><br/>
+    </apex:outputPanel>
+    <b>Discount Reason:</b> {!opptys[0].Discount_Reason__c}<br/><br/>
+    <b>Setup fee discount reason:</b> {!opptys[0].Setup_fee_discount_reason__c}<br/><br/>
+    <apex:outputPanel layout="none" rendered="{!NOT(ISBLANK(opptys[0].Reason_for_Non_Annual_Billing__c))}">
+    <b>Reason for Non-Annual Billing :</b> {!opptys[0].Reason_for_Non_Annual_Billing__c}<br/><br/>
+    </apex:outputPanel>
+        <b>Setup Fees:</b> <apex:outputText value="{0,number}">{! opptys[0].CurrencyIsoCode}&nbsp;<apex:param value="{!opptys[0].Setup_Fees__c}" /></apex:outputText><br/><br/>
+        <b>Discount on Setup Fees:</b> {!setFeeDiscount}%<br/><br/>
+        <!--{!specialMonthOrDays} {!specialMonthOrDaysVal}<br/><br/>-->
+        <b>Auto Renew:</b> {!IF(opptys[0].Auto_Renewal__c,'Yes','No')}<br/><br/>
+        <apex:outputPanel layout="none" rendered="{!(opptys[0].Type != 'Existing Business' && opptys[0].Auto_Renewal__c && NOT(ISBLANK(opptys[0].Term__c)) && NOT(ISBLANK(opptys[0].Renewal_Term__c)) && VALUE(opptys[0].Term__c) > opptys[0].Renewal_Term__c)}">
+                <b>Renewal Term:</b> {!opptys[0].Renewal_Term__c} Month(s)<br/><br/>
+        </apex:outputPanel>
+        <b>Industry:</b> {!opptys[0].Industry__c}<br/><br/>
+        <b>Billing Frequency:</b> {!opptys[0].Billing_Frequency__c}<br/><br/>
+        <b>Payment Mode:</b> {!opptys[0].Payment_Mode__c}<br/><br/>
+        <b>Payment Term:</b> {!opptys[0].Payment_Term__c}<br/><br/>
+        <apex:outputPanel layout="none" rendered="{!opptys[0].Type != 'Existing Business'}">
+        <b>Contract Term:</b> {!opptys[0].Term_in_Months_and_Days__c}<br/><br/>
+        </apex:outputPanel>
+        <b>Effective Date: </b>{!opptys[0].Contract_Start_Date__c}<br/><br/>
+        <!--{!opptys[0].Auto_Renewal__c}<br/><br/>-->
+        <b>Special Terms(If any):</b> {!opptys[0].Special_Terms__c}<br/><br/>
+        <apex:outputPanel layout="none" rendered="{!opptys[0].RecordType.Name != 'Channel'}">
+           <b>Number of locations:</b> {!totalLocations}<br/><br/>
+        </apex:outputPanel>
+        <b>Closed Date:</b> {!opptys[0].CloseDate}<br/><br/>
+      <!--<apex:outputPanel layout="none" rendered="{!opptys[0].Payment_Prod_Check__c==true}">
+        <b>Payments Billing:</b> {!opptys[0].Payments_Billing__c}<br/><br/>
+        <b>Reserve Fund:</b> <apex:outputText value="{0,number}">{!opptys[0].CurrencyIsoCode}&nbsp;<apex:param value="{!opptys[0].Reserve_Fund__c}" /></apex:outputText><br/><br/>
+        </apex:outputPanel>-->
+        <apex:outputPanel layout="none" rendered="{!opptys[0].RecordType.Name == 'Channel' && NOT(ISBLANK(opptys[0].Billed_Locations__c)) && NOT(ISBLANK(opptys[0].Account.Partner_s_Clients_Locations__c)) && opptys[0].Billed_Locations__c > 0 &&  opptys[0].Account.Partner_s_Clients_Locations__c != null && opptys[0].Account.Partner_s_Clients_Locations__c/opptys[0].Billed_Locations__c < 0.70}">
+        <b>Partner’s Clients Locations: </b> {!opptys[0].Account.Partner_s_Clients_Locations__c}<br/><br/>
+        <b>Partner Utilization on Day 1 : </b> {!(opptys[0].Account.Partner_s_Clients_Locations__c/opptys[0].Billed_Locations__c)*100}%<br/><br/>
+        </apex:outputPanel>
+    <!-- BIRDEYE-92672 -->
+    <apex:outputPanel layout="none" rendered="{!opptys[0].RecordType.Name != 'Channel'}">
+    <table border = "1" cellspacing = "0">
+        
+        <tr>
+            <td><b>BirdEye Services</b></td>
+            <td><b>List Price ({!opptys[0].CurrencyIsoCode})</b></td>     
+            <td><b>Discount</b></td>
+            <td><b>Sell Price ({!opptys[0].CurrencyIsoCode})</b></td>
+            <td><b>Quantity</b></td>
+            <td><b>Total Price ({!opptys[0].CurrencyIsoCode})</b></td>
+        </tr>
+        
+        <apex:repeat value="{!listOPLI}" var="opl">
+            <tr>
+                <td>{!opl.Product2.Name}</td>
+                <apex:outputPanel layout="none" rendered="{!(opl.Product2.Name != 'ACH Payments' && opl.Product2.Name != 'Payments Chargeback fees (each occurrence)' && opl.Product2.Name != 'Card Not Present - Debit Cards' && opl.Product2.Name != 'Card Present - Debit Cards' && opl.Product2.Name != 'Card Not Present - Credit Cards (AMEX)'  && opl.Product2.Name != 'Card Not Present - Credit Cards (Non-AMEX)' && opl.Product2.Name != 'Card Present - Credit Cards (AMEX)' && opl.Product2.Name != 'Card Present - Credit Cards (Non-AMEX)' && opl.Product2.Group_by__c != '10DLC')}">
+                <td><apex:outputText value="{0,number}"><apex:param value="{!opl.ListPrice__c}" /></apex:outputText></td>
+                </apex:outputPanel>
+                <apex:outputPanel layout="none" rendered="{!opl.Product2.Name == 'ACH Payments'}">
+                    <td><apex:outputText value="{0}% ({1} min / {2} max)">
+                        <apex:param value="{!opl.Service_Fee__c}" />
+                        <apex:param value="{!opl.Transaction_Fee__c}" />
+                        <apex:param value="{!opl.Transaction_Fee_Max__c}" />
+                    </apex:outputText></td>
+                </apex:outputPanel>
+                <apex:outputPanel layout="none" rendered="{!opl.Product2.Name == 'Payments Chargeback fees (each occurrence)'}">
+                    <td><apex:outputText value="{0}">
+                        <apex:param value="{!opl.Transaction_Fee__c}" />
+                    </apex:outputText></td>
+                </apex:outputPanel>
+                <apex:outputPanel layout="none" rendered="{!(opl.Product2.Name == 'Card Not Present - Debit Cards' || opl.Product2.Name == 'Card Present - Debit Cards' || opl.Product2.Name == 'Card Not Present - Credit Cards (AMEX)'  || opl.Product2.Name == 'Card Not Present - Credit Cards (Non-AMEX)' || opl.Product2.Name == 'Card Present - Credit Cards (AMEX)' || opl.Product2.Name == 'Card Present - Credit Cards (Non-AMEX)')}">
+                    <td><apex:outputText value="{0} % + {1}">
+                        <apex:param value="{!opl.Service_Fee__c}" />
+                        <apex:param value="{!opl.Transaction_Fee__c}" />
+                    </apex:outputText></td>
+                </apex:outputPanel>
+                <apex:outputPanel layout="none" rendered="{!opl.Product2.Group_by__c == '10DLC'}">
+                    <td><apex:outputText value="{0}">
+                        <apex:param value="{!opl.Transaction_Fee__c}" />
+                    </apex:outputText></td>
+                </apex:outputPanel>
+                <td>{!opl.Discount__c}%</td>
+                <apex:outputPanel layout="none" rendered="{!(opl.Product2.Group_by__c != '10DLC' && opl.Product2.Name != 'ACH Payments' && opl.Product2.Name != 'Payments Chargeback fees (each occurrence)' && opl.Product2.Name != 'Card Not Present - Debit Cards' && opl.Product2.Name != 'Card Present - Debit Cards' && opl.Product2.Name != 'Card Not Present - Credit Cards (AMEX)'  && opl.Product2.Name != 'Card Not Present - Credit Cards (Non-AMEX)' && opl.Product2.Name != 'Card Present - Credit Cards (AMEX)' && opl.Product2.Name != 'Card Present - Credit Cards (Non-AMEX)')}">
+                <td><apex:outputText value="{0,number}"><apex:param value="{!opl.UnitPrice}" /></apex:outputText></td>
+                </apex:outputPanel>
+                <apex:outputPanel layout="none" rendered="{!opl.Product2.Name == 'ACH Payments'}">
+                    <td><apex:outputText value="{0}% ({1} min / {2} max)">
+                        <apex:param value="{!opl.Service_Fee_Sell_Price__c}" />
+                        <apex:param value="{!opl.Transaction_Fee_Sell_Price__c}" />
+                        <apex:param value="{!opl.Transaction_Fee_Sell_Price_Max__c}" />
+                    </apex:outputText></td>
+                </apex:outputPanel>
+                <apex:outputPanel layout="none" rendered="{!opl.Product2.Name == 'Payments Chargeback fees (each occurrence)'}">
+                    <td><apex:outputText value="{0}">
+                        <apex:param value="{!opl.Transaction_Fee_Sell_Price__c}" />
+                    </apex:outputText></td>
+                </apex:outputPanel>
+                <apex:outputPanel layout="none" rendered="{!(opl.Product2.Name == 'Card Not Present - Debit Cards' || opl.Product2.Name == 'Card Present - Debit Cards' || opl.Product2.Name == 'Card Not Present - Credit Cards (AMEX)'  || opl.Product2.Name == 'Card Not Present - Credit Cards (Non-AMEX)' || opl.Product2.Name == 'Card Present - Credit Cards (AMEX)' || opl.Product2.Name == 'Card Present - Credit Cards (Non-AMEX)')}">
+                    <td><apex:outputText value="{0} % + {1}">
+                        <apex:param value="{!opl.Service_Fee_Sell_Price__c}" />
+                        <apex:param value="{!opl.Transaction_Fee_Sell_Price__c}" />
+                    </apex:outputText></td>
+                </apex:outputPanel>
+                <apex:outputPanel layout="none" rendered="{!opl.Product2.Group_by__c == '10DLC'}">
+                    <td><apex:outputText value="{0}">
+                        <apex:param value="{!opl.Transaction_Fee__c}" />
+                    </apex:outputText></td>
+                </apex:outputPanel>
+                <td>
+                    <apex:outputText rendered="{!opl.Product2.Group_by__c != '10DLC'}" value="{0,number, ###,##0}">
+                    	<apex:param value="{!opl.Quantity}" />
+                    </apex:outputText>
+                    <apex:outputText rendered="{!opl.Product2.Group_by__c == '10DLC'}">
+                        -
+                    </apex:outputText>
+                </td>
+                <td>
+                    <apex:outputText rendered="{!opl.Product2.Group_by__c != '10DLC'}" value="{0,number}">
+                        <apex:param value="{!opl.TotalPrice}" />
+                    </apex:outputText>
+                    <apex:outputText rendered="{!opl.Product2.Group_by__c == '10DLC'}" value="{0,number}">
+                        <apex:param value="{!opl.Transaction_Fee__c}" />
+                    </apex:outputText>
+                </td>
+            </tr>
+        </apex:repeat>
+    </table>
+    </apex:outputPanel>
+    
+    <apex:outputPanel layout="none" rendered="{!opptys[0].RecordType.Name == 'Channel'}">
+    <table border = "1" cellspacing = "0">
+        
+        <tr>
+            <td><b>BirdEye Services</b></td>
+            <td><b>Minimum Quantity</b></td>
+            <td><b>Price ({!opptys[0].CurrencyIsoCode})</b></td>  
+            <td><b>Discount</b></td>
+            <td><b>List Price ({!opptys[0].CurrencyIsoCode})</b></td>
+            <td><b>Unit Price ({!opptys[0].CurrencyIsoCode})</b></td>
+            <td><b>Start Quantity</b></td>
+            <td><b>End Quantity</b></td>
+        </tr>
+        
+        <apex:repeat value="{!resellerItemsList}" var="ril">
+            <tr>
+                <td>{!ril.Product__r.Name}</td>
+                <td><apex:outputText value="{0,number, ###,##0}"><apex:param value="{!ril.Min_Qty__c}" /></apex:outputText></td>
+                <td><apex:outputText value="{0,number}"><apex:param value="{!ril.Price__c}" /></apex:outputText></td>
+                <td>{!ril.Discount__c}%</td>
+                <td><apex:outputText value="{0,number}"><apex:param value="{!ril.List_Price__c}" /></apex:outputText></td>
+                <td><apex:outputText value="{0,number}"><apex:param value="{!ril.Unit_Price__c}" /></apex:outputText></td>
+                <td><apex:outputText value="{0,number, ###,##0}"><apex:param value="{!ril.Start_Qty__c}" /></apex:outputText></td>
+                <td><apex:outputText value="{0,number, ###,##0}"><apex:param value="{!ril.End_Qty__c}" /></apex:outputText></td>
+                
+            </tr>
+        </apex:repeat>
+    </table>
+    </apex:outputPanel>
+    <!-- BIRDEYE - 92672 -- End -->
+    <!--<table border = "1" cellspacing = "0">
+        
+        <tr>
+            <td><b>BirdEye Services</b></td>
+            <td><b>List Price</b></td>     
+            <td><b>Discount</b></td>
+            <td><b>Sell Price</b></td>
+            <td><b>Quantity</b></td>
+            <td><b>Total Price</b></td>
+        </tr>
+        
+        <apex:repeat value="{!listOPLI}" var="opl">
+            <tr>
+                <td>{!opl.Product2.Name}</td>  
+                <td><apex:outputText value="{0,number, currency}"><apex:param value="{!opl.ListPrice__c}" /></apex:outputText></td>
+                <td>{!opl.Discount__c}%</td>
+                <td><apex:outputText value="{0,number, currency}"><apex:param value="{!opl.UnitPrice}" /></apex:outputText></td>
+                <td><apex:outputText value="{0,number, ###,##0}"><apex:param value="{!opl.Quantity}" /></apex:outputText></td>
+                <td><apex:outputText value="{0,number, currency}"><apex:param value="{!opl.TotalPrice}" /></apex:outputText></td>
+            </tr>
+        </apex:repeat>
+    </table>-->
+    <br/><br/>
+    <div>
+        <B>How to approve/reject?</B><br/>To approve  this opportunity, click this <a href="{!procssWorkURL}">link</a> or reply to this email with one of these words in the first line of the email message:APPROVE, APPROVED, YES. <br/>
+        <br/>To reject this opportunity, click this  <a href="{!procssWorkURL}">link</a> or reply to this email with one of these words in the first line of the email message: REJECT, REJECTED, NO.<br/><br/>
+        If replying via email, you can also add you comments on the second line.Comments will be stored with the approval request in Salesforce.<br/>
+    </div>
+</apex:component>

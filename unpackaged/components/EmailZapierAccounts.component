@@ -1,0 +1,24 @@
+<apex:component controller="findZapierAccounts" access="global">
+<apex:attribute name="accountIdValue" type="String" description="This is the Id of the account" assignTo="{!accountId}"  access="public" />
+
+<div style="width: auto; position: relative;">
+        <table style="width:75%;border-collapse:collapse;">
+        <thead>    
+            <tr style="background-color: rgba(244, 245, 247, 0.5);">
+                <th style="text-align:left;background-color:#dbf2f9;border: 1px solid black;">Location Id</th> 
+                <th style="text-align:left;background-color:#dbf2f9;border: 1px solid black;">Location Name</th>
+                <th style="text-align:left;background-color:#dbf2f9;border: 1px solid black;">Issue Description</th>
+            </tr>
+        </thead>        
+        <tbody>
+        <apex:repeat value="{!lstTD}" var="td">
+         <tr>
+              <td style="border: 1px solid black;">{!td.Integration_Detail__r.Account__r.accountnumber}</td>
+              <td style="border: 1px solid black;">{!td.Integration_Detail__r.Account__r.name}</td>
+              <td style="border: 1px solid black;"><pre>{!td.Issue_Description__c}</pre></td>
+          </tr>
+        </apex:repeat>
+        </tbody>   
+    </table>
+    </div>
+</apex:component>

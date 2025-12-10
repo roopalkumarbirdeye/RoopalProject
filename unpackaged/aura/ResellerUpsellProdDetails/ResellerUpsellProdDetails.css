@@ -1,0 +1,253 @@
+.THIS .selectCont .endDate { 
+    margin-top: 15px;
+}
+.THIS .promoCode{
+    background-color: #E9EAEC;
+}
+.THIS .slds-input.SubMonth{
+    width: 40%;
+    text-align: center;
+}
+
+.THIS .green-modal {
+  	background-color:#04844B;
+    padding: 20px 30px;
+    text-align: left;
+    color: #fff;
+    max-width: 480px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.THIS .green-modal h3 {
+    margin: 0 0 5px;
+    font-size: 16px;
+}
+.THIS .green-modal span {
+    float: left;
+    padding-right: 15px;
+}
+.THIS .green-modal div {
+    font-weight: 300;
+    font-size: 14px;
+}
+.THIS .listCont .tblBottomBrdr {
+    border-bottom: solid 1px #dde3e6;
+}
+.THIS .specialInput{
+    margin-top: -16px;
+}
+/*
+.THIS .cSelectProdDetail .specialTermlabel {
+    margin-top: 10px;
+}
+*/
+.THIS .dropDown {
+	    vertical-align: middle;
+ 		horizontal-align:left;
+        padding:0px;
+}
+
+.THIS .dropDown span {
+	display: block;
+}
+
+.THIS .dropDown ul {
+	position: absolute;
+	z-index: 1;
+	display: none;
+	background: #fff;
+	padding: 10px 0; 
+	border-radius: 2px;
+	box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.1);
+	border: solid 1px #eceff1;
+	background-color: #fff;
+	right: 0;
+	min-width: 150px;
+}
+
+.THIS .dropDown ul li {
+	list-style: none;
+}
+
+.THIS .dropDown li a {
+	display: block;
+	padding: 10px 15px;
+	color: #555;
+	text-decoration: none;
+}
+
+.THIS .dropDown li a:hover {
+	background-color: #f4f6f7;
+}
+
+.THIS .dropDown:hover ul {
+	display: block;
+}
+
+.THIS .clearfix::after {
+  content: "";
+  clear: both;
+  display: table;
+}
+
+.THIS .blkSheet {
+	position: fixed;
+	z-index: 1;
+	width: 100%;
+	height: 100vh;
+	left: 0;
+	top: 0;
+	background: rgba(33, 33, 33, 0.5);
+}
+
+.THIS .removeDetail {
+	width: 450px;
+	background: #fff;
+	padding: 30px;
+	position: absolute;
+	background: #fff;
+	transform: translate(-50%, -50%);
+	-webkit-transform: translate(-50%, -50%); /* Safari & Chrome */
+	-moz-transform: translate(-50%, -50%); /* Firefox */
+	-ms-transform: translate(-50%, -50%); /* Internet Explorer */
+	-o-transform: translate(-50%, -50%);
+    left: 50%;
+    top: 50%;
+	color: #212121;
+	-moz-border-radius: 4px;
+	-webkit-border-radius: 4px;
+	border-radius: 4px;
+	z-index: 2;	
+}
+
+.THIS .removeDetail h2 {
+	font-size: 18px;
+	font-weight: bold;
+	letter-spacing: 0.42px;
+	color: #455b76;
+	margin: 0 0 20px;
+}
+
+.THIS .removeDetail strong {
+	font-weight: 500;
+	color: #212121;
+}
+
+.THIS .removeDetail p {
+	margin: 0 0 20px;
+	font-size: 14px;
+	line-height: 1.57;
+	color: #555;
+}
+
+.THIS .removeDetail .btnCont {
+	text-align: right;
+}
+
+.THIS .removeDetail .btnCont a {
+	display: inline-block;
+	font-size: 14px;
+	font-weight: normal;
+	line-height: 1.21;
+	text-align: center;
+	color: #0d47a1;
+	padding: 8px 5px;
+	text-decoration: none;
+	-moz-border-radius: 2px;
+	-webkit-border-radius: 2px;
+	border-radius: 2px;
+}
+
+.THIS .removeDetail .btnCont a:last-child {
+	background: #1976d2;
+	color: #fff;
+	margin-left: 10px;
+	padding: 8px 15px;
+}
+
+.THIS .dataContainer {
+	min-height: calc(100vh - 110px);
+	padding-bottom: 30px;
+}
+
+.THIS .center-align {
+    width: 100%;
+    margin: 0 auto;
+    margin-bottom: 15px;
+    margin-top: 15px;
+}
+
+.THIS .slds-page-header {
+    background: rgb(0, 112, 210);
+    margin: 10px;
+    padding: 7px 15px;
+    color: white;
+}
+
+.THIS .flex-one {
+    flex: 1;
+}
+
+.THIS .center-align-table {
+    width: 100%;
+    margin: 0 auto;
+    margin-bottom: 15px;
+    margin-top: 15px;
+    padding: 0 10px;
+}
+
+.THIS .center-align-table .slds-grid{
+    justify-content: center;
+}
+
+.THIS .slds-hint-parent {
+    line-height: 1.5;
+}
+
+.THIS .slds-hint-parent td {
+    padding: 10px 22px;
+    vertical-align: middle;
+}
+
+.THIS .slds-hint-parent td:last-child {
+    padding: 0;
+}
+
+.THIS .quantity-container {
+    text-align: center;
+}
+
+.THIS .quantity-container input {
+    max-width: 64px;
+    text-align: center;
+    line-height: 2;
+}
+
+.THIS .sellprice-container {
+    text-align: center;
+}
+
+.THIS .sellprice-container input{
+	max-width: 65px;
+    text-align: center;
+    line-height: 2;
+}
+
+.THIS .mr-20 {
+    margin-right: 20px;
+}
+
+.THIS .total-price input{
+	max-width: 100px;
+    text-align: center;
+    line-height: 2;
+}
+
+.THIS textarea {
+    resize: none !important;
+    height: 60px;
+}
+.THIS .slds-hint-parent td:last-child {
+    padding:0 0px;
+}

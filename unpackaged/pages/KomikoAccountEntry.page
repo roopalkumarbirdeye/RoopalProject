@@ -1,0 +1,3 @@
+<apex:page standardController="Account" tabStyle="account" >
+  <apex:iframe src="https://www.getkomiko.com/external/c2f18841-5f47-4c70-941b-87e371e3e572?q=E3dbwxvTnIXw%2fI1%2f8sKTO0GexLvtYD%2bzPftAojUpMfa29SV7bXWKlhZ3p%2fU%2fNCCj2%2fjHa4s8iT1taFaaUCA4m28iiD7ThoO3METBwMaH8bRNvXjGcqT3OAWaQlQVSSgiqdXoo46Nyjwz68eJHxV6glhEJ%2fkIR%2bAH1z%2fauusklb9U8XWdWE5Lp68STYT9rGtt69jEf4RrwQeDLdmbFdcP8idwDDSmVov0IcnmdeQsLhpvQlI6V8kye%2fhaEgAOJg6UX1MWB60gnHTqImswWSPbpg%3d%3d&UserId={!$User.Email}&EntityId={!Account.Id}" height="0px" width="100%" scrolling="false" />
+</apex:page>

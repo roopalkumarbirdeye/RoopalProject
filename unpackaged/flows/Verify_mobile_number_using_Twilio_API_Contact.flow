@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Contact_Twilio_API</name>
+        <label>Contact Twilio API</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <actionName>Contact.Contact_Twilio_API</actionName>
+        <actionType>outboundMessage</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <nameSegment>Contact.Contact_Twilio_API</nameSegment>
+    </actionCalls>
+    <apiVersion>61.0</apiVersion>
+    <environments>Default</environments>
+    <interviewLabel>Verify mobile number using Twilio API Contact {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Verify mobile number using Twilio API Contact</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Contact_Twilio_API</targetReference>
+        </connector>
+        <filterFormula>AND(
+NOT(ISBLANK({!$Record.MobilePhone})),
+OR(
+AND( 
+ISNEW(),
+NOT({!$Record.Created_From_Lead__c})
+),
+AND(
+NOT(ISNEW()),
+ISCHANGED({!$Record.MobilePhone}) 
+)
+)
+)</filterFormula>
+        <object>Contact</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

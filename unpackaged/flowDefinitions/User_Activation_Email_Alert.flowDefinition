@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlowDefinition xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionNumber>3</activeVersionNumber>
+    <description>Migrated from the: User Activation Email Alert workflow rule
+Workflow rule description: User Activation Email Alert&quot;
+
+BIRDEYE-106676</description>
+    <masterLabel>User- User Activation Email Alert</masterLabel>
+</FlowDefinition>

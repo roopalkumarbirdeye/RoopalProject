@@ -1,0 +1,1578 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <apiVersion>60.0</apiVersion>
+    <assignments>
+        <name>AU_Payment_Methods</name>
+        <label>AU Payment Method</label>
+        <locationX>842</locationX>
+        <locationY>2306</locationY>
+        <assignmentItems>
+            <assignToReference>PaymentsMethods</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Payment_Methods_AUS</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_for_Product_Currency_On_Opp</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Birdeye_Entity</name>
+        <label>Birdeye Entity</label>
+        <locationX>710</locationX>
+        <locationY>566</locationY>
+        <assignmentItems>
+            <assignToReference>BirdeyeEntity</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>GetAccountDetails.Birdeye_Entity__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Is_Business_Created</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>PaymentTermAssignForCCACH</name>
+        <label>PaymentTermAssignForCCACH</label>
+        <locationX>578</locationX>
+        <locationY>1898</locationY>
+        <assignmentItems>
+            <assignToReference>PaymentTerm</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>On Receipt</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Set_Payment_Method</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>PaymentTermAssignForManualInvoice</name>
+        <label>PaymentTermAssignForManualInvoice</label>
+        <locationX>842</locationX>
+        <locationY>2006</locationY>
+        <assignmentItems>
+            <assignToReference>PaymentTerm</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Select_Payment_Term_for_Manual_Invoice</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Set_Payment_Method</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>SetPrimaryToFalse</name>
+        <label>SetPrimaryToFalse</label>
+        <locationX>798</locationX>
+        <locationY>890</locationY>
+        <assignmentItems>
+            <assignToReference>LoopPrimaryQuotes.SBQQ__Primary__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>LoopPrimaryQuotes</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>UK_Payment_Methods</name>
+        <label>UK Payment Method</label>
+        <locationX>578</locationX>
+        <locationY>2306</locationY>
+        <assignmentItems>
+            <assignToReference>PaymentsMethods</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Payment_Methods_UK</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_for_Product_Currency_On_Opp</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>US_Payment_Methods</name>
+        <label>US Payment Method</label>
+        <locationX>314</locationX>
+        <locationY>2306</locationY>
+        <assignmentItems>
+            <assignToReference>PaymentsMethods</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Payment_Methods</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_for_Product_Currency_On_Opp</targetReference>
+        </connector>
+    </assignments>
+    <choices>
+        <name>ACH</name>
+        <choiceText>ACH</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>ACH</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>BACS</name>
+        <choiceText>BACS</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>BACS</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>BECS</name>
+        <choiceText>BECS</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>BECS</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Credit_Card</name>
+        <choiceText>Credit Card</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Credit Card</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <description>Manual Invoice</description>
+        <name>ManualInvoice</name>
+        <choiceText>Manual Invoice</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Manual Invoice</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Net15</name>
+        <choiceText>Net 15</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Net 15</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Net30</name>
+        <choiceText>Net 30</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Net 30</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Net45</name>
+        <choiceText>Net 45</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Net 45</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>Net60</name>
+        <choiceText>Net 60</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Net 60</stringValue>
+        </value>
+    </choices>
+    <decisions>
+        <name>Check_for_product</name>
+        <label>Check for product</label>
+        <locationX>754</locationX>
+        <locationY>2714</locationY>
+        <defaultConnector>
+            <targetReference>Copy_1_of_Account_Record</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Outcome_1_of_Check_for_product</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>get_All_Opp_Line_Item</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>delete_opp_Line_Item_Record</targetReference>
+            </connector>
+            <label>Outcome 1 of Check for product</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_for_Product_Currency_On_Opp</name>
+        <label>Check for Product/ Currency On Opp</label>
+        <locationX>710</locationX>
+        <locationY>2498</locationY>
+        <defaultConnector>
+            <targetReference>Sales_Segment</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Does_Not_Have_Product_on_Opp_Channel</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>GetOpportunityDetails.HasOpportunityLineItem</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Account_Record</targetReference>
+            </connector>
+            <label>Does Not Have Product on Opp Channel</label>
+        </rules>
+        <rules>
+            <name>Has_Currency_Change_and_Product</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>GetOpportunityDetails.HasOpportunityLineItem</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>GetOpportunityDetails.CurrencyIsoCode</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>Currency</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>get_All_Opp_Line_Item</targetReference>
+            </connector>
+            <label>Has Currency Change and Product</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>CheckPayment</name>
+        <label>CheckPaymentMethod</label>
+        <locationX>710</locationX>
+        <locationY>1790</locationY>
+        <defaultConnector>
+            <targetReference>SelectPaymentTerm</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Credit_Card_Or_ACH</name>
+            <conditionLogic>(1 AND 4) OR (2 AND 5) OR (3 AND 6)</conditionLogic>
+            <conditions>
+                <leftValueReference>Payment_Methods</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Manual Invoice</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Payment_Methods_AUS</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Manual Invoice</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Payment_Methods_UK</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Manual Invoice</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>BirdeyeEntity</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Birdeye US</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>BirdeyeEntity</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Birdeye AU</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>BirdeyeEntity</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Birdeye UK</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>PaymentTermAssignForCCACH</targetReference>
+            </connector>
+            <label>Credit Card Or ACH</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>CheckPrimaryQuotesForUpdate</name>
+        <label>CheckPrimaryQuotesForUpdate</label>
+        <locationX>710</locationX>
+        <locationY>1082</locationY>
+        <defaultConnector>
+            <targetReference>Create_New_Quote</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>hasPrimaryQuotes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>GetAllPrimaryQuotes</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>make_primary_Quote_false</targetReference>
+            </connector>
+            <label>hasPrimaryQuotes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_Allowed_for_Annual_Only</name>
+        <label>Is Allowed for Annual Only</label>
+        <locationX>710</locationX>
+        <locationY>1490</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>True</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>AllowAnnualOnlyBilling</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Only_Annual_Billing_Allowed</targetReference>
+            </connector>
+            <label>True</label>
+        </rules>
+        <rules>
+            <name>False</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>AllowAnnualOnlyBilling</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>CheckPayment</targetReference>
+            </connector>
+            <label>False</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_Business_Created</name>
+        <label>Is Business Created</label>
+        <locationX>710</locationX>
+        <locationY>674</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Business_is_not_created</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>GetAccountDetails.AccountNumber</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue></stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>GetAccountDetails.AccountNumber</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Show_Create_Business_Header</targetReference>
+            </connector>
+            <label>Business is not created</label>
+        </rules>
+        <rules>
+            <name>Business_is_created</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>GetAccountDetails.AccountNumber</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue></stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>GetAccountDetails.AccountNumber</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>LoopPrimaryQuotes</targetReference>
+            </connector>
+            <label>Business is created</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Sales_Segment</name>
+        <label>Sales Segment</label>
+        <locationX>710</locationX>
+        <locationY>3314</locationY>
+        <defaultConnector>
+            <targetReference>NavigateToAddProducts</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Direct</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>GetOpportunityDetails.Opportunity_Sales_Segment__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Small Business</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>GetOpportunityDetails.Opportunity_Sales_Segment__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Mid Market</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>GetOpportunityDetails.Opportunity_Sales_Segment__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Commercial</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>GetOpportunityDetails.Opportunity_Sales_Segment__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Enterprise</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>CreateQuote1</targetReference>
+            </connector>
+            <label>Direct</label>
+        </rules>
+        <rules>
+            <name>Channel</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>GetOpportunityDetails.Opportunity_Sales_Segment__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Channel</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>CreateQuote</targetReference>
+            </connector>
+            <label>Channel</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Set_Payment_Method</name>
+        <label>Set Payment Method</label>
+        <locationX>710</locationX>
+        <locationY>2198</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>US_Payment_Method</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>BirdeyeEntity</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Birdeye US</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>US_Payment_Methods</targetReference>
+            </connector>
+            <label>US Payment Method</label>
+        </rules>
+        <rules>
+            <name>UK_Payment_Method</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>BirdeyeEntity</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Birdeye UK</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UK_Payment_Methods</targetReference>
+            </connector>
+            <label>UK Payment Method</label>
+        </rules>
+        <rules>
+            <name>AU_Payment_Method</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>BirdeyeEntity</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Birdeye AU</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>AU_Payment_Methods</targetReference>
+            </connector>
+            <label>AU Payment Method</label>
+        </rules>
+    </decisions>
+    <description>Create Quote 
+
+Latest Change - V10 - BIRD-152395</description>
+    <dynamicChoiceSets>
+        <name>BillingFrequency</name>
+        <dataType>Picklist</dataType>
+        <displayField xsi:nil="true"/>
+        <object xsi:nil="true"/>
+        <picklistField>SBQQ__BillingFrequency__c</picklistField>
+        <picklistObject>SBQQ__Quote__c</picklistObject>
+    </dynamicChoiceSets>
+    <dynamicChoiceSets>
+        <description>Channel_deal_type from Quote</description>
+        <name>Channel_deal_type</name>
+        <dataType>Picklist</dataType>
+        <displayField xsi:nil="true"/>
+        <object xsi:nil="true"/>
+        <picklistField>Channel_deal_type__c</picklistField>
+        <picklistObject>SBQQ__Quote__c</picklistObject>
+    </dynamicChoiceSets>
+    <dynamicChoiceSets>
+        <name>CurrencyChoice</name>
+        <collectionReference>Get_Currency_Based_on_Birdeye_Entity</collectionReference>
+        <dataType>String</dataType>
+        <displayField>CurrencyIsoCode__c</displayField>
+        <object>Currency_Based_on_Birdeye_Entity__mdt</object>
+        <valueField>CurrencyIsoCode__c</valueField>
+    </dynamicChoiceSets>
+    <dynamicChoiceSets>
+        <description>paymentMethods</description>
+        <name>paymentMethods</name>
+        <dataType>Picklist</dataType>
+        <displayField xsi:nil="true"/>
+        <object xsi:nil="true"/>
+        <picklistField>Payment_Methods__c</picklistField>
+        <picklistObject>SBQQ__Quote__c</picklistObject>
+    </dynamicChoiceSets>
+    <dynamicChoiceSets>
+        <description>Payment Terms</description>
+        <name>PaymentTerms</name>
+        <dataType>Picklist</dataType>
+        <displayField xsi:nil="true"/>
+        <object xsi:nil="true"/>
+        <picklistField>SBQQ__PaymentTerms__c</picklistField>
+        <picklistObject>SBQQ__Quote__c</picklistObject>
+    </dynamicChoiceSets>
+    <dynamicChoiceSets>
+        <name>statusOptions</name>
+        <dataType>Picklist</dataType>
+        <displayField xsi:nil="true"/>
+        <object xsi:nil="true"/>
+        <picklistField>SBQQ__Status__c</picklistField>
+        <picklistObject>SBQQ__Quote__c</picklistObject>
+    </dynamicChoiceSets>
+    <dynamicChoiceSets>
+        <name>typeOptions</name>
+        <dataType>Picklist</dataType>
+        <displayField xsi:nil="true"/>
+        <object xsi:nil="true"/>
+        <picklistField>SBQQ__Type__c</picklistField>
+        <picklistObject>SBQQ__Quote__c</picklistObject>
+    </dynamicChoiceSets>
+    <environments>Default</environments>
+    <formulas>
+        <description>BIRD-147172</description>
+        <name>AllowAnnualOnlyBilling</name>
+        <dataType>Boolean</dataType>
+        <expression>IF(
+AND(
+{!GetOpportunityDetails.CreatedDate}&gt;= DATETIMEVALUE(&quot;2025-08-04 00:00:00&quot;),
+ISPICKVAL({!GetOpportunityDetails.Opportunity_Sales_Segment__c},&quot;Small Business&quot;),
+ISPICKVAL({!GetOpportunityDetails.Type},&quot;New Business&quot;),
+NOT({!Billing_Frequency}=&quot;Annual&quot;),
+NOT(ISPICKVAL({!GetAccountDetails.Birdeye_Entity__c},&quot;Birdeye AU&quot;)),
+OR(
+AND(
+OR(
+ISPICKVAL({!GetAccountDetails.Industry},&quot;Contractors&quot;),
+ISPICKVAL({!GetAccountDetails.Industry},&quot;Real Estate&quot;)
+),
+OR({!GetOpportunityDetails.Opportunity_Insights__r.Existing_reviews__c}&lt;=10,
+ISBLANK({!GetOpportunityDetails.Opportunity_Insights__r.Existing_reviews__c})
+)
+
+),
+AND(
+OR(
+ISPICKVAL({!GetAccountDetails.Industry},&quot;Home Services&quot;),
+ISPICKVAL({!GetAccountDetails.Industry},&quot;Consumer Services&quot;)
+),
+OR({!GetOpportunityDetails.Opportunity_Insights__r.Existing_reviews__c}&lt;=20,
+ISBLANK({!GetOpportunityDetails.Opportunity_Insights__r.Existing_reviews__c})
+)
+),
+AND(
+OR(
+ISPICKVAL({!GetAccountDetails.Industry},&quot;Automotive&quot;),
+ISPICKVAL({!GetAccountDetails.Industry},&quot;Retail&quot;)
+),
+OR({!GetOpportunityDetails.Opportunity_Insights__r.Existing_reviews__c}&lt;=5,
+ISBLANK({!GetOpportunityDetails.Opportunity_Insights__r.Existing_reviews__c})
+)
+),
+
+AND(
+ISPICKVAL({!GetAccountDetails.Industry},&quot;Finance&quot;),
+OR({!GetOpportunityDetails.Opportunity_Insights__r.Existing_reviews__c}&lt;=1,
+ISBLANK({!GetOpportunityDetails.Opportunity_Insights__r.Existing_reviews__c})
+)
+),
+AND(
+NOT(ISPICKVAL({!GetAccountDetails.Industry},&quot;Finance&quot;)),
+NOT(ISPICKVAL({!GetAccountDetails.Industry},&quot;Contractors&quot;)),
+NOT(ISPICKVAL({!GetAccountDetails.Industry},&quot;Real Estate&quot;)),
+NOT(ISPICKVAL({!GetAccountDetails.Industry},&quot;Home Services&quot;)),
+NOT(ISPICKVAL({!GetAccountDetails.Industry},&quot;Consumer Services&quot;)),
+NOT(ISPICKVAL({!GetAccountDetails.Industry},&quot;Automotive&quot;)),
+NOT(ISPICKVAL({!GetAccountDetails.Industry},&quot;Retail&quot;)),
+NOT(ISPICKVAL({!GetAccountDetails.Industry},&quot;Healthcare&quot;)),
+NOT(ISPICKVAL({!GetAccountDetails.Industry},&quot;Dental&quot;)),
+NOT(ISPICKVAL({!GetAccountDetails.Industry},&quot;Legal&quot;)),
+OR(
+{!GetOpportunityDetails.Opportunity_Insights__r.Existing_reviews__c}&lt;=5,
+ISBLANK({!GetOpportunityDetails.Opportunity_Insights__r.Existing_reviews__c})
+)
+)
+)
+), true, IF( AND (
+{!GetOpportunityDetails.CreatedDate}&gt;= DATETIMEVALUE(&quot;2025-09-01 00:00:00&quot;),
+ISPICKVAL({!GetOpportunityDetails.Opportunity_Sales_Segment__c},&quot;Small Business&quot;),
+ISPICKVAL({!GetOpportunityDetails.Type},&quot;New Business&quot;),
+NOT({!Billing_Frequency}=&quot;Annual&quot;),
+ISPICKVAL({!GetAccountDetails.Birdeye_Entity__c},&quot;Birdeye AU&quot;),	
+OR(
+NOT(CONTAINS({!$Label.AU_SB_Annual_Only_Billing}, {!GetOpportunityDetails.Sub_Industry1__r.Name})),
+{!GetOpportunityDetails.Sub_Industry1__r.Name}=&apos;Other&apos;
+)
+), true, false
+)
+)</expression>
+    </formulas>
+    <formulas>
+        <name>AnnualOnlyErrorMessage</name>
+        <dataType>String</dataType>
+        <expression>IF(ISPICKVAL({!GetAccountDetails.Birdeye_Entity__c},&quot;Birdeye AU&quot;), &quot;This quote can only be generated with an &apos;Annual&apos; billing frequency based on the Opportunity’s sub-industry criteria&quot;, &quot;This quote can only be generated with an &apos;Annual&apos; billing frequency due to the permitted combination of &apos;Google Review Count&apos; and &apos;Industry&apos;&quot;)</expression>
+    </formulas>
+    <formulas>
+        <name>Channel_10DLC_USA</name>
+        <dataType>String</dataType>
+        <expression>IF (OR ({!GetAccountDetails.BillingCountry}= &apos;USA&apos;, {!GetAccountDetails.BillingCountry}= &apos;US&apos;,{!GetAccountDetails.BillingCountry}= &apos;United States&apos;),&apos;Enable Texting - Partner Toll Free Number&apos;,&apos;&apos;)</expression>
+    </formulas>
+    <formulas>
+        <name>DefaultValue</name>
+        <dataType>String</dataType>
+        <expression>CASE(
+  {!GetAccountDetails.Birdeye_Entity__c},
+  &apos;Birdeye UK&apos;, &apos;GBP&apos;,
+  &apos;Birdeye AU&apos;, &apos;AUD&apos;,
+  &apos;USD&apos;
+)</expression>
+    </formulas>
+    <formulas>
+        <name>Direct_10DLC_USA</name>
+        <dataType>String</dataType>
+        <expression>IF (OR ({!GetAccountDetails.BillingCountry}= &apos;USA&apos;, {!GetAccountDetails.BillingCountry}= &apos;US&apos;,{!GetAccountDetails.BillingCountry}= &apos;United States&apos;),&apos;Enable Texting - 10DLC Numbers&apos;,&apos;&apos;)</expression>
+    </formulas>
+    <formulas>
+        <name>InnovationFeesSegmentWise</name>
+        <dataType>Number</dataType>
+        <expression>IF(OR(ISPICKVAL({!GetOpportunityDetails.Opportunity_Sales_Segment__c},&apos;Small Business&apos;),ISPICKVAL({!GetOpportunityDetails.Opportunity_Sales_Segment__c},&apos;Channel&apos;)),5.00,8.00)</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>PaymentMethodUsed</name>
+        <dataType>String</dataType>
+        <expression>IF(ISPICKVAL({!GetAccountDetails.Birdeye_Entity__c}, &apos;Birdeye US&apos;),{!Payment_Methods},IF(ISPICKVAL({!GetAccountDetails.Birdeye_Entity__c}, &apos;Birdeye UK&apos;),{!Payment_Methods_UK},{!Payment_Methods_AUS}))</expression>
+    </formulas>
+    <formulas>
+        <name>QuoteStartDate</name>
+        <dataType>Date</dataType>
+        <expression>IF( ISPICKVAL({!GetOpportunityDetails.Type},&apos;Renewal&apos;),{!GetAccountDetails.Current_Contract_End_Date__c},{!Start_Date})</expression>
+    </formulas>
+    <formulas>
+        <name>QuoteType</name>
+        <dataType>String</dataType>
+        <expression>IF(
+    ISPICKVAL({!GetOpportunityDetails.Type},&apos;New Business&apos;),
+    &apos;Quote&apos;,
+    IF(
+        ISPICKVAL({!GetOpportunityDetails.Type},&apos;Renewal&apos;)
+        ,&apos;Renewal&apos;,&apos;&apos;)
+)</expression>
+    </formulas>
+    <formulas>
+        <name>ValidSubscriptionTerm</name>
+        <dataType>Boolean</dataType>
+        <expression>IF(
+OR(
+AND(
+{!Billing_Frequency}=&apos;Annual&apos;,
+MOD({!Subscription_Term},12) &lt;&gt; 0
+),
+AND(
+{!Billing_Frequency}=&apos;Quarterly&apos;,
+MOD({!Subscription_Term},3) &lt;&gt; 0
+),
+AND(
+{!Billing_Frequency}=&apos;Biannual&apos;,
+MOD({!Subscription_Term},6) &lt;&gt; 0
+)
+), 
+False, 
+True
+)</expression>
+    </formulas>
+    <interviewLabel>Create Quote {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Create Quote</label>
+    <loops>
+        <name>LoopPrimaryQuotes</name>
+        <label>LoopPrimaryQuotes</label>
+        <locationX>710</locationX>
+        <locationY>782</locationY>
+        <collectionReference>GetAllPrimaryQuotes</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>SetPrimaryToFalse</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>CheckPrimaryQuotesForUpdate</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordCreates>
+        <name>CreateQuote</name>
+        <label>CreateQuote</label>
+        <locationX>710</locationX>
+        <locationY>3422</locationY>
+        <assignRecordIdToReference>quoteId</assignRecordIdToReference>
+        <connector>
+            <targetReference>NavigateToAddProducts</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Billing_Frequency__c</field>
+            <value>
+                <elementReference>Billing_Frequency</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Channel_deal_type__c</field>
+            <value>
+                <elementReference>Channel_Deal_Type_Screen_Val</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CurrencyIsoCode</field>
+            <value>
+                <elementReference>Currency</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Default_10_DLC__c</field>
+            <value>
+                <elementReference>Channel_10DLC_USA</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Innovation_Fee__c</field>
+            <value>
+                <elementReference>InnovationFeesSegmentWise</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Payment_Methods__c</field>
+            <value>
+                <elementReference>PaymentsMethods</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Renewal_Term__c</field>
+            <value>
+                <elementReference>Subscription_Term</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SBQQ__Account__c</field>
+            <value>
+                <elementReference>GetAccountDetails.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SBQQ__BillingFrequency__c</field>
+            <value>
+                <elementReference>Billing_Frequency</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SBQQ__Opportunity2__c</field>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SBQQ__PaymentTerms__c</field>
+            <value>
+                <elementReference>PaymentTerm</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SBQQ__PrimaryContact__c</field>
+            <value>
+                <elementReference>GetOpportunityDetails.Business_Contact__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SBQQ__Primary__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SBQQ__SalesRep__c</field>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SBQQ__StartDate__c</field>
+            <value>
+                <elementReference>QuoteStartDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SBQQ__SubscriptionTerm__c</field>
+            <value>
+                <elementReference>Subscription_Term</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SBQQ__Type__c</field>
+            <value>
+                <elementReference>QuoteType</elementReference>
+            </value>
+        </inputAssignments>
+        <object>SBQQ__Quote__c</object>
+    </recordCreates>
+    <recordCreates>
+        <name>CreateQuote1</name>
+        <label>CreateQuote</label>
+        <locationX>446</locationX>
+        <locationY>3422</locationY>
+        <assignRecordIdToReference>quoteId</assignRecordIdToReference>
+        <connector>
+            <targetReference>NavigateToAddProducts</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Billing_Frequency__c</field>
+            <value>
+                <elementReference>Billing_Frequency</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CurrencyIsoCode</field>
+            <value>
+                <elementReference>Currency</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Default_10_DLC__c</field>
+            <value>
+                <elementReference>Direct_10DLC_USA</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Innovation_Fee__c</field>
+            <value>
+                <elementReference>InnovationFeesSegmentWise</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Payment_Methods__c</field>
+            <value>
+                <elementReference>PaymentsMethods</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Renewal_Term__c</field>
+            <value>
+                <elementReference>Subscription_Term</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SBQQ__Account__c</field>
+            <value>
+                <elementReference>GetAccountDetails.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SBQQ__BillingFrequency__c</field>
+            <value>
+                <elementReference>Billing_Frequency</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SBQQ__Opportunity2__c</field>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SBQQ__PaymentTerms__c</field>
+            <value>
+                <elementReference>PaymentTerm</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SBQQ__PrimaryContact__c</field>
+            <value>
+                <elementReference>GetOpportunityDetails.Business_Contact__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SBQQ__Primary__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SBQQ__SalesRep__c</field>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SBQQ__StartDate__c</field>
+            <value>
+                <elementReference>QuoteStartDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SBQQ__SubscriptionTerm__c</field>
+            <value>
+                <elementReference>Subscription_Term</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SBQQ__Type__c</field>
+            <value>
+                <elementReference>QuoteType</elementReference>
+            </value>
+        </inputAssignments>
+        <object>SBQQ__Quote__c</object>
+    </recordCreates>
+    <recordDeletes>
+        <name>delete_opp_Line_Item_Record</name>
+        <label>delete opp Line Item Record</label>
+        <locationX>622</locationX>
+        <locationY>2822</locationY>
+        <connector>
+            <targetReference>Copy_1_of_Account_Record</targetReference>
+        </connector>
+        <inputReference>get_All_Opp_Line_Item</inputReference>
+    </recordDeletes>
+    <recordLookups>
+        <name>get_All_Opp_Line_Item</name>
+        <label>get All Opp Line Item</label>
+        <locationX>754</locationX>
+        <locationY>2606</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_for_product</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>OpportunityId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>GetOpportunityDetails.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>OpportunityLineItem</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Currency_Based_on_Birdeye_Entity</name>
+        <label>Get Currency Based on Birdeye Entity</label>
+        <locationX>710</locationX>
+        <locationY>458</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Birdeye_Entity</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Birdeye_Entity__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>GetAccountDetails.Birdeye_Entity__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Currency_Based_on_Birdeye_Entity__mdt</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>GetAccountDetails</name>
+        <label>GetAccountDetails</label>
+        <locationX>710</locationX>
+        <locationY>350</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Currency_Based_on_Birdeye_Entity</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>GetOpportunityDetails.Account.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>GetAllPrimaryQuotes</name>
+        <label>GetAllPrimaryQuotes</label>
+        <locationX>710</locationX>
+        <locationY>134</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>GetOpportunityDetails</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SBQQ__Primary__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>SBQQ__Opportunity2__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>SBQQ__Quote__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>GetOpportunityDetails</name>
+        <label>GetOpportunityDetails</label>
+        <locationX>710</locationX>
+        <locationY>242</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>GetAccountDetails</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Opportunity</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Account_Record</name>
+        <label>Account Record</label>
+        <locationX>358</locationX>
+        <locationY>2606</locationY>
+        <connector>
+            <targetReference>Update_Opp_Currency</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>GetAccountDetails.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>CurrencyIsoCode</field>
+            <value>
+                <elementReference>Currency</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Copy_1_of_Account_Record</name>
+        <label>Copy 1 of Account Record</label>
+        <locationX>754</locationX>
+        <locationY>3014</locationY>
+        <connector>
+            <targetReference>Update_Opp_Currency_With_Delete_Product</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>GetAccountDetails.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>CurrencyIsoCode</field>
+            <value>
+                <elementReference>Currency</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>make_primary_Quote_false</name>
+        <label>make primary Quote false</label>
+        <locationX>578</locationX>
+        <locationY>1190</locationY>
+        <connector>
+            <targetReference>Create_New_Quote</targetReference>
+        </connector>
+        <inputReference>LoopPrimaryQuotes</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Opp_Currency</name>
+        <label>Update Opp Currency</label>
+        <locationX>358</locationX>
+        <locationY>2714</locationY>
+        <connector>
+            <targetReference>Sales_Segment</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>CurrencyIsoCode</field>
+            <value>
+                <elementReference>Currency</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Opportunity</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Opp_Currency_With_Delete_Product</name>
+        <label>Update Opp Currency With Delete Product</label>
+        <locationX>754</locationX>
+        <locationY>3122</locationY>
+        <connector>
+            <targetReference>Sales_Segment</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>CurrencyIsoCode</field>
+            <value>
+                <elementReference>Currency</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SBQQ__PrimaryQuote__c</field>
+        </inputAssignments>
+        <object>Opportunity</object>
+    </recordUpdates>
+    <screens>
+        <name>Create_New_Quote</name>
+        <label>Create New Quote</label>
+        <locationX>710</locationX>
+        <locationY>1382</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Is_Allowed_for_Annual_Only</targetReference>
+        </connector>
+        <fields>
+            <name>Create_New_Quote_Section1</name>
+            <fieldType>RegionContainer</fieldType>
+            <fields>
+                <name>Create_New_Quote_Section1_Column1</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>Start_Date</name>
+                    <dataType>Date</dataType>
+                    <defaultValue>
+                        <elementReference>$Flow.CurrentDate</elementReference>
+                    </defaultValue>
+                    <fieldText>Start Date</fieldText>
+                    <fieldType>InputField</fieldType>
+                    <isRequired>true</isRequired>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;&lt;span style=&quot;color: rgb(234, 0, 30); background-color: rgb(255, 255, 255);&quot;&gt;﻿Start date&lt;/span&gt;&lt;span style=&quot;color: rgb(194, 57, 52); background-color: rgb(255, 255, 255);&quot;&gt; &lt;/span&gt;&lt;span style=&quot;color: rgb(234, 0, 30); background-color: rgb(255, 255, 255);&quot;&gt;cannot&lt;/span&gt;&lt;span style=&quot;color: rgb(194, 57, 52); background-color: rgb(255, 255, 255);&quot;&gt; &lt;/span&gt;&lt;span style=&quot;color: rgb(234, 0, 30); background-color: rgb(255, 255, 255);&quot;&gt;be in past.﻿&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>{!Start_Date} &gt;= {!$Flow.CurrentDate}</formulaExpression>
+                    </validationRule>
+                </fields>
+                <fields>
+                    <name>Payment_Methods</name>
+                    <choiceReferences>Credit_Card</choiceReferences>
+                    <choiceReferences>ACH</choiceReferences>
+                    <choiceReferences>ManualInvoice</choiceReferences>
+                    <dataType>String</dataType>
+                    <fieldText>Payment Methods</fieldText>
+                    <fieldType>DropdownBox</fieldType>
+                    <isRequired>true</isRequired>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>BirdeyeEntity</leftValueReference>
+                            <operator>EqualTo</operator>
+                            <rightValue>
+                                <stringValue>Birdeye US</stringValue>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <fields>
+                    <name>Payment_Methods_UK</name>
+                    <choiceReferences>Credit_Card</choiceReferences>
+                    <choiceReferences>ManualInvoice</choiceReferences>
+                    <choiceReferences>BACS</choiceReferences>
+                    <dataType>String</dataType>
+                    <fieldText>Payment Methods</fieldText>
+                    <fieldType>DropdownBox</fieldType>
+                    <isRequired>true</isRequired>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>BirdeyeEntity</leftValueReference>
+                            <operator>EqualTo</operator>
+                            <rightValue>
+                                <stringValue>Birdeye UK</stringValue>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <fields>
+                    <name>Payment_Methods_AUS</name>
+                    <choiceReferences>Credit_Card</choiceReferences>
+                    <choiceReferences>ManualInvoice</choiceReferences>
+                    <choiceReferences>BECS</choiceReferences>
+                    <dataType>String</dataType>
+                    <fieldText>Payment Methods</fieldText>
+                    <fieldType>DropdownBox</fieldType>
+                    <isRequired>true</isRequired>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>BirdeyeEntity</leftValueReference>
+                            <operator>EqualTo</operator>
+                            <rightValue>
+                                <stringValue>Birdeye AU</stringValue>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <fields>
+                    <name>Channel_Deal_Type_Screen_Val</name>
+                    <choiceReferences>Channel_deal_type</choiceReferences>
+                    <dataType>String</dataType>
+                    <defaultValue>
+                        <stringValue>Product minimum</stringValue>
+                    </defaultValue>
+                    <fieldText>Channel Deal Type</fieldText>
+                    <fieldType>DropdownBox</fieldType>
+                    <isRequired>true</isRequired>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>GetAccountDetails.Segment__c</leftValueReference>
+                            <operator>EqualTo</operator>
+                            <rightValue>
+                                <stringValue>Channel</stringValue>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <fields>
+                <name>Create_New_Quote_Section1_Column2</name>
+                <fieldType>Region</fieldType>
+                <fields>
+                    <name>Billing_Frequency</name>
+                    <choiceReferences>BillingFrequency</choiceReferences>
+                    <dataType>String</dataType>
+                    <defaultValue>
+                        <stringValue>Annual</stringValue>
+                    </defaultValue>
+                    <fieldText>Billing Frequency</fieldText>
+                    <fieldType>DropdownBox</fieldType>
+                    <isRequired>false</isRequired>
+                </fields>
+                <fields>
+                    <name>Subscription_Term</name>
+                    <dataType>Number</dataType>
+                    <defaultValue>
+                        <numberValue>12.0</numberValue>
+                    </defaultValue>
+                    <fieldText>Subscription Term</fieldText>
+                    <fieldType>InputField</fieldType>
+                    <helpText>&lt;p&gt;&lt;span style=&quot;font-size: 11.36px; font-family: Arial, Helvetica, sans-serif; color: rgb(0, 0, 0);&quot;&gt;Valid Subscriptions Terms based on Billing Frequency -&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-size: 11.36px; font-family: Arial, Helvetica, sans-serif; color: rgb(0, 0, 0);&quot;&gt;Annual - 12,24,36,48 etc.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-size: 11.36px; font-family: Arial, Helvetica, sans-serif; color: rgb(0, 0, 0);&quot;&gt;Quarterly - 3,6,9,12,15 etc.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-size: 11.36px; font-family: Arial, Helvetica, sans-serif; color: rgb(0, 0, 0);&quot;&gt;Bi-annual - 6,12,18,24 etc.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-size: 11.36px; font-family: Arial, Helvetica, sans-serif; color: rgb(0, 0, 0);&quot;&gt;Monthly - 1,2,3,4,5,6,7 etc.&lt;/span&gt;&lt;/p&gt;</helpText>
+                    <isRequired>true</isRequired>
+                    <scale>0</scale>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;&lt;span style=&quot;color: rgb(250, 0, 0);&quot;&gt;Please enter a valid Subscription Term for the provided Billing Frequency&lt;/span&gt;&lt;/p&gt;</errorMessage>
+                        <formulaExpression>{!ValidSubscriptionTerm}</formulaExpression>
+                    </validationRule>
+                </fields>
+                <fields>
+                    <name>Currency</name>
+                    <choiceReferences>CurrencyChoice</choiceReferences>
+                    <dataType>String</dataType>
+                    <defaultValue>
+                        <elementReference>DefaultValue</elementReference>
+                    </defaultValue>
+                    <fieldText>Currency</fieldText>
+                    <fieldType>DropdownBox</fieldType>
+                    <isRequired>false</isRequired>
+                </fields>
+                <inputParameters>
+                    <name>width</name>
+                    <value>
+                        <stringValue>6</stringValue>
+                    </value>
+                </inputParameters>
+                <isRequired>false</isRequired>
+            </fields>
+            <isRequired>false</isRequired>
+            <regionContainerType>SectionWithoutHeader</regionContainerType>
+        </fields>
+        <nextOrFinishButtonLabel>Save</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <description>NavigateToAddProducts</description>
+        <name>NavigateToAddProducts</name>
+        <label>NavigateToAddProducts</label>
+        <locationX>710</locationX>
+        <locationY>3614</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <fields>
+            <name>quoteNavigate</name>
+            <extensionName>c:navigateToAddProducts</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>isFlow</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>recordId</name>
+                <value>
+                    <elementReference>quoteId</elementReference>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Only_Annual_Billing_Allowed</name>
+        <label>Only Annual Billing Allowed</label>
+        <locationX>490</locationX>
+        <locationY>1598</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>false</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>CheckPayment</targetReference>
+        </connector>
+        <fields>
+            <name>ErrorAnnualOnly</name>
+            <fieldText>&lt;p&gt;&lt;span style=&quot;color: rgb(234, 4, 4);&quot;&gt;{!AnnualOnlyErrorMessage}&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <description>Select Payment Term</description>
+        <name>SelectPaymentTerm</name>
+        <label>SelectPaymentTerm</label>
+        <locationX>842</locationX>
+        <locationY>1898</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <backButtonLabel>Back</backButtonLabel>
+        <connector>
+            <targetReference>PaymentTermAssignForManualInvoice</targetReference>
+        </connector>
+        <fields>
+            <name>Select_Payment_Term_for_Manual_Invoice</name>
+            <choiceReferences>Net15</choiceReferences>
+            <choiceReferences>Net30</choiceReferences>
+            <choiceReferences>Net45</choiceReferences>
+            <choiceReferences>Net60</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Select Payment Term for Manual Invoice</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <isRequired>true</isRequired>
+        </fields>
+        <nextOrFinishButtonLabel>Submit</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Show_Create_Business_Header</name>
+        <label>Show Create Business Header</label>
+        <locationX>50</locationX>
+        <locationY>782</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>CreateBusinessError</name>
+            <fieldText>&lt;p&gt;&lt;span style=&quot;color: rgb(241, 6, 6);&quot;&gt;Please Create Business before creating a Quote on this Opportunity&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <nextOrFinishButtonLabel>Close</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <start>
+        <locationX>584</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>GetAllPrimaryQuotes</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>accontId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>BirdeyeEntity</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>PaymentsMethods</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>PaymentTerm</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>quoteId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>QuoteRecord</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>SBQQ__Quote__c</objectType>
+    </variables>
+    <variables>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

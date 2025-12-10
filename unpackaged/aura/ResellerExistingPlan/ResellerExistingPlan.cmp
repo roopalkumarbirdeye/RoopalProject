@@ -1,0 +1,80 @@
+<aura:component >
+    <aura:attribute name="resellerProds" type="ResellerFlowCtrl.ResellerProducts[]" default=""/>
+    <aura:attribute name="objOpportunity" type="Opportunity"/>
+    <html>
+        <body>
+            <div class="slds-section slds-is-open" aura:id="fruitsSection" style="padding:10px;">
+                <!--section header-->
+                <h3 class="slds-section__title" >
+                    <button aria-controls="fruitsList" class="slds-button slds-section__title-action toggleBtn" style="background: #999999;">
+                        <span onclick="{!c.toggleSection}" data-auraId="fruitsSection">
+                            <lightning:icon iconName="utility:switch"
+                                            size="x-small"
+                                            class="slds-section__title-action-icon slds-button__icon_left"
+                                            alternativeText="button icon" 
+                                            />
+                            
+                            <span class="slds-truncate" title="Existing Plan" ><strong onclick="{!c.toggleSection}">Existing Plan Details</strong></span>
+                        </span>
+                    </button>
+                </h3>
+                <!--section body-->
+                <div class="slds-section__content" id="fruitsList">
+                    <div>
+                        
+                        <aura:if isTrue="{!v.showSpinner}">
+                            <div class="exampleHolder">
+                                <lightning:spinner variant="brand" alternativeText="Loading" size="large" />
+                            </div>
+                        </aura:if>
+                        
+                        <div class="selectListPlan selectList">
+                            <table style="border: 1px solid rgb(217, 219, 221);" class="slds-table slds-no-row-hover slds-table_bordered slds-table_col-bordered" >
+                                <thead>
+                                    <tr class="slds-line-height_reset" >
+                                        <th style="background-color: #999999;color: #FFF;" class="" scope="col"> <div class="slds-truncate" title="BirdEye Services">BirdEye Services</div></th>
+                                        <th style="background-color: #999999;color: #FFF;" class="" scope="col"> <div class="slds-truncate" title="List Price">List Price in {!v.objOpportunity.CurrencyIsoCode}</div></th>
+                                        <th style="background-color: #999999;color: #FFF;" class="" scope="col"> <div class="slds-truncate" title="Sell Price">Sell Price in {!v.objOpportunity.CurrencyIsoCode}</div></th>
+                                        <th style="background-color: #999999;color: #FFF;" class="" scope="col"> <div class="slds-truncate" title="Quantity">Quantity</div></th>
+                                        <th style="background-color: #999999;color: #FFF;" class="" scope="col"> <div class="slds-truncate" title="Total Price">Total Price in {!v.objOpportunity.CurrencyIsoCode}</div></th>                               
+                                    </tr>
+                                </thead>
+                                
+                                
+                                <aura:iteration items="{!v.resellerProds}" var="plan" indexVar="index">
+                                   <aura:if isTrue="{!plan.optionalProds.Product2.Group_by__c!='10DLC'}">
+                                       <tr class="slds-hint-parent">
+                                            <td style="width:16%;">
+                                                {!plan.optionalProds.Product2.Name}
+                                            </td>
+                                            <td style="width:16%;">
+                                                <ui:outputCurrency currencyCode=" " value="{!plan.optionalProds.ListPrice__c}"/>
+                                            </td>
+                                            <td style="width:16%;">
+                                                <ui:outputCurrency currencyCode=" " value="{!plan.optionalProds.UnitPrice}"/>
+                                            </td>
+                                            
+                                            <td style="width:16%;">
+                                                <aura:if isTrue="{!equals(plan.Product2.Name,'Birdeye Pages')}">
+                                                     {!plan.optionalProds.Birdeye_Pages_Quantity__c}
+                                                <aura:set attribute="else">
+                                                  {!plan.optionalProds.Quantity}
+                                                </aura:set>
+                                               </aura:if>
+                                            </td>
+                                            <td style="width:16%;">
+                                                <ui:outputCurrency currencyCode=" " value="{!plan.optionalProds.TotalPrice}"/>
+                                            </td>
+                                           
+                                        </tr> 
+                                    </aura:if>
+                                </aura:iteration>
+                                
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </body>
+    </html>
+</aura:component>

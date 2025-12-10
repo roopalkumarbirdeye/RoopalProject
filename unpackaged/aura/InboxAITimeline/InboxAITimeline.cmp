@@ -1,0 +1,26 @@
+<!--
+@Description: a Lighting Component for hosting an iframe for the Komiko Engagement Timeline. The component is generic and can be used on any record detail page.
+-->
+<aura:component implements="flexipage:availableForAllPageTypes,force:hasRecordId,force:hasSObjectName" access="global" >
+
+<aura:attribute name="currentUser" type="User"/> 
+<aura:attribute name="params" type="String" />
+<aura:attribute name="Label" type="String" />
+<aura:attribute name="Height" type="String" />
+<aura:attribute name="KomikoPath" type="String" />
+
+<force:recordData
+fields="Id, Email"
+recordId="{!$SObjectType.CurrentUser.Id}"
+targetFields="{!v.currentUser}"
+mode="VIEW"/> 
+
+<div>
+<form>
+<div>
+<!-- pass the object type, object id and running user email address to the Komiko api -->
+<iframe style="border:none;" aura:id="getkomiko" name="getkomiko" src="{!'https://www.getkomiko.com/dashboard/'+ v.sObjectName +'/' + v.recordId + '/' + v.KomikoPath + '?embedded=true'+v.params}" height="{! v.Height + 'px'}" width="100%" scrolling="false" />
+</div>
+</form>
+</div>
+</aura:component>

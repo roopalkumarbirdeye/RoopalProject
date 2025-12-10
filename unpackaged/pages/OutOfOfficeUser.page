@@ -1,0 +1,20 @@
+<apex:page standardController="User" showHeader="true" sidebar="false">
+<apex:includeLightning />
+    <!--Lightning Container-->
+    <div id="LightningContainer" style="margin: auto;width: 30%;padding: 10px;height: 720px;">
+     
+    <script type="text/javascript">
+        //get userId from URL
+        var userId = "{!$CurrentPage.parameters.id}";
+        //Create Lightning Component
+        $Lightning.use("c:OutofOfficeApp", function() {
+            $Lightning.createComponent("c:OutofOfficeCustom", 
+                                       { "userId" : userId }, //Pass Parameter
+                                       "LightningContainer", function(component) {
+                                           console.log('Component created');
+                                       });
+        });
+    </script>
+    </div>
+
+</apex:page>

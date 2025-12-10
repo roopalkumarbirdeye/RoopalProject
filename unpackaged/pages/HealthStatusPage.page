@@ -1,0 +1,27 @@
+<apex:page sidebar="false" showHeader="false">
+    <apex:includeLightning />
+
+    <div id="lightningvf" />
+
+    <script>
+        var businessNumber="{!$CurrentPage.parameters.enterpriseNumber}";
+        var enterpriseId="{!$CurrentPage.parameters.entprise_id}";
+        console.log(businessNumber);
+        console.log(enterpriseId);
+        if((businessNumber!= undefined && (businessNumber!= null && businessNumber!= '' ))&& (enterpriseId!= undefined && (enterpriseId!= null && enterpriseId!= '' ))){
+        $Lightning.use("c:HealthStatusApp", function() {
+          $Lightning.createComponent("c:ltngHealthStatus",
+              { 
+                 businessNumber:businessNumber,
+                 enterpriseId:enterpriseId
+               },
+              "lightningvf",
+              function(cmp) {
+                console.log("Inside lightningvf ");
+                // do some stuff
+              }
+          );
+        });
+        }
+    </script>
+</apex:page>

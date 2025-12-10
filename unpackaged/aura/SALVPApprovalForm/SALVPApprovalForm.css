@@ -1,0 +1,15 @@
+.THIS th{
+    text-align: left;
+    padding: 4px;
+    border: 10px solid lightgrey;
+    background: bisque;
+    text-align: center;
+}
+
+.THIS td{
+    background: bisque;
+    text-align: left;
+    padding: 4px;
+    border: 10px solid lightgrey;
+    background: #faf4f4;
+}

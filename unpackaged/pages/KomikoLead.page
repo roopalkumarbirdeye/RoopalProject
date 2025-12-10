@@ -1,0 +1,11 @@
+<apex:page standardController="Lead" tabStyle="lead" >
+  <div>
+    <apex:form >
+      <apex:pageblock >
+        <div>
+          <apex:iframe src="https://www.getkomiko.com/dashboard/lead/{!lead.Id}/overview?embedded=true&UserId={!$User.Email}" height="0px" width="100%" scrolling="false" />
+        </div>
+      </apex:pageblock>
+    </apex:form>
+  </div>
+</apex:page>

@@ -1,0 +1,6 @@
+<apex:page controller="OpportunityReportController" readOnly="true" contentType="application/vnd.ms-excel#TouchedData.csv">
+    {!CSVHeader}
+    <apex:repeat value="{!lstDataWrapper}" var="x">
+        {!x.username},{!x.leadCount},{!x.OpptyCount},{!x.uniqueDemosCompleted}
+    </apex:repeat>
+</apex:page>

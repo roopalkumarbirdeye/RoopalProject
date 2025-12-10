@@ -1,0 +1,35 @@
+<aura:component implements="force:lightningQuickAction,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId" controller="OutofOfficeCtlr">
+	<aura:attribute name="userId" type="String" />
+    <aura:attribute name="isLoader" type="Boolean" default="false" />
+    <aura:attribute name="isError" type="Boolean" default="false" />
+    <aura:attribute name="isDisplay" type="Boolean" default="true" />
+    <aura:attribute name="message" type="String" default="" />
+    <aura:attribute name="objUser" type="User" default="{}" />
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <lightning:navigation aura:id="navigate"/>
+    <aura:if isTrue="{!v.isLoader}">
+        <div class="loader">
+        	<lightning:spinner alternativeText="Loading" size="large" />
+    	</div>
+    </aura:if>
+    <aura:if isTrue="{!v.isError}">
+        <p><b>{!v.message}</b></p>
+    </aura:if>
+    <aura:if isTrue="{!!v.isDisplay}">
+    <br/>
+        <lightning:button variant="brand-outline" label="Go Back" title="Go Back" onclick="{!c.cancel }"/>
+    </aura:if>
+    <aura:if isTrue="{!v.isDisplay}">
+        <div>
+            <div>
+                <!--lightning:input type="datetime" name="startdate" label="Start Date" value="{!v.objUser.Out_of_Office_Start_Date__c}" />
+                <lightning:input type="datetime" name="enddate" label="End Date" value="{!v.objUser.Out_of_Office_End_Date__c}" /-->
+            </div>
+            <br/>
+            <div style="text-align:center;">
+                <lightning:button variant="brand-outline" label="Cancel" title="Cancel" onclick="{!c.cancel }"/>  
+                <lightning:button variant="brand-outline" label="Save" title="Save" onclick="{!c.saveUser }"/> 
+            </div>
+        </div>
+    </aura:if>
+</aura:component>

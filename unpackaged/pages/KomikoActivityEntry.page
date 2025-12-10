@@ -1,0 +1,3 @@
+<apex:page standardController="Task" tabStyle="task" >
+  <apex:iframe src="https://www.getkomiko.com/external/c2f18841-5f47-4c70-941b-87e371e3e572?q=uDy1QlIBxBeauSJVxykzqmNqVYe%2bg8vpLnkaIOp66iOwmJZ7ivHJbXL9g5cxRuMUi%2bzwRTzxk2zVfBpZO4MlItc7%2f%2brniNbU1ft2yLK87wxHiji1iipf%2bl7gVqJzcjZvA33oMmmt8PfCY3INJF%2bzxPR6LKix9aW9LKMVTX%2f609GKlOn21Q9yuSD3%2bTF50fpFoqPer9EmvvoeL1Cb7xHsdhUlwcYCoauV6%2bH78WqDKCbJ4T2KG5KHcdrJANX4lpkb&UserId={!$User.Email}&EntityId={!Task.Id}" height="0px" width="100%" scrolling="false" />
+</apex:page>

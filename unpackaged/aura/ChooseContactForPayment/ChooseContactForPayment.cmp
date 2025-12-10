@@ -1,0 +1,150 @@
+<aura:component controller="chooseContactForPaymentHandler" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction"  access="global" >
+    <aura:registerEvent name="cmpEvent2" type="c:ReloadRecord"/>
+    <aura:attribute type="Contact[]" name="contactList"/>
+    <aura:attribute name="NewContactList" type="Contact" default="{'sobjectType':'Contact',
+                                                                  'FirstName':'',
+                                                                  'LastName':'',
+                                                                  'Email':'',
+                                                                  'Phone':'',
+                                                                  'Title':'',
+                                                                  'Seniority_Level__c':'',
+                                                                  'Department__c':'',
+                                                                  'AccountId':''
+                                                                  }"/>
+    <aura:attribute name="recordId" type="String" />
+    <aura:attribute name="newContactId" type="Id" />
+    <aura:attribute name="mycolumns" type="List"/>
+    <aura:attribute name="Accountid" type="String" />
+    <aura:attribute name="selectedconts" type="List"/>
+    <aura:attribute name="ShowContactforpayment" type="boolean" default="False"/> 
+    <aura:attribute name="showNewContact" type="Boolean" default="false" />
+    <aura:attribute name="DisablepaymentLink" type="boolean" default="true"/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:attribute name="fieldMap" type="Map"/>
+    <aura:attribute name="deptMap" type="Map"/>
+    
+    <aura:if isTrue="{!v.ShowContactforpayment}">
+        <div style="width:70%;"> 
+            <!-- Modal/Popup Box starts here-->
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <lightning:buttonIcon iconName="utility:close"
+                                              onclick="{! c.closeModel }"
+                                              alternativeText="close"
+                                              variant="bare-inverse"
+                                              class="slds-modal__close"/>
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Send payment link</h2>
+                    </header>
+                    <!--Modal/Popup Box Body Starts here-->
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <p><b>Select an existing contact
+                            </b>
+                        </p>
+                        <div class="slds-box slds-theme_default">
+                            
+                            <lightning:datatable data="{!v.contactList}" 
+                                                 columns="{! v.mycolumns }" 
+                                                 keyField="id"
+                                                 sortedBy="Id"
+                                                 hideCheckboxColumn="false"
+                                                 showRowNumberColumn = "false"
+                                                 onrowselection="{!c.handleRowSelect}"
+                                                 aura:id="activeContactsTable"/>
+                            <br/>
+                            
+                            
+                        </div>
+                        
+                        <lightning:layoutItem size="12" padding="around-small">
+                            <lightning:input aura:id="newContactCheckbox" type="checkbox" value="{!v.showNewContact}"  onclick="{!c.createNewContact}" label="Create New Contact"/>
+                        </lightning:layoutItem>
+                        
+                        
+                        <aura:if isTrue="{!v.showNewContact}" >
+                            <lightning:card title="Create Record"> 
+                                <div class="slds-m-top--x-small">
+                                    <lightning:layoutItem size="12" padding="horizontal-small">
+                                        <lightning:input name="First Name" label="First Name" required="false" value="{!v.NewContactList.FirstName}" aura:id="firstName"/>
+                                    </lightning:layoutItem>
+                                </div>
+                                <div class="slds-m-top--x-small">
+                                    <lightning:layoutItem size="12" padding="horizontal-small">
+                                        <lightning:input name="Last Name" label="Last Name" required="true" value="{!v.NewContactList.LastName}" aura:id="lastName"/>
+                                    </lightning:layoutItem>
+                                </div>
+                                
+                                <div class="slds-m-top--x-small">
+                                    <lightning:layoutItem size="12" padding="horizontal-small">
+                                        <lightning:input name="Email" label="Email" required="true"  value="{!v.NewContactList.Email}" aura:id="email"/>
+                                        
+                                    </lightning:layoutItem>
+                                </div>
+                                
+                                <div class="slds-m-top--x-small">
+                                    <lightning:layoutItem size="12" padding="horizontal-small">       
+                                        <lightning:input name="Phone" label="Phone" required="false"  value="{!v.NewContactList.Phone}" aura:id="phone"/>
+                                    </lightning:layoutItem>
+                                </div>
+                                
+                                <div class="slds-m-top--x-small">
+                                    <lightning:layoutItem size="12" padding="horizontal-small">       
+                                        <lightning:input name="Title" label="Title" required="true"  value="{!v.NewContactList.Title}" aura:id="title"/>
+                                    </lightning:layoutItem>
+                                </div>
+                                
+                                <div class="slds-m-top--x-small">
+                                    <lightning:layoutItem size="12" padding="horizontal-small">       
+                                        <lightning:select aura:id="seniorityPicklist" value="{!v.NewContactList.Seniority_Level__c}" onchange="{!c.handleOnChangeSeniority}" name="seniorityPicklist" label="Seniority" required="true">
+                                            <option value="">--None--</option>
+                                            <aura:iteration items="{!v.fieldMap}" var="i" indexVar="key">
+                                                <option text="{!i.value}" value="{!i.key}" selected="{!i.key==v.NewContactList.Seniority_Level__c}" />
+                                            </aura:iteration>
+                                        </lightning:select>
+                                    </lightning:layoutItem>
+                                </div>
+                                
+                                <div class="slds-m-top--x-small">
+                                    <lightning:layoutItem size="12" padding="horizontal-small">       
+                                        <lightning:select aura:id="departmentPicklist" value="{!v.NewContactList.Department__c}" onchange="{!c.handleOnChangeDepartment}" name="departmentPicklist" label="Department" required="true">
+                                            <option value="">--None--</option>
+                                            <aura:iteration items="{!v.deptMap}" var="i" indexVar="key">
+                                                <option text="{!i.value}" value="{!i.key}" selected="{!i.key==v.NewContactList.Department__c}" />
+                                            </aura:iteration>
+                                        </lightning:select>
+                                    </lightning:layoutItem>
+                                </div>
+                                
+                                <lightning:input name="AccountId" label="AccountId" value="{!v.NewContactList.AccountId}" class="slds-hidden" />
+                                
+                                <div class="slds-align_absolute-center">
+                                    <!--<lightning:layoutItem size="12" padding="horizontal-small"> -->
+                                    <lightning:button variant="brand" label="Create Contact" title="Brand action" onclick="{!c.CreateContact }"/>
+                                    <!--</lightning:layoutItem> -->
+                                </div>
+                                
+                            </lightning:card>
+                        </aura:if>
+                        
+                    </div>
+                    
+                    <footer class="slds-modal__footer">
+                        <div class="slds-align_absolute-center">
+                            <lightning:button variant="neutral"
+                                              label="Cancel"
+                                              title="Cancel"
+                                              onclick="{! c.closeModel }"/>
+                            <lightning:button variant="brand"
+                                              label="Send Link"
+                                              title="Send Link"
+                                              onclick="{!c.submitDetails}"
+                                              disabled="{!v.DisablepaymentLink}" />
+                        </div>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+            
+        </div>
+    </aura:if>
+</aura:component>

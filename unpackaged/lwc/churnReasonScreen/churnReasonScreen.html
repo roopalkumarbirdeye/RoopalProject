@@ -1,0 +1,69 @@
+<template>
+    <template if:true={isLoading}>
+            <div class="slds-is-relative slds-p-around_medium">
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </div>
+    </template>
+    <template if:true={showChurnModal}>
+        <div class="modal">
+            <div style="padding: 5px 50px 20px; margin-left:50px;">
+                <h2>Select Churn Reasons</h2>
+                <div class="grids">
+                    <div class="accordion">
+                        <template for:each={accordionData} for:item="section">
+                            <div class="accordion-item" key={section.header}>
+                                <div class="accordion-header">
+                                    <h3>{section.header}</h3>
+                                    <span class="arrow">▶</span>
+                                </div>
+                                <div class="accordion-content">
+                                    <template for:each={section.categories} for:item="category">
+                                        <div class="category-group" key={category.name}>
+                                            <h4>{category.name}</h4>
+                                            <template for:each={category.options} for:item="option">
+                                                <div class="checkbox-item" key={option.label}>
+                                                    <input type="checkbox"
+                                                        checked={option.checked}
+                                                        data-header={section.header}
+                                                        data-category={category.name}
+                                                        data-label={option.label}
+                                                        onchange={handleCheckboxChange} />
+                                                    {option.label}
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+                        </template>
+
+                    </div>
+                </div>
+                <div class="slds-align_absolute-center">
+                    <button class="slds-button slds-button_brand" onclick={submitDetails} title="Save Churn Reasons">Save Churn Reasons</button>
+                </div>
+            </div>
+        </div>
+    </template>
+    <!--<template if:true={showChurnModal2}>
+        <div class="modal">
+            <div style="padding: 5px 50px 20px; margin-left:50px;">
+                <h2>Primary Churn Reason</h2>
+                <template for:each={churnReasonList} for:item="reason">
+                    <div class="slds-p-around_small" key={reason.value}>
+                        <input
+                        type="radio"
+                        name="churnReasonGroup"
+                        value={reason.value}
+                        checked={reason.checked}
+                        onchange={handleRadioChange} />
+                        <label class="slds-p-around_small">{reason.label}</label>
+                    </div>
+                </template>
+                <div class="slds-align_absolute-center">
+                    <button class="slds-button slds-button_brand" onclick={submitPrimaryChurn} title="Save Primary Reasons">Save Primary Churn Reasons</button>
+                </div>
+            </div>
+        </div>
+    </template> -->
+</template>

@@ -1,0 +1,58 @@
+<aura:component controller="SAL_VPApprovalController" implements="flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickAction" access="global" >
+    <aura:attribute name="recordId" type="String" />
+    <aura:attribute name="SAL_Approval_Status" type="String" />
+    <aura:attribute name="SQL_Approval_Status" type="String" />    
+    <aura:attribute name="StageName" type="String" />    
+    <aura:attribute name="wrapVPFormData" type="LIST" default="[]"/>
+    <aura:attribute name="isvaliduser" type="Boolean" default="false" />
+    <aura:attribute name="isLoader" type="Boolean" default="false" />
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:if isTrue="{!v.isLoader}">
+        <div class="loader">
+            <lightning:spinner alternativeText="Loading" size="large" />
+        </div>
+    </aura:if>
+    <div class="slds-box" style="background: lightgrey;">        
+        <table id="customers">
+            <tr>
+                <th style="width: 15%;">Discovery Fields to be Verified</th>
+                <th style="width: 45%;">Details Filled out During Discovery</th>                
+                <th style="width: 25%;">Reviewer Comments</th>
+                <th style="width: 15%;">Approval</th>
+            </tr>
+            <aura:iteration items="{!v.wrapVPFormData}" var="contVar" indexVar="index">
+                <aura:if isTrue="{!or(v.StageName=='Discovery',and(v.StageName=='Align',or(contVar.fieldLabel=='ROI: Quantified Cost of Pain - Verification',contVar.fieldLabel=='ROI: Budget - Verification')))}">
+                    <tr>
+                        <td style="text-align: center;">
+                            <b>{!contVar.fieldLabel}</b> 
+                            <aura:if isTrue="{!or(contVar.fieldLabel=='ROI: Quantified Cost of Pain - Verification',contVar.fieldLabel=='ROI: Budget - Verification')}">
+                                <b> (Required at the Acceptance Stage)</b>
+                            </aura:if>
+                            
+                        </td>
+                        <td><aura:unescapedHtml value="{!contVar.fieldValue}" /></td>                                            
+                        <aura:if isTrue="{!v.isvaliduser}"> 
+                            <td>                                
+                                <lightning:textarea name="{!index}" label="Resource" variant="label-hidden" aura:id="selectId" disabled="{!or(and(v.SAL_Approval_Status=='Approved',v.StageName=='Discovery'),and(v.SQL_Approval_Status=='Approved',v.StageName=='Align'))}"  value="{!contVar.remarks}"/>
+                            </td>
+                            <td style="text-align: center;">
+                                <span><lightning:buttonIconStateful name="{!index}" iconName="utility:check" selected="{!contVar.approveStatus=='Approved'}" onclick="{!c.handleApprove }" alternativeText="Approve" /></span>
+                                <span><lightning:buttonIconStateful  name="{!index}" iconName="utility:close" selected="{!contVar.approveStatus=='Rejected'}" onclick="{!c.handleReject }" alternativeText="Reject" /></span>
+                            </td>
+                        </aura:if>
+                        <aura:if isTrue="{!v.isvaliduser==false}">
+                            <td>{!contVar.remarks}</td>
+                            <td style="text-align: center;">
+                                <span><lightning:buttonIconStateful  name="{!index}" iconName="utility:check" selected="{!contVar.approveStatus=='Approved'}"  alternativeText="Approve" disabled="true" /></span>
+                                <span><lightning:buttonIconStateful  name="{!index}" iconName="utility:close" selected="{!contVar.approveStatus=='Rejected'}"  alternativeText="Reject" disabled="true"/></span>
+                            </td>
+                        </aura:if>
+                    </tr>
+                </aura:if>
+            </aura:iteration>
+        </table>
+    </div>
+    <aura:method name="saveSALVPApproval" action="{!c.saveSalesVPResponse}" access="public">
+        <aura:attribute name="childPersonNameParam" type="String" default="World"/> 
+    </aura:method>
+</aura:component>

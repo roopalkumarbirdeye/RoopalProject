@@ -1,0 +1,90 @@
+body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      font-size: 13px;
+      background: #f5f5f5;
+    }
+    .modal {
+      margin: auto;
+      padding: 10px;
+      background: #fff;
+    }
+    h2 {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    h3 {
+      margin: 0;
+    }
+    .category-group {
+      background-color: #f9f9f9;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ddd;
+    }
+    .category-group h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      color: #444;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 4px;
+    }
+    .checkbox-item {
+      margin: 4px 0;
+    }
+    .other-text {
+      display: none;
+      margin-left: 24px;
+      margin-top: 4px;
+    }
+    input[type="checkbox"] {
+      margin-right: 6px;
+    }
+    input[type="text"] {
+      padding: 2px 4px;
+      font-size: 12px;
+    }
+    .accordion {
+      width: 100%;
+      margin: 20px auto;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-family: Arial, sans-serif;
+    }
+
+    .accordion-item {
+      border-bottom: 1px solid #ccc;
+    }
+
+    .accordion-header {
+      background-color: #f1f1f1;
+      cursor: pointer;
+      padding: 15px;
+      font-size: 1.1em;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .accordion-header .arrow {
+      transition: transform 0.3s ease;
+    }
+
+    .accordion-header.active .arrow {
+      transform: rotate(90deg);
+    }
+
+    .accordion-content {
+      display: none;
+      padding: 15px;
+      background-color: #fff;
+    }
+
+    .accordion-content.show {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }

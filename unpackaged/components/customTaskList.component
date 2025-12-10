@@ -1,0 +1,106 @@
+<apex:component access="global" controller="customTaskListController">
+ <apex:attribute name="recId" type="Id" description="Record Id Of Task Parent id" assignTo="{!sObj}"/> 
+    <head>      
+        
+        <apex:stylesheet value="{!URLFOR($Resource.DataTable, '/DataTables-1.10.18/css/jquery.dataTables.min.css')}"/>
+        <apex:includeScript value="{!URLFOR($Resource.DataTable, '/jQuery-3.3.1/jquery-3.3.1.js')}"/>
+        <apex:includeScript value="{!URLFOR($Resource.DataTable, '/DataTables-1.10.18/js/jquery.dataTables.min.js')}"/>
+        <apex:includeScript value="{!URLFOR($Resource.DataTable, '/DataTables-1.10.18/js/dataTables.bootstrap.min.js')}"/> 
+         
+        <style>                  
+       table#tTable tr td{
+   padding:0px !important;
+   height:10px !important;
+      }
+      
+      #tTable thead .sorting_asc {
+  background-image: url(http://www.miankoutu.com/uploadfiles/2015-9-24/2015924141740312.png);
+  background-size: 20px 20px;
+}
+#tTable thead .sorting_desc {
+  background-image: url(http://www.miankoutu.com/uploadfiles/2015-9-24/2015924141733340.png);
+  background-size: 20px 20px;
+}
+#tTable .sorting {
+  background-image: url(https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Sort_both.svg/1000px-Sort_both.svg.png);
+  background-size: 20px 10px;
+}
+        
+        </style>
+        <script type="text/javascript">
+            function createTable()
+        {
+            $(document).ready(function() {
+                $('#tTable').DataTable( {
+                    scrollY:240,
+                    "searching": false,
+                    scrollCollapse: true,
+                    "lengthMenu": [[5, 10, 20, -1], [5, 10, 20, "All"]],                    
+                    "order": [[ 4, "desc" ]],
+                    columnDefs: [
+                        { width: 20,height:10 , targets: 0 },
+                        { width: 50,height:10, targets: 1 },
+                        { width: 10,height:10, targets: 2 },
+                        { width: 10,height:10, targets: 3 },
+                        { width: 10,height:10, targets: 4 }
+                        
+                    ],
+                    fixedColumns: true
+                    
+                } );
+            } );
+        }
+        
+        $(function () {
+            createTable();
+        });
+        
+        </script>
+    </head>
+    <apex:form > 
+       <apex:pageMessages id="pageMessages"/>                
+        <apex:actionRegion >
+        <apex:pageblock id="taskListTable"> 
+            <br/> 
+            
+             <div>
+                    <table id="tTable" cellpadding="1" cellspacing="1"  border="0" class="list" style="width:100%;margin-top:10px;font-family: Arial,Helvetica,sans-serif;">
+                        <thead>
+                            <tr  >                                
+                                <th style="border: 1px solid #ededed;height:5px;" >Activity Type</th>
+                                <th style="border: 1px solid #ededed;" >Subject</th>
+                                <th style="border: 1px solid #ededed;" >From </th>
+                                <th style="border: 1px solid #ededed;" >To</th>
+                                <th style="border: 1px solid #ededed;" >Due Date</th>                               
+                                
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                            <apex:repeat value="{!taskWrap}" var="tWrap" rendered="{!NOT(ISNULL(taskWrap)) && taskWrap.size>0}"   >
+                                <tr style="height:12px !important;">
+                                    
+                                    <td  ><apex:outputtext value="{!tWrap.activityType}" ></apex:outputtext></td>
+                                    <td title="{!tWrap.Description}"><a href="/{!tWrap.Id}" position="relative" id="{!tWrap.Id}" target="_blank">{!tWrap.subject}</a></td>
+                                                                      
+                                    <td><a href="/{!tWrap.fromDes.ownderId}" target="_blank">{!tWrap.fromDes.ownerName}</a></td>
+                                    <!--<td><apex:outputtext value="{!tObj.Owner.NAME}"></apex:outputtext></td> -->
+                                    <td><a href="/{!tWrap.toDes.contactId}" target="_blank">{!tWrap.toDes.contactName}</a></td>
+                                    <!--<td><apex:outputtext value="{!tObj.WHO.NAME}"></apex:outputtext></td>-->
+                                    <td><apex:outputtext value="{0,date,MM'/'dd'/'yyyy}"> <apex:param value="{!tWrap.dueDate}" /></apex:outputtext></td>                                  
+                                    
+                                </tr>
+                            </apex:repeat>
+                        </tbody>
+                    </table>
+                </div>          
+            
+            <apex:outputLabel value="No records to display" rendered="{!(ISNULL(taskWrap)) || taskWrap.size==0}" styleClass="noRowsHeader"></apex:outputLabel> 
+          
+        </apex:pageblock> 
+        
+       </apex:actionRegion> 
+        
+    </apex:form> 
+   
+</apex:component>

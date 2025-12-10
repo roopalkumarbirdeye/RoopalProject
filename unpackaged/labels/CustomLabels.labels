@@ -1,0 +1,2696 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>ABNVatBlank</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ABNVatBlank</shortDescription>
+        <value>Please fill out the ABN / NZBN / VAT before sending the contract</value>
+    </labels>
+    <labels>
+        <fullName>AU_SB_Annual_Only_Billing</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AU SB Annual Only Billing</shortDescription>
+        <value>Heating &amp; Air Conditioning/HVAC, Plumbing, Real estate, Pest Control, Dental Implants, Cosmetic Dentists, Dental Hygienists, Dentists, General Dentistry, Orthodontists, Pediatric Dentists, Dental, Other Dental, Accountants, Conveyancers, Real estate services, Physiotherapy, Real Estate Agents, Physical Therapy, Chiropractors</value>
+    </labels>
+    <labels>
+        <fullName>AccountTrigger_IsActive</fullName>
+        <categories>Do not Translate Values (True)</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AccountTrigger IsActive</shortDescription>
+        <value>True</value>
+    </labels>
+    <labels>
+        <fullName>Account_AE_gen</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Account AE_gen</shortDescription>
+        <value>AE_Generated</value>
+    </labels>
+    <labels>
+        <fullName>Account_BDR_gen</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Account BDR_gen</shortDescription>
+        <value>BDR_Generated</value>
+    </labels>
+    <labels>
+        <fullName>Account_CSM_5_5K</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Account CSM 5.5K</shortDescription>
+        <value>5500</value>
+    </labels>
+    <labels>
+        <fullName>Account_CSM_5k_Group_Name</fullName>
+        <categories>No Translation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Account CSM &lt;5k Group Name</shortDescription>
+        <value>a295b000005ylTLAAY</value>
+    </labels>
+    <labels>
+        <fullName>Account_CSM_5k_to_8k_Group_Name</fullName>
+        <categories>No Translation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Account CSM 5k to 8k Group Name</shortDescription>
+        <value>a295b000005ylTQAAY</value>
+    </labels>
+    <labels>
+        <fullName>Account_CSM_8K</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Account CSM 8K</shortDescription>
+        <value>8000</value>
+    </labels>
+    <labels>
+        <fullName>Account_Downgrade_Days</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Account Downgrade Days</shortDescription>
+        <value>-30</value>
+    </labels>
+    <labels>
+        <fullName>Account_LDR_generated</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Account LDR generated</shortDescription>
+        <value>LDR generated</value>
+    </labels>
+    <labels>
+        <fullName>Account_LDR_genertad</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Account LDR_genertad</shortDescription>
+        <value>LDR_Generated</value>
+    </labels>
+    <labels>
+        <fullName>Account_LeadSource_Outbound_Lead</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Account LeadSource Outbound Lead</shortDescription>
+        <value>Outbound Lead</value>
+    </labels>
+    <labels>
+        <fullName>Account_Old_Probationary_Date</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Account Old Probationary Date</shortDescription>
+        <value>2024-11-01</value>
+    </labels>
+    <labels>
+        <fullName>Account_Onboard_Status_Days</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Account Onboard Status Days</shortDescription>
+        <value>-7</value>
+    </labels>
+    <labels>
+        <fullName>Add_Add_Ons_Product</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Add Add-Ons Product</shortDescription>
+        <value>Add Add-Ons</value>
+    </labels>
+    <labels>
+        <fullName>AdoptionDropCaseSMBOwner</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AdoptionDropCaseSMBOwner</shortDescription>
+        <value>00536000008GnbrAAC</value>
+    </labels>
+    <labels>
+        <fullName>AdoptionDropCaseUpmarketOwner</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AdoptionDropCaseUpmarketOwner</shortDescription>
+        <value>00536000009vUFGAA2</value>
+    </labels>
+    <labels>
+        <fullName>Adoption_Case_Close_Comment</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Adoption Case Close Comment</shortDescription>
+        <value>Marking case as closed as Case has been in resolved status.</value>
+    </labels>
+    <labels>
+        <fullName>Adoption_Fail_Case_Owner</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Adoption Fail Case Owner</shortDescription>
+        <value>00G36000002iiEEEAY</value>
+    </labels>
+    <labels>
+        <fullName>Adoption_Fail_Case_Resolution_Comment</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Adoption Fail Case Resolution Comment</shortDescription>
+        <value>Marking case as resolved as adoption threshold is met.</value>
+    </labels>
+    <labels>
+        <fullName>ApprovalCSRole</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ApprovalCSRole</shortDescription>
+        <value>CS</value>
+    </labels>
+    <labels>
+        <fullName>ApprovalLenRole</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ApprovalLenRole</shortDescription>
+        <value>Tradeshow Sales Manager</value>
+    </labels>
+    <labels>
+        <fullName>ApprovalRetentionRole</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ApprovalRetentionRole</shortDescription>
+        <value>Retention</value>
+    </labels>
+    <labels>
+        <fullName>ApproverLevel1</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ApproverLevel1</shortDescription>
+        <value>1st line manager</value>
+    </labels>
+    <labels>
+        <fullName>ApproverLevel2</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ApproverLevel2</shortDescription>
+        <value>2nd line manager</value>
+    </labels>
+    <labels>
+        <fullName>ApproverLevel3</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ApproverLevel3</shortDescription>
+        <value>COO</value>
+    </labels>
+    <labels>
+        <fullName>ApproverLevel4</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ApproverLevel4</shortDescription>
+        <value>CFO</value>
+    </labels>
+    <labels>
+        <fullName>ApproverLevelAUMD</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ApproverLevelAUMD</shortDescription>
+        <value>AU MD Approval</value>
+    </labels>
+    <labels>
+        <fullName>ApproverLevelLegal</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ApproverLevelLegal</shortDescription>
+        <value>Legal Approval</value>
+    </labels>
+    <labels>
+        <fullName>ApproverLevelUKMD</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ApproverLevelUKMD</shortDescription>
+        <value>UK MD Approval</value>
+    </labels>
+    <labels>
+        <fullName>ApproverLevelVP</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ApproverLevelVP</shortDescription>
+        <value>VP</value>
+    </labels>
+    <labels>
+        <fullName>ApproverOnboarding</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ApproverOnboarding</shortDescription>
+        <value>Onboarding</value>
+    </labels>
+    <labels>
+        <fullName>ApproverPayment</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ApproverPayment</shortDescription>
+        <value>Payment Approvers</value>
+    </labels>
+    <labels>
+        <fullName>ApproverPilot</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ApproverPilot</shortDescription>
+        <value>Pilot Approval</value>
+    </labels>
+    <labels>
+        <fullName>Assignment_User</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Assignment User</shortDescription>
+        <value>005360000021APuAAM</value>
+    </labels>
+    <labels>
+        <fullName>BEConnector_Channel_CC</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>BEConnector_Channel_CC</shortDescription>
+        <value>0055b00000T7EpfAAF</value>
+    </labels>
+    <labels>
+        <fullName>BEConnector_Channel_Onboard</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>BEConnector_Channel_Onboard</shortDescription>
+        <value>0055b00000QC10ZAAT</value>
+    </labels>
+    <labels>
+        <fullName>BEConnector_Enterprise_CC</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>BEConnector_Enterprise_CC</shortDescription>
+        <value>00536000001zPd8AAE</value>
+    </labels>
+    <labels>
+        <fullName>BEConnector_SB_Onboard</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>BEConnector_SB_Onboard</shortDescription>
+        <value>00536000008GnbrAAC</value>
+    </labels>
+    <labels>
+        <fullName>BEConnector_SB_Queue_AU</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>BEConnector_SB_Queue_AU</shortDescription>
+        <value>00GPA000000zlI92AI</value>
+    </labels>
+    <labels>
+        <fullName>BEConnector_SB_Queue_UK</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>BEConnector_SB_Queue_UK</shortDescription>
+        <value>00GPA000000zlIA2AY</value>
+    </labels>
+    <labels>
+        <fullName>BEConnector_SB_Queue_US</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>BEConnector_SB_Queue_US</shortDescription>
+        <value>00GPA000000zlIB2AY</value>
+    </labels>
+    <labels>
+        <fullName>BEConnector_UpMarket_Onboard</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>BEConnector_UpMarket_Onboard</shortDescription>
+        <value>00536000009vUFGAA2</value>
+    </labels>
+    <labels>
+        <fullName>BEConnector_UpMarkret_CC</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>BEConnector_UpMarkret_CC</shortDescription>
+        <value>0051Q00000I3Ge8QAF</value>
+    </labels>
+    <labels>
+        <fullName>BatchSizeSendSurvey</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>BatchSizeSendSurvey</shortDescription>
+        <value>100</value>
+    </labels>
+    <labels>
+        <fullName>Batch_CreateSikkalastLoadDateDescription</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Batch_CreateSikkalastLoadDateDescription</shortDescription>
+        <value>Before contacting the client let’s do some research;
+
+Check to ensure the Mapping is correct
+Check the API Portal to see when the last refresh date was
+Go to API Testing Tool and fetch Appointment and Patient data to see if data collected has correct appointment status and patient data is available
+After we have checked Sikka API Portal, let’s check the last_load date and last_upload date in Salesforce account to see if any delay is present
+Contact SikkaSoft if no data is available in API Portal
+Contact Client if parser is experiencing issues</value>
+    </labels>
+    <labels>
+        <fullName>Batch_CreateSikkalastLoadDateSubject</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Batch_CreateSikkalastLoadDateSubject</shortDescription>
+        <value>No/Delay BirdEye Check-In</value>
+    </labels>
+    <labels>
+        <fullName>Batch_CreateSikkalastRefDateDescription</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Batch_CreateSikkalastRefDateDescription</shortDescription>
+        <value>Sikka’s LastRefreshDate is 5 Days past previous last refresh date, please contact Customer.</value>
+    </labels>
+    <labels>
+        <fullName>Batch_CreateSikkalastRefDateSubject</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Batch_CreateSikkalastRefDateSubject</shortDescription>
+        <value>No/Delay SikkaSoft Refresh</value>
+    </labels>
+    <labels>
+        <fullName>Batch_ProductDetailsFrequency</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Batch_ProductDetailsFrequency</shortDescription>
+        <value>7</value>
+    </labels>
+    <labels>
+        <fullName>Batch_Size_Acoount_Assignment</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Batch_Size_Acoount_Assignment</shortDescription>
+        <value>100</value>
+    </labels>
+    <labels>
+        <fullName>Batch_Size_AutoNPSSurveys</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Batch Size AutoNPSSurveys</shortDescription>
+        <value>20</value>
+    </labels>
+    <labels>
+        <fullName>Batch_Size_Calculate_CABH</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Batch_Size_Calculate_CABH</shortDescription>
+        <value>50</value>
+    </labels>
+    <labels>
+        <fullName>Batch_Size_CreateBusinessReviewCases</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Batch_Size_CreateBusinessReviewCases</shortDescription>
+        <value>50</value>
+    </labels>
+    <labels>
+        <fullName>Batch_Size_EmailMessage_Cleanup</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Batch_Size_EmailMessage_Cleanup</shortDescription>
+        <value>2000</value>
+    </labels>
+    <labels>
+        <fullName>Batch_Size_Lead_Type_Update</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Batch_Size_Lead_Type_Update</shortDescription>
+        <value>100</value>
+    </labels>
+    <labels>
+        <fullName>Batch_Size_MRR_History</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Batch_Size_MRR_History</shortDescription>
+        <value>200</value>
+    </labels>
+    <labels>
+        <fullName>Batch_Size_Renewal_Opp</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Batch_Size_Renewal_Opp</shortDescription>
+        <value>200</value>
+    </labels>
+    <labels>
+        <fullName>Batch_Size_Send_Invoice_Past_Due</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Batch Size(Send Invoice Past Due/Cancellation)</shortDescription>
+        <value>10</value>
+    </labels>
+    <labels>
+        <fullName>Batch_Size_Suspend_Reactivate</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Batch Size(Suspend/Reactivate)</shortDescription>
+        <value>10</value>
+    </labels>
+    <labels>
+        <fullName>Batch_Size_synchCRM_Details</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Batch_Size_synchCRM_Details</shortDescription>
+        <value>100</value>
+    </labels>
+    <labels>
+        <fullName>Billing_Country_AU</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Billing Country AU</shortDescription>
+        <value>AUS,New Zealand,AU,Australia,Singapore,Malaysia</value>
+    </labels>
+    <labels>
+        <fullName>Billing_Country_UK</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Billing Country UK</shortDescription>
+        <value>Great Britain,Scotland,Ireland,England,British Virgin Islands,GB,Northern Ireland,United Kingdom</value>
+    </labels>
+    <labels>
+        <fullName>Billing_Past_Due_Queue_ID</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Billing Past Due Queue ID</shortDescription>
+        <value>00G360000034pCH</value>
+    </labels>
+    <labels>
+        <fullName>Birdeye_Entity_Error_Msg</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Birdeye Entity Error Msg</shortDescription>
+        <value>Owner and Entity change can only be done on the Parent Account.</value>
+    </labels>
+    <labels>
+        <fullName>Bundle_Product</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Bundle Product</shortDescription>
+        <value>Bundle</value>
+    </labels>
+    <labels>
+        <fullName>Business_Contact_Different</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Business Contact Different</shortDescription>
+        <value>Business Contact is related to different Account.</value>
+    </labels>
+    <labels>
+        <fullName>Business_Hours</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Business Hours</shortDescription>
+        <value>01m36000000XcYRAA0</value>
+    </labels>
+    <labels>
+        <fullName>CABH_Start</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CABH Start</shortDescription>
+        <value>2018-02-02T21:12:00.00-00:00</value>
+    </labels>
+    <labels>
+        <fullName>CC_BDR_USER</fullName>
+        <categories>Do not Translate</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CC_BDR_USER</shortDescription>
+        <value>jennifer@birdeye.com,daniel.kroll@birdeye.com,hannah.balser@birdeye.com</value>
+    </labels>
+    <labels>
+        <fullName>CC_Email</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CC Email</shortDescription>
+        <value>Onboard@birdeye.com,vandana@birdeye.com,sachin@birdeye.com</value>
+    </labels>
+    <labels>
+        <fullName>CPQDocLink</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CPQDocLink</shortDescription>
+        <value>https://docs.google.com/document/d/1-3sUeaYB8qOvFHKEH0qi4-IKYT_rgpzJSUNgZ-Mn5dc/edit?pli=1&amp;tab=t.r6xj31lnsuct#heading=h.bfujzfgbf0t8</value>
+    </labels>
+    <labels>
+        <fullName>CPQ_Bundle_Plan_Codes</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CPQ Bundle Plan Codes</shortDescription>
+        <value>PLAN-DOM,PLAN-FLX,PLAN-GRW,PLAN-STR,PLAN-ENT,PLAN-RES-WHT-LBL,PLAN-RES-CO-BRND</value>
+    </labels>
+    <labels>
+        <fullName>CPQ_ChannelAgnostic_Pricebook_Id</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CPQ_ChannelAgnostic_Pricebook_Id</shortDescription>
+        <value>01sPA00000049KsYAI</value>
+    </labels>
+    <labels>
+        <fullName>CPQ_Channel_Pricebook_Id</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CPQ Channel Pricebook Id</shortDescription>
+        <value>01sPA00000049KtYAI</value>
+    </labels>
+    <labels>
+        <fullName>CPQ_Direct_Pricebook_Id</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CPQ Direct Pricebook Id</shortDescription>
+        <value>01sPA00000049KrYAI</value>
+    </labels>
+    <labels>
+        <fullName>CPQ_Dominate_AI_Included_Products</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CPQ Dominate AI Included Products</shortDescription>
+        <value>Reviews AI,Messaging AI,Listings AI,Yelp Bundle,Chatbot AI,Social AI,2000 Mass Texts,Managed Services Bundle.</value>
+    </labels>
+    <labels>
+        <fullName>CPQ_Dominate_Included_Products</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CPQ Dominate Included Products</shortDescription>
+        <value>Reviews AI,Messaging AI,Listings AI,Social AI,Chatbot AI</value>
+    </labels>
+    <labels>
+        <fullName>CPQ_Flex_Included_Products</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CPQ Flex Included Products</shortDescription>
+        <value>Reviews AI,Messaging AI</value>
+    </labels>
+    <labels>
+        <fullName>CPQ_Growth_AI_Included_Products</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CPQ Growth AI Included Products</shortDescription>
+        <value>Reviews AI,Messaging AI,Listings AI,Yelp Bundle,Chatbot AI,Social AI,1000 Mass Texts.</value>
+    </labels>
+    <labels>
+        <fullName>CPQ_Growth_Included_Products</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CPQ Growth Included Products</shortDescription>
+        <value>Reviews AI,Messaging AI,Listings AI,Social AI</value>
+    </labels>
+    <labels>
+        <fullName>CPQ_Launch_Date</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CPQ Launch Date</shortDescription>
+        <value>2024-08-04</value>
+    </labels>
+    <labels>
+        <fullName>CPQ_Mass_Text_Id</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CPQ Mass Text Id</shortDescription>
+        <value>01tPA000004RYmVYAW</value>
+    </labels>
+    <labels>
+        <fullName>CPQ_OPP_SYNC</fullName>
+        <categories>Do not Translate</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CPQ_OPP_SYNC</shortDescription>
+        <value>true</value>
+    </labels>
+    <labels>
+        <fullName>CPQ_One_Time_Products</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CPQ One Time Products</shortDescription>
+        <value>BECS Direct,Charge Back Fees,Payments - Credit Cards,Payments - Debit Cards,Payments - ACH,Reserve Fund,Setup Fee,Carrier Registration Fee - Standard,Carrier Registration Fee - Low Volume,Carrier Registration Fee - Toll Free Number,Carrier Texting Fee - Standard,Carrier Texting Fee - Low Volume,Carrier Texting Fee - Toll Free Number,Card Reader,Field Reader,QR Code,Buy Now Pay Later,Social Essentials Content Pack (24 Posts)</value>
+    </labels>
+    <labels>
+        <fullName>CPQ_Starter_AI_Included_Products</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CPQ Starter AI Included Products</shortDescription>
+        <value>Reviews AI, Messaging AI, Listings Core AI, Chatbot AI, 500 Mass Texts</value>
+    </labels>
+    <labels>
+        <fullName>CPQ_Starter_Included_Products</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CPQ Starter Included Products</shortDescription>
+        <value>Reviews AI,Messaging AI,Listings AI</value>
+    </labels>
+    <labels>
+        <fullName>CRON_Schedule</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CRON Schedule</shortDescription>
+        <value>5</value>
+    </labels>
+    <labels>
+        <fullName>CRON_ScheduleString</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CRON_ScheduleString</shortDescription>
+        <value>30</value>
+    </labels>
+    <labels>
+        <fullName>CSQ_ID</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CSQ ID</shortDescription>
+        <value>00G3600000269FlEAI</value>
+    </labels>
+    <labels>
+        <fullName>Case_Assignee_VA_Team</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Assignee VA Team</shortDescription>
+        <value>00G36000002icdgEAA</value>
+    </labels>
+    <labels>
+        <fullName>Case_Category_for_TCSM_REP</fullName>
+        <categories>No Translation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Category for TCSM REP</shortDescription>
+        <value>At Risk,Billing,Business Systems,Cancellation,Churn Exceptions,Downsell,Integrations/API,Question,Task,Training,Upsell</value>
+    </labels>
+    <labels>
+        <fullName>Case_Date_Range</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Date Range</shortDescription>
+        <value>7</value>
+    </labels>
+    <labels>
+        <fullName>Case_Moveback_Comment</fullName>
+        <categories>case comment</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Moveback Comment</shortDescription>
+        <value>Moving case back to In Support status as Refresh/Last load date is greater than 5 business days.</value>
+    </labels>
+    <labels>
+        <fullName>Case_Owner_Content_Queue</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Owner Content Queue</shortDescription>
+        <value>social@birdeye.com</value>
+    </labels>
+    <labels>
+        <fullName>Case_Owner_Listing_Queue</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Owner Listing Queue</shortDescription>
+        <value>listings@birdeye.com</value>
+    </labels>
+    <labels>
+        <fullName>Case_Owner_Reviews_Queue</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Owner Reviews Queue</shortDescription>
+        <value>reviews@birdeye.com</value>
+    </labels>
+    <labels>
+        <fullName>Case_Owner_VA_Team_India</fullName>
+        <categories>No Translation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Owner VA Team India</shortDescription>
+        <value>00536000001lcXrAAI</value>
+    </labels>
+    <labels>
+        <fullName>Case_Resolve_Comment</fullName>
+        <categories>Case Comment</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Resolve Comment</shortDescription>
+        <value>Moving case to Resolved status as SIKKA is working fine now.</value>
+    </labels>
+    <labels>
+        <fullName>Case_Type_for_TCSM_REP</fullName>
+        <categories>No Translation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case Type for TCSM REP</shortDescription>
+        <value>Bug,Feature Request,Support</value>
+    </labels>
+    <labels>
+        <fullName>ChannelRecordtype</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ChannelRecordtype</shortDescription>
+        <value>012360000012UGjAAM</value>
+    </labels>
+    <labels>
+        <fullName>ChannelValues</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ChannelValues</shortDescription>
+        <value>Paid Social, Paid Search, Paid Display, Paid Review Sites, Paid Content Syndication, Paid Field Marketing, Paid Business Development, Organic Review Sites, SEO, Profiles, Web Referral, Direct, Prospect Emails, Free Tools, Nurture Emails, Organic Social, Customer Referrals, Business Development, Customer Marketing</value>
+    </labels>
+    <labels>
+        <fullName>Channel_Past_Due_Queue</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Channel_Past Due Queue</shortDescription>
+        <value>00G1Q000003AXVBUA4</value>
+    </labels>
+    <labels>
+        <fullName>Channel_VP_Email</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Channel VP Email</shortDescription>
+        <value>nate.henry@birdeye.com</value>
+    </labels>
+    <labels>
+        <fullName>ClosedLostAccountBatch</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ClosedLostAccountBatch</shortDescription>
+        <value>100</value>
+    </labels>
+    <labels>
+        <fullName>Closed_Opp_Update_Profiles</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Closed Opp Update Profiles</shortDescription>
+        <value>00e36000001CUfA,00e36000000kKVr,00e1Q000001ltnG,00e1Q000001ltnL,00e1Q000000b6EU</value>
+    </labels>
+    <labels>
+        <fullName>Closed_Opp_Update_Users</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Closed_Opp_Update_Users</shortDescription>
+        <value>00536000001zPf6AAE,0055b00000QB5EJAA1</value>
+    </labels>
+    <labels>
+        <fullName>Comment_CaseRecurlyInvoicePastDue</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Comment CaseRecurlyInvoicePastDue</shortDescription>
+        <value>Marking case as In Support due to 10 days past dues invoice.</value>
+    </labels>
+    <labels>
+        <fullName>CongaEmailTemplateId</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CongaEmailTemplateId</shortDescription>
+        <value>a3APA000000DnNt2AK</value>
+    </labels>
+    <labels>
+        <fullName>CongaRenewaldays</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CongaRenewaldays</shortDescription>
+        <value>a3B5b0000043mNwEAI</value>
+    </labels>
+    <labels>
+        <fullName>Contact_Customer_Engagement_RecordType</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Contact Customer Engagement RecordType</shortDescription>
+        <value>012PA000000hzBVYAY</value>
+    </labels>
+    <labels>
+        <fullName>Contact_Default_RecordType</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Contact Default RecordType</shortDescription>
+        <value>012PA000000hzBWYAY</value>
+    </labels>
+    <labels>
+        <fullName>Content_Queue</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Content Queue</shortDescription>
+        <value>00GPA000002LVCX2A4</value>
+    </labels>
+    <labels>
+        <fullName>ContractMigrateRECURLYURL</fullName>
+        <categories>https://bizappsapi.birdeye.com/operations/recurly/migratePeacockAccountsToCpq?accountCode=</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ContractMigrateRECURLYURL</shortDescription>
+        <value>https://bizappsapi.birdeye.com/operations/recurly/migratePeacockAccountsToCpq?accountCode=</value>
+    </labels>
+    <labels>
+        <fullName>Contract_Status</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Contract Status</shortDescription>
+        <value>Active</value>
+    </labels>
+    <labels>
+        <fullName>Copy_From_Parent_Enabled</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Copy_From_Parent_Enabled</shortDescription>
+        <value>True</value>
+    </labels>
+    <labels>
+        <fullName>CountryCondition</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CountryCondition</shortDescription>
+        <value>a3B5b0000043mOkEAI</value>
+    </labels>
+    <labels>
+        <fullName>CountryConditionNone</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CountryConditionNone</shortDescription>
+        <value>a3B5b0000043mOpEAI</value>
+    </labels>
+    <labels>
+        <fullName>Create_a_new_case_for_TechSupport</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Create a new case for TechSupport</shortDescription>
+        <value>true</value>
+    </labels>
+    <labels>
+        <fullName>Customer_Success_Queue</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Customer Success Queue</shortDescription>
+        <value>00G3600000269FlEAI</value>
+    </labels>
+    <labels>
+        <fullName>DCOR30_Subject</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DCOR30 Subject</shortDescription>
+        <value>#DCOR30 case for #DCOR case: &lt;casenumber&gt;</value>
+    </labels>
+    <labels>
+        <fullName>DCOR_Subject</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DCOR Subject</shortDescription>
+        <value>#DCOR case for NPS score = &lt;score&gt;</value>
+    </labels>
+    <labels>
+        <fullName>DOC_ACCOUNT_ID</fullName>
+        <categories>Do not Translate</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DOC_ACCOUNT_ID</shortDescription>
+        <value>5a8065ee-a1d9-4b82-866c-25bb2b630f19</value>
+    </labels>
+    <labels>
+        <fullName>DOC_BASEURL</fullName>
+        <categories>Do not Translate</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DOC_BASEURL</shortDescription>
+        <value>https://na2.docusign.net/restapi/v2</value>
+    </labels>
+    <labels>
+        <fullName>DOC_INTEGRATOR_KEY</fullName>
+        <categories>Do not Translate</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DOC_INTEGRATOR_KEY</shortDescription>
+        <value>PROD-ad1e6626-f4fb-4f7f-a22f-b6d34c53357f</value>
+    </labels>
+    <labels>
+        <fullName>DOC_PWD</fullName>
+        <categories>Do not Translate</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DOC_PWD</shortDescription>
+        <value>pQHfd@3c#iMsu79</value>
+    </labels>
+    <labels>
+        <fullName>DOC_USERNAME</fullName>
+        <categories>Do not Translate</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DOC_USERNAME</shortDescription>
+        <value>b02673f3-80aa-4ea2-bce0-605353c18e1f</value>
+    </labels>
+    <labels>
+        <fullName>DSRTATCalculation</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DSRTATCalculation</shortDescription>
+        <value>2025;11;11</value>
+    </labels>
+    <labels>
+        <fullName>DashboardKey</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DashboardKey</shortDescription>
+        <value>TadTMiEcRdjGURerch81Z63akLAJW3uaUXS/L1Hjnho=</value>
+    </labels>
+    <labels>
+        <fullName>Delete_Duplicate_Activity_Batch_End_Date</fullName>
+        <categories>Date Range</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Delete Duplicate Activity Batch End Date (YY-MM-DD)</shortDescription>
+        <value>2018-09-20</value>
+    </labels>
+    <labels>
+        <fullName>Delete_Duplicate_Activity_Batch_Start_Date</fullName>
+        <categories>Date Range</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Delete Duplicate Activity Batch Start Date (YY-MM-DD)</shortDescription>
+        <value>2018-07-01</value>
+    </labels>
+    <labels>
+        <fullName>DemandBaseUser</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DemandBaseUser</shortDescription>
+        <value>0055b00000NvlolAAB</value>
+    </labels>
+    <labels>
+        <fullName>Dental_Lead_Owner</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Dental Lead Owner</shortDescription>
+        <value>00536000001zNpZ</value>
+    </labels>
+    <labels>
+        <fullName>Detractors_Case_Subject</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Detractors_Case_Subject</shortDescription>
+        <value>#DCOR case for NPS score = &lt;score&gt;</value>
+    </labels>
+    <labels>
+        <fullName>Direct_VP_Email</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Direct VP Email</shortDescription>
+        <value>steven.munch@birdeye.com</value>
+    </labels>
+    <labels>
+        <fullName>DocusignURL</fullName>
+        <categories>Do not Translate</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DocusignURL</shortDescription>
+        <value>https://birdeye--dsfs.vf.force.com</value>
+    </labels>
+    <labels>
+        <fullName>Duplicate_Case_Identifier</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Duplicate Case Identifier</shortDescription>
+        <value>Case Created #</value>
+    </labels>
+    <labels>
+        <fullName>EMPTY_FILE</fullName>
+        <categories>CMT</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>CSV file is empty.</shortDescription>
+        <value>CSV file is empty.</value>
+    </labels>
+    <labels>
+        <fullName>ERROR_JSON_BAD_FORMAT</fullName>
+        <categories>CMT</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>The provided Json String was badly formatted.</shortDescription>
+        <value>The provided Json String was badly formatted.</value>
+    </labels>
+    <labels>
+        <fullName>ERROR_JSON_EMPTY</fullName>
+        <categories>CMT</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>No field values were found in the Json String.</shortDescription>
+        <value>No field values were found in the Json String.</value>
+    </labels>
+    <labels>
+        <fullName>ERROR_OP_FAILED</fullName>
+        <categories>CMT</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Operation failed, please check messages!</shortDescription>
+        <value>Operation failed, please check messages!</value>
+    </labels>
+    <labels>
+        <fullName>ERROR_REQUEST_FAILED_NO_ERROR</fullName>
+        <categories>CMT</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Request failed with no specified error.</shortDescription>
+        <value>Request failed with no specified error.</value>
+    </labels>
+    <labels>
+        <fullName>ERROR_UNAUTHORIZED_ENDPOINT</fullName>
+        <categories>CMT</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Unauthorized endpoint, please check Setup</shortDescription>
+        <value>Unauthorized endpoint, please check Setup</value>
+    </labels>
+    <labels>
+        <fullName>EmailForDemoApproval</fullName>
+        <categories>Do not Translate</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>EmailForDemoApproval</shortDescription>
+        <value>mike.bohnett@birdeye.com</value>
+    </labels>
+    <labels>
+        <fullName>EngineeringTeam</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>EngineeringTeam</shortDescription>
+        <value>01m36000000XcYWAA0</value>
+    </labels>
+    <labels>
+        <fullName>EnterDesiredOutcome</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>EnterDesiredOutcome</shortDescription>
+        <value>Implementation Details  are missing,Please enter Desired Outcome. You can find the Implementation Details Section under Acceptance Sales Path</value>
+    </labels>
+    <labels>
+        <fullName>EnterImplementationPlan</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>EnterImplementationPlan</shortDescription>
+        <value>Implementation Details  are missing,Please enter Onboarding Plan. You can find the Implementation Details Section under Acceptance Sales Path</value>
+    </labels>
+    <labels>
+        <fullName>EnterIndustry</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>EnterIndustry</shortDescription>
+        <value>Please enter Account Industry,You can find this on Account Record</value>
+    </labels>
+    <labels>
+        <fullName>EnterNewCustomer</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>EnterNewCustomer</shortDescription>
+        <value>Implementation Details  are missing,Please enter New Customer Every Month. You can find the Implementation Details Section under Acceptance Sales Path</value>
+    </labels>
+    <labels>
+        <fullName>EnterNewPatient</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>EnterNewPatient</shortDescription>
+        <value>Implementation Details  are missing,Please enter New Patients Every Month. You can find the Implementation Details Section under Acceptance Sales Path</value>
+    </labels>
+    <labels>
+        <fullName>EnterOtherCRM</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>EnterOtherCRM</shortDescription>
+        <value>Implementation Details  are missing,Please enter Crm(Other). You can find the Implementation Details Section under Acceptance Sales Path</value>
+    </labels>
+    <labels>
+        <fullName>EnterPaymentMode</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>EnterPaymentMode</shortDescription>
+        <value>Please enter payment mode</value>
+    </labels>
+    <labels>
+        <fullName>EnterPaymentTerm</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>EnterPaymentTerm</shortDescription>
+        <value>Please enter Payment Term</value>
+    </labels>
+    <labels>
+        <fullName>EnterWebsite</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>EnterWebsite</shortDescription>
+        <value>Implementation Details  are missing,Please enter website. You can find the Implementation Details Section under Acceptance Sales Path</value>
+    </labels>
+    <labels>
+        <fullName>Enter_Business_Type</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Enter_Business_Type</shortDescription>
+        <value>Please enter Account Business Type,You can find this on Account Record</value>
+    </labels>
+    <labels>
+        <fullName>Enter_CRM</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Enter CRM</shortDescription>
+        <value>Implementation Details are missing,please enter CRM name. You can find the Implementation Details Section under Acceptance Sales Path</value>
+    </labels>
+    <labels>
+        <fullName>Enter_ImplementationType</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Enter ImplementationType</shortDescription>
+        <value>Implementation Details are missing,please enter Integration Type. You can find the Implementation Details Section under Acceptance Sales Path</value>
+    </labels>
+    <labels>
+        <fullName>EnvURL</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>EnvURL</shortDescription>
+        <value>https://login.salesforce.com</value>
+    </labels>
+    <labels>
+        <fullName>Exception_Approval</fullName>
+        <categories>Do not Translate</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Exception Approval</shortDescription>
+        <value>ryan.ball@birdeye.com,dax.french@birdeye.com,sarah@birdeye.com,nate.henry@birdeye.com,tim.elman@birdeye.co.uk,tony.van-eyk@getbirdeye.com.au,lee.plumridge@getbirdeye.com.au,daniel.pavia@getbirdeye.com.au</value>
+    </labels>
+    <labels>
+        <fullName>Exception_Email_Recipients</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Exception Email Recipients</shortDescription>
+        <value>sfdc.dev@birdeye.com</value>
+    </labels>
+    <labels>
+        <fullName>Exception_Notification_Email</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Exception Notification Email</shortDescription>
+        <value>sfdc.dev@birdeye.com</value>
+    </labels>
+    <labels>
+        <fullName>Exclude_Module_for_Case_Reopen</fullName>
+        <categories>BIRD-15993</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Exclude Module for Case Reopen</shortDescription>
+        <value>New Onboard,Prime Onboard,Upsell Onboard</value>
+    </labels>
+    <labels>
+        <fullName>Excludes_Owner</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Excludes_Owner</shortDescription>
+        <value>005360000021APu</value>
+    </labels>
+    <labels>
+        <fullName>ExecutiveProfileId</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ExecutiveProfileId</shortDescription>
+        <value>00E36000000fEyqEAE</value>
+    </labels>
+    <labels>
+        <fullName>FILE_MISSING</fullName>
+        <categories>CMT</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Please provide a comma separated file.</shortDescription>
+        <value>Please provide a comma separated file.</value>
+    </labels>
+    <labels>
+        <fullName>Failed_Retrial_Count_Limit</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Failed Retrial Count Limit</shortDescription>
+        <value>5</value>
+    </labels>
+    <labels>
+        <fullName>Final_Onboard_Transition_Email_Duration_days</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Final Onboard Transition Email Duration(days)</shortDescription>
+        <value>-85</value>
+    </labels>
+    <labels>
+        <fullName>Freemium_Onboard_Descriptions</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Freemium Onboard Descriptions</shortDescription>
+        <value>1. Onboarding call participants:
+
+2. Send Review request using Inbox: 
+
+3. Informed about 30 unique conversations:
+
+4. Social integrations:
+
+       a. GMB integration (Yes/No):
+
+       b. Facebook integration (Yes/No/Opted out): 
+
+       c. Twitter integration (Yes/No/Opted out):
+
+5. Expected Monthly Check-ins: 
+
+6. CRM Integration Software/Type: 
+
+7. CRM integration applicable (Yes/No):
+
+8. CRM integration completed: 
+
+9. Review response enabled (Yes/No/Opted out):
+
+10 Review request templates (Yes/No):
+
+11.Mobile app installed (Yes/No/Opted out):
+
+12. Landline texting enabled (Yes/No/Opted out): 
+
+13. Receptionist enabled (Yes/No/Opted out):  
+
+14. Listings fixed (Yes/No/Opted out): 
+
+15. Business users added (Yes/No/NA): 
+
+16. Historical data for sending RR: 
+
+17. Alerts enabled (Yes/No/Opted out): 
+
+18. Follow up call scheduled: 
+
+19. Google review received:</value>
+    </labels>
+    <labels>
+        <fullName>INVALID_FILE_ROW_SIZE_DOESNT_MATCH</fullName>
+        <categories>CMT</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>The number of field values does not match the number of header fields on line</shortDescription>
+        <value>The number of field values does not match the number of header fields on line</value>
+    </labels>
+    <labels>
+        <fullName>Inactive_Integration_Case_Resolve</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Inactive Integration Case Resolve</shortDescription>
+        <value>Moving case to Resolved status as integration has been marked inactive.</value>
+    </labels>
+    <labels>
+        <fullName>Integration_Case_Move_Back</fullName>
+        <categories>Case Comment</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Integration Case Move Back</shortDescription>
+        <value>Moving case back to In Support status due to exception.</value>
+    </labels>
+    <labels>
+        <fullName>Integration_Case_Resolve</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Integration Case Resolve</shortDescription>
+        <value>Moving case to Resolved status as exception has been resolved.</value>
+    </labels>
+    <labels>
+        <fullName>Integration_Failure_Case_Queue</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Integration Failure Case Queue</shortDescription>
+        <value>00G1Q000003A92PUAS</value>
+    </labels>
+    <labels>
+        <fullName>Integration_User</fullName>
+        <categories>No Translation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Integration User</shortDescription>
+        <value>00536000006DRoXAAW</value>
+    </labels>
+    <labels>
+        <fullName>Integrations_Support_AU_UK</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Integrations_Support_AU_UK</shortDescription>
+        <value>00G5b000003p1clEAA</value>
+    </labels>
+    <labels>
+        <fullName>Invalid_Queue_ID</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Invalid Queue ID</shortDescription>
+        <value>00G3600000261YQ</value>
+    </labels>
+    <labels>
+        <fullName>IsEnabled</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ReferLeadIsEnabled</shortDescription>
+        <value>True</value>
+    </labels>
+    <labels>
+        <fullName>Job_Schedule_Frequency_Assignment</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Job Schedule Frequency Assignment</shortDescription>
+        <value>15</value>
+    </labels>
+    <labels>
+        <fullName>Job_Schedule_Frequency_ReRouting</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Job_Schedule_Frequency_ReRouting</shortDescription>
+        <value>15</value>
+    </labels>
+    <labels>
+        <fullName>Job_Schedule_Frequency_calculateCABH</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Job Schedule Frequency calculateCABH</shortDescription>
+        <value>120</value>
+    </labels>
+    <labels>
+        <fullName>LDR_Queue</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>LDR Queue</shortDescription>
+        <value>00G1Q000003AJiv</value>
+    </labels>
+    <labels>
+        <fullName>LSC_Analysis_Report</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>LSC Analysis Report</shortDescription>
+        <value>00O36000007Np1QEAS</value>
+    </labels>
+    <labels>
+        <fullName>LSC_Analysis_Report_Closed_Opp</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>LSC Analysis Report-Closed Opp</shortDescription>
+        <value>00O36000007O3DkEAK</value>
+    </labels>
+    <labels>
+        <fullName>Label_Case_Owner_Bizz_App_Queue</fullName>
+        <categories>No Translation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Case_Owner_Bizz_App_Queue</shortDescription>
+        <value>00G1Q000002JNA0UAO</value>
+    </labels>
+    <labels>
+        <fullName>Lead_Analysis_Report</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Lead Analysis Report</shortDescription>
+        <value>00O36000007GFCgEAO</value>
+    </labels>
+    <labels>
+        <fullName>Lead_Assignment_Days</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Lead Assignment Days</shortDescription>
+        <value>-61</value>
+    </labels>
+    <labels>
+        <fullName>Lead_Counter_Batch_Limit</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Lead Counter Batch Limit</shortDescription>
+        <value>50000</value>
+    </labels>
+    <labels>
+        <fullName>Lead_Downgrade_Days</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Lead Downgrade Days</shortDescription>
+        <value>-7</value>
+    </labels>
+    <labels>
+        <fullName>Lead_Owner_Assignment</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Lead Owner Assignment</shortDescription>
+        <value>005360000021APu</value>
+    </labels>
+    <labels>
+        <fullName>Lead_Owner_Email_Notification_Template</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Lead Owner Email Notification Template</shortDescription>
+        <value>00X36000000aWziEAE</value>
+    </labels>
+    <labels>
+        <fullName>Lead_Reassign_Message</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Lead Reassign Message</shortDescription>
+        <value>Provide Reassign reason and Reassign notes before reassigning lead</value>
+    </labels>
+    <labels>
+        <fullName>Lead_Reassign_Profiles</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Lead Reassign Profiles</shortDescription>
+        <value>00e36000000kKVrAAM,00e1Q000001ltnLQAQ</value>
+    </labels>
+    <labels>
+        <fullName>Lead_Reassign_hours</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Lead Reassign hours</shortDescription>
+        <value>-2</value>
+    </labels>
+    <labels>
+        <fullName>LeanData_Integration_User</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>LeanData_Integration_User</shortDescription>
+        <value>0055b00000RqyjYAAR</value>
+    </labels>
+    <labels>
+        <fullName>Leandata_Integration</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Leandata Integration</shortDescription>
+        <value>0055b00000RqyjYAAR</value>
+    </labels>
+    <labels>
+        <fullName>LegalUsers</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>LegalUsers</shortDescription>
+        <value>dealdesk@birdeye.com,pawan.thapa@birdeye.com</value>
+    </labels>
+    <labels>
+        <fullName>Limit_Recurly_records</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Limit_Recurly_records</shortDescription>
+        <value>10</value>
+    </labels>
+    <labels>
+        <fullName>Low_Quality_Deal_CRM</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Low Quality Deal CRM</shortDescription>
+        <value>Others,Microsoft Excel,Microsoft Excel Integrations,Google Sheets,Google Sheets Integrations,Google Forms,API,SFTP</value>
+    </labels>
+    <labels>
+        <fullName>MM_ENT_Past_Due_Owner</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>MM_ENT_Past_Due_Owner</shortDescription>
+        <value>00536000004MsuRAAS</value>
+    </labels>
+    <labels>
+        <fullName>MM_ENT_Past_Due_Queue</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>MM_ENT_Past Due Queue</shortDescription>
+        <value>00G1Q000003mjgbUAA</value>
+    </labels>
+    <labels>
+        <fullName>MRR_Add_Days</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>MRR Add Days</shortDescription>
+        <value>1</value>
+    </labels>
+    <labels>
+        <fullName>MSG_CHECK_API_NAMES</fullName>
+        <categories>CMT</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Please check the Api names!</shortDescription>
+        <value>Please check the Api names!</value>
+    </labels>
+    <labels>
+        <fullName>MSG_CS_MDT_EXISTS</fullName>
+        <categories>CMT</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Make sure Custom Setting and Custom Metadata Types exists in the org!</shortDescription>
+        <value>Make sure Custom Setting and Custom Metadata Types exists in the org!</value>
+    </labels>
+    <labels>
+        <fullName>MSG_CS_MDT_FIELD_NAME_FORMAT</fullName>
+        <categories>CMT</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Please check the format, Custom Setting.field and Custom Metadata Types.field</shortDescription>
+        <value>Please check the format, Custom Setting.field and Custom Metadata Types.field</value>
+    </labels>
+    <labels>
+        <fullName>MSG_CS_MDT_FIELD_NAME_REQ</fullName>
+        <categories>CMT</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Custom Setting Name/Field Name and CMT/Field Name names are required!</shortDescription>
+        <value>Custom Setting Name/Field Name and CMT/Field Name names are required!</value>
+    </labels>
+    <labels>
+        <fullName>MSG_CS_MDT_MAPPING_REQ</fullName>
+        <categories>CMT</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Custom Setting Name, Custom Metadata Types and Json Mapping names are required!</shortDescription>
+        <value>Custom Setting Name, Custom Metadata Types and Json Mapping names are required!</value>
+    </labels>
+    <labels>
+        <fullName>MSG_CS_MDT_REQ</fullName>
+        <categories>CMT</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Custom Setting Api Name and Custom Metadata Types Api names are required!</shortDescription>
+        <value>Custom Setting Api Name and Custom Metadata Types Api names are required!</value>
+    </labels>
+    <labels>
+        <fullName>MSG_CUSTOM_SETTINGS_EXISTS</fullName>
+        <categories>CMT</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Make sure Custom Setting exists in the org!</shortDescription>
+        <value>Make sure Custom Setting exists in the org!</value>
+    </labels>
+    <labels>
+        <fullName>MSG_JSON_API_NAMES</fullName>
+        <categories>CMT</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Please check the Api names in Json!</shortDescription>
+        <value>Please check the Api names in Json!</value>
+    </labels>
+    <labels>
+        <fullName>MSG_JSON_FORMAT</fullName>
+        <categories>CMT</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Please check the Json format!</shortDescription>
+        <value>Please check the Json format!</value>
+    </labels>
+    <labels>
+        <fullName>MSG_MDT_END</fullName>
+        <categories>CMT</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Custom Metadata Types name should end with</shortDescription>
+        <value>Custom Metadata Types name should end with</value>
+    </labels>
+    <labels>
+        <fullName>MSG_MIGRATION_COMPLETED</fullName>
+        <categories>CMT</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Migration Completed!</shortDescription>
+        <value>Migration Completed!</value>
+    </labels>
+    <labels>
+        <fullName>MSG_MIGRATION_IN_PROGRESS</fullName>
+        <categories>CMT</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Migration In Progress, check status under Deploy -&gt; Deployment Status, Job Id:</shortDescription>
+        <value>Migration In Progress, check status under Deploy -&gt; Deployment Status, Job Id:</value>
+    </labels>
+    <labels>
+        <fullName>MSG_NOT_SUPPORTED</fullName>
+        <categories>CMT</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Not Supported!!!</shortDescription>
+        <value>Not Supported!!!</value>
+    </labels>
+    <labels>
+        <fullName>ManualContractFileQuery</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ManualContractFileQuery</shortDescription>
+        <value>a3BPA000000retl2AA</value>
+    </labels>
+    <labels>
+        <fullName>ManualContractFinalFileQuery</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ManualContractFinalFileQuery</shortDescription>
+        <value>a3BPA000000retm2AA</value>
+    </labels>
+    <labels>
+        <fullName>ManualLeadOnlyBySDR</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ManualLeadOnlyBySDR</shortDescription>
+        <value>You are not allowed to create a lead manually</value>
+    </labels>
+    <labels>
+        <fullName>ManualSign</fullName>
+        <categories>Do not Translate</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ManualSign</shortDescription>
+        <value>003PA000003mVJ9YAM</value>
+    </labels>
+    <labels>
+        <fullName>Manual_Contract_Legal_Team</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Manual Contract Legal Team</shortDescription>
+        <value>0051Q00000VLdgQQAT,005PA000000jusTYAQ,00536000006CXL0AAO,005PA000001d27pYAA,005PA000002dGuzYAE,005PA000002adT7YAI</value>
+    </labels>
+    <labels>
+        <fullName>Mark_Resolved_back_to_In_Support</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Mark Resolved back to In Support</shortDescription>
+        <value>Moving case to In support status as adoption threshold is not met.</value>
+    </labels>
+    <labels>
+        <fullName>MarketingUser</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>MarketingUser</shortDescription>
+        <value>005360000021APuAAM</value>
+    </labels>
+    <labels>
+        <fullName>Marketing_User</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Marketing User</shortDescription>
+        <value>005360000021APuAAM</value>
+    </labels>
+    <labels>
+        <fullName>Marketo_Integration</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Marketo Integration</shortDescription>
+        <value>005PA000000buzJYAQ</value>
+    </labels>
+    <labels>
+        <fullName>NewInnovationFeeDate</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>NewInnovationFeeDate</shortDescription>
+        <value>2024;4;1</value>
+    </labels>
+    <labels>
+        <fullName>New_Line</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>New Line</shortDescription>
+        <value>-
+-</value>
+    </labels>
+    <labels>
+        <fullName>Notify_Email_Cancellation</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Notify Email Cancellation</shortDescription>
+        <value>I hope this email finds you well. Thank you for reaching out to us. We greatly appreciate your interest and the opportunity to assist you.&lt;br/&gt;
+
+Your request has been received, and we are eager to provide you with the information and support you need. To ensure that we can address your questions and concerns thoroughly, we kindly invite you to schedule a convenient time for a personalized consultation. &lt;br/&gt;
+
+During this consultation, we can delve into the specifics of your inquiry, explore tailored solutions, and provide you with all the necessary details to help you make informed decisions.&lt;br/&gt;
+
+Booking a meeting is quick and easy. Please use the link below to access our booking system and choose a time that best suits your schedule:&lt;br/&gt;</value>
+    </labels>
+    <labels>
+        <fullName>OPLAppointmentsGoogle</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>OPLAppointmentsGoogle</shortDescription>
+        <value>a3B5b0000043mP4EAI</value>
+    </labels>
+    <labels>
+        <fullName>OPLMSReview</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>OPLMSReview</shortDescription>
+        <value>a3B1Q000001DKnwUAG</value>
+    </labels>
+    <labels>
+        <fullName>OWEClientsupport_birdeye_com</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>OWEClientsupport@birdeye.com</shortDescription>
+        <value>0D25b0000000Cy5CAE</value>
+    </labels>
+    <labels>
+        <fullName>OWEPartnersupport_birdeye_com</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>OWEPartnersupport@birdeye.com</shortDescription>
+        <value>0D21Q000000CgMOSA0</value>
+    </labels>
+    <labels>
+        <fullName>OWESupport_birdeye_com</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>OWESupport@birdeye.com</shortDescription>
+        <value>0D236000000TSOqCAO</value>
+    </labels>
+    <labels>
+        <fullName>Onboard_Case_Partner_subject</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Onboard Case Partner subject</shortDescription>
+        <value>New Partner Onboard</value>
+    </labels>
+    <labels>
+        <fullName>OppActivityListQuery</fullName>
+        <categories>WinLoss</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>OppActivityListQuery</shortDescription>
+        <value>CanIFireFollowUpGlipNotification__c=false and Follow_Up_Date__c!=null and Follow_Up_Date__c =Yesterday and Type =&apos;New Business&apos; and Account.Type!=&apos;Customer&apos; and IsClosed = true and IsWon=false and StageName=&apos;Closed Lost&apos;</value>
+    </labels>
+    <labels>
+        <fullName>OppNamUpdateQueryLabel</fullName>
+        <categories>OppName</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>OppNamUpdateQueryLabel</shortDescription>
+        <value>where (CreatedDate&gt;=2023-04-10T00:00:05.000+0000 OR CloseDate &gt;=2023-04-10 )  order by createddate asc</value>
+    </labels>
+    <labels>
+        <fullName>Opp_ASP_Analysis_Report</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Opp ASP Analysis Report</shortDescription>
+        <value>00O36000007Np16EAC</value>
+    </labels>
+    <labels>
+        <fullName>Opp_Analysis_Report</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Opp Analysis Report</shortDescription>
+        <value>00O36000007Np1GEAS</value>
+    </labels>
+    <labels>
+        <fullName>Opportunity_Trigger_IsActive</fullName>
+        <categories>Do not Translate</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Opportunity Trigger IsActive</shortDescription>
+        <value>true</value>
+    </labels>
+    <labels>
+        <fullName>Org_ID</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Org ID</shortDescription>
+        <value>00D1F000000CsCt</value>
+    </labels>
+    <labels>
+        <fullName>Orphan_Processed_Scheduled_batch_size</fullName>
+        <categories>Batch size</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Orphan Processed Scheduled batch size</shortDescription>
+        <value>50</value>
+    </labels>
+    <labels>
+        <fullName>Owner_Channel_Review_Cases</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Owner_Channel_Review_Cases</shortDescription>
+        <value>0051Q00000M3vNp</value>
+    </labels>
+    <labels>
+        <fullName>Owner_Commercial_Review_Cases</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Owner Commercial Review Cases</shortDescription>
+        <value>00536000002o89u</value>
+    </labels>
+    <labels>
+        <fullName>Owner_Enterprise_Review_Cases</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Owner Enterprise Review Cases</shortDescription>
+        <value>0051Q00000I3Ge8</value>
+    </labels>
+    <labels>
+        <fullName>Owner_Mid_Market_Review_Cases</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Owner Mid Market Review Cases</shortDescription>
+        <value>0055b00000O70W7</value>
+    </labels>
+    <labels>
+        <fullName>Owner_SmallBusiness_Review_Cases</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Owner_SmallBusiness_Review_Cases</shortDescription>
+        <value>0051Q00000VLow1</value>
+    </labels>
+    <labels>
+        <fullName>Partner_support_Queue</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Partner support Queue</shortDescription>
+        <value>00G36000002G5uwEAC</value>
+    </labels>
+    <labels>
+        <fullName>Password</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>DashboardKey</shortDescription>
+        <value>XqxLY/vSHL9QRe+jjddpqSJwNcMNxbaSvEUjLSKdq3vXXwXANhkuOoxug4g0GTDO</value>
+    </labels>
+    <labels>
+        <fullName>Past_Due_Invoice_Case_Owner</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Past Due Invoice Case Owner</shortDescription>
+        <value>0051Q00000I3INi</value>
+    </labels>
+    <labels>
+        <fullName>Past_Dues_Case_comment</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Past Dues Case comment</shortDescription>
+        <value>Closing this case automatically as past dues have been paid or past due invoices have been closed/Failed/voided.</value>
+    </labels>
+    <labels>
+        <fullName>PlanDisplay</fullName>
+        <categories>Do not Translate</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>PlanDisplay</shortDescription>
+        <value>OLD_NEW</value>
+    </labels>
+    <labels>
+        <fullName>Process_Orphan_Activity_End_Date</fullName>
+        <categories>Date Range</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Process Orphan Activity End Date (YY-MM-DD)</shortDescription>
+        <value>2025-04-24</value>
+    </labels>
+    <labels>
+        <fullName>Process_Orphan_Activity_Start_Date</fullName>
+        <categories>Date Range</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Process Orphan Activity Start Date (YY-MM-DD)</shortDescription>
+        <value>2019-06-01</value>
+    </labels>
+    <labels>
+        <fullName>ProjectIdJIRA</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ProjectIdJIRA</shortDescription>
+        <value>10002</value>
+    </labels>
+    <labels>
+        <fullName>Qualified_Integration</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Qualified Integration</shortDescription>
+        <value>005PA000001E6ubYAC</value>
+    </labels>
+    <labels>
+        <fullName>Queueable_Batch_Size_SOQL</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Queueable_Batch_Size_SOQL</shortDescription>
+        <value>200</value>
+    </labels>
+    <labels>
+        <fullName>Quota_Credit_Record_Creation_Enabled</fullName>
+        <categories>No Translation Values (true,false)</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Quota Credit Record Creation Enabled</shortDescription>
+        <value>true</value>
+    </labels>
+    <labels>
+        <fullName>Quota_Credit_Rule_URL</fullName>
+        <categories>No Translation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Quota Credit Rule URL</shortDescription>
+        <value>https://docs.google.com/document/d/1SgrNzMP3QKvkjedLhWW-YtHCkjkDHbRHsqqFeOgh2qo/edit</value>
+    </labels>
+    <labels>
+        <fullName>Quota_Split_ProfileName</fullName>
+        <categories>Do not Translate</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Quota_Split_ProfileName</shortDescription>
+        <value>00e36000000kKVrAAM,00e36000001CUfAAAW,00e1Q000001ltnGQAQ</value>
+    </labels>
+    <labels>
+        <fullName>Re_Contract</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Re-Contract</shortDescription>
+        <value>Re-Contract</value>
+    </labels>
+    <labels>
+        <fullName>Reactivation_Case_Owner</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Reactivation Case Owner</shortDescription>
+        <value>0051Q00000I3INi</value>
+    </labels>
+    <labels>
+        <fullName>RenewalSubTypeCase</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>RenewalSubTypeCase</shortDescription>
+        <value>AS IS;Upsell Innovation Fee;Downsell Price</value>
+    </labels>
+    <labels>
+        <fullName>Response_Error_Mesage1_NPS_survey</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Response Error Mesage1 NPS survey</shortDescription>
+        <value>Another contact with same phone already present</value>
+    </labels>
+    <labels>
+        <fullName>Response_Error_Mesage2_NPS_survey</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Response Error Mesage2 NPS survey</shortDescription>
+        <value>Not a valid phone number</value>
+    </labels>
+    <labels>
+        <fullName>RestrictedRoles</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>RestrictedRoles</shortDescription>
+        <value>Tradeshow Sales Manager,Marketing Manager,Channel SDR,Enterprise SDR Manager,Inbound SDR,Inbound SDR Manager,Mid Market SDR 10 - 24,Mid Market SDR 25-99,SDR Director,Small Business SDR</value>
+    </labels>
+    <labels>
+        <fullName>RetentionQueueableJobAccRun</fullName>
+        <categories>Do not Translate</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>RetentionQueueableJobAccRun</shortDescription>
+        <value>TRUE</value>
+    </labels>
+    <labels>
+        <fullName>RetentionQueueableJobRun</fullName>
+        <categories>Do not Translate</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>RetentionQueueableJobRun</shortDescription>
+        <value>TRUE</value>
+    </labels>
+    <labels>
+        <fullName>Retention_Team_5K_ARR_Queue_Id</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Retention Team 5K+ ARR Queue Id</shortDescription>
+        <value>00GPA000001xTIL2A2</value>
+    </labels>
+    <labels>
+        <fullName>Retention_Team_AU_3_5_K_ARR</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Retention Team AU 3.5 K ARR</shortDescription>
+        <value>00GPA000001xTIM2A2</value>
+    </labels>
+    <labels>
+        <fullName>Retention_Team_AU_UK_QueueId</fullName>
+        <categories>Do not Translate</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Retention_Team_AU_UK_QueueId</shortDescription>
+        <value>00G5b000003p1pLEAQ</value>
+    </labels>
+    <labels>
+        <fullName>Retention_Team_QueueId</fullName>
+        <categories>No Translation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Retention_Team_QueueId</shortDescription>
+        <value>00G36000002dHAYEA2</value>
+    </labels>
+    <labels>
+        <fullName>Retention_Team_Queue_ID</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Retention Team Queue ID</shortDescription>
+        <value>00G36000002dHAYEA2</value>
+    </labels>
+    <labels>
+        <fullName>SAL_VP_Approval_Profie</fullName>
+        <categories>Do not Translate</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SAL_VP_Approval_Profie</shortDescription>
+        <value>00e36000000kKVrAAM,00e1Q000001ltnGQAQ</value>
+    </labels>
+    <labels>
+        <fullName>SDR_Default_Owner</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SDR Default Owner</shortDescription>
+        <value>00536000009udODAAY</value>
+    </labels>
+    <labels>
+        <fullName>SDR_Roles</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SDR Roles</shortDescription>
+        <value>00E36000000ZxmE,00E36000001BUBu,00E36000000fEy7</value>
+    </labels>
+    <labels>
+        <fullName>SGCaseCreationStopEndDate</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SGCaseCreationStopEndDate</shortDescription>
+        <value>2025;1;2</value>
+    </labels>
+    <labels>
+        <fullName>SGCaseCreationStopStartDate</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SGCaseCreationStopStartDate</shortDescription>
+        <value>2024;12;21</value>
+    </labels>
+    <labels>
+        <fullName>SGExceptionReason</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SGExceptionReason</shortDescription>
+        <value>Integration is broken as either the server is down or client application is not running properly. Please contact client and check the setup</value>
+    </labels>
+    <labels>
+        <fullName>SMB_New_Plans_Only</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SmallBizNewPlanOnly</shortDescription>
+        <value>True</value>
+    </labels>
+    <labels>
+        <fullName>SMB_Past_Due_Queue</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SMB Past Due Queue</shortDescription>
+        <value>00G1Q000003AXVCUA4</value>
+    </labels>
+    <labels>
+        <fullName>SOW_Assistance_owner</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SOW Assistance owner</shortDescription>
+        <value>0055b00000QB5EJAA1</value>
+    </labels>
+    <labels>
+        <fullName>STOPCaseStatus</fullName>
+        <categories>To Stop Case status change Trigger (false,true)</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>STOPCaseStatus</shortDescription>
+        <value>true</value>
+    </labels>
+    <labels>
+        <fullName>Salesforce_Record_URL</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Salesforce Record URL</shortDescription>
+        <value>https://birdeye--dev.sandbox.lightning.force.com/</value>
+    </labels>
+    <labels>
+        <fullName>SelectProdBenchmarkQty</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProdBenchmarkQty</shortDescription>
+        <value>10</value>
+    </labels>
+    <labels>
+        <fullName>SelectProdOPLAppointmentsGoogle</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProdOPLAppointmentsGoogle</shortDescription>
+        <value>a3B5b0000043mP4EAI</value>
+    </labels>
+    <labels>
+        <fullName>SelectProdOPLBEPages</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProdOPLBEPages</shortDescription>
+        <value>a3B1Q000001DKo1UAG</value>
+    </labels>
+    <labels>
+        <fullName>SelectProdOPLCampaignFee</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProdOPLCampaignFee</shortDescription>
+        <value>a3B5b0000043mPEEAY</value>
+    </labels>
+    <labels>
+        <fullName>SelectProdOPLListingLiteOne</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProdOPLListingLiteOne</shortDescription>
+        <value>a3B5b0000083cxAEAQ</value>
+    </labels>
+    <labels>
+        <fullName>SelectProdOPLListingsHealthcareOne</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProdOPLListingsHealthcareOne</shortDescription>
+        <value>a3B5b0000083cwqEAA</value>
+    </labels>
+    <labels>
+        <fullName>SelectProdOPLListingsHospitalityOne</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProdOPLListingsHospitalityOne</shortDescription>
+        <value>a3B5b0000083cwuEAA</value>
+    </labels>
+    <labels>
+        <fullName>SelectProdOPLMSChats</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProdOPLMSChats</shortDescription>
+        <value>a3B1Q000001DKo6</value>
+    </labels>
+    <labels>
+        <fullName>SelectProdOPLMSCube</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProdOPLMSCube</shortDescription>
+        <value>a3B5b0000043mOvEAI</value>
+    </labels>
+    <labels>
+        <fullName>SelectProdOPLMSGoogle</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProdOPLMSGoogle</shortDescription>
+        <value>a3B1Q000001DKoBUAW</value>
+    </labels>
+    <labels>
+        <fullName>SelectProdOPLMSReview</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProdOPLMSReview</shortDescription>
+        <value>a3B1Q000001DKnwUAG</value>
+    </labels>
+    <labels>
+        <fullName>SelectProdOPLMSSocial</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProdOPLMSSocial</shortDescription>
+        <value>a3B5b0000043mOuEAI</value>
+    </labels>
+    <labels>
+        <fullName>SelectProdOPLMessagingOne</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProdOPLMessagingOne</shortDescription>
+        <value>a3B5b0000083cx5EAA</value>
+    </labels>
+    <labels>
+        <fullName>SelectProdOPLPSAnalytics</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProdOPLPSAnalytics</shortDescription>
+        <value>a3B1Q000001DKoGUAW</value>
+    </labels>
+    <labels>
+        <fullName>SelectProdOPLRegistrationFee</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProdOPLRegistrationFee</shortDescription>
+        <value>a3B5b0000043mP9EAI</value>
+    </labels>
+    <labels>
+        <fullName>SelectProdOPLReviewsLiteOne</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProdOPLReviewsLiteOne</shortDescription>
+        <value>a3B5b0000083cx9EAA</value>
+    </labels>
+    <labels>
+        <fullName>SelectProdOPLReviewsOne</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProdOPLReviewsOne</shortDescription>
+        <value>a3B5b0000083cx4EAA</value>
+    </labels>
+    <labels>
+        <fullName>SelectProdOPLSocialPack</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProdOPLSocialPack</shortDescription>
+        <value>a3BPA000000win32AA</value>
+    </labels>
+    <labels>
+        <fullName>SelectProd_AccountAddres</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProd_AccountAddres</shortDescription>
+        <value>a3B1Q000004bBQH</value>
+    </labels>
+    <labels>
+        <fullName>SelectProd_ContractLineItems</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProd_ContractLineItems</shortDescription>
+        <value>a3B1Q000004bBQi</value>
+    </labels>
+    <labels>
+        <fullName>SelectProd_EmailTempId</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProd_EmailTempId</shortDescription>
+        <value>a3A1Q000006gkA5</value>
+    </labels>
+    <labels>
+        <fullName>SelectProd_OPLAppointments</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProd_OPLAppointments</shortDescription>
+        <value>a3B5b000004aUszEAE</value>
+    </labels>
+    <labels>
+        <fullName>SelectProd_OPLBenchmarking</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProd OPLBenchmarking</shortDescription>
+        <value>a3B1Q000004bBQL</value>
+    </labels>
+    <labels>
+        <fullName>SelectProd_OPLGoogleRatings</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProd OPLGoogleRatings</shortDescription>
+        <value>a3B1Q000004bBQe</value>
+    </labels>
+    <labels>
+        <fullName>SelectProd_OPLHealthcareListings</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProd_OPLHealthcareListings</shortDescription>
+        <value>a3B5b0000043mOfEAI</value>
+    </labels>
+    <labels>
+        <fullName>SelectProd_OPLInsights</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProd OPLInsights</shortDescription>
+        <value>a3B1Q000004bBQK</value>
+    </labels>
+    <labels>
+        <fullName>SelectProd_OPLInteractions</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProd_OPLInteractions</shortDescription>
+        <value>a3B1Q000004bBQI</value>
+    </labels>
+    <labels>
+        <fullName>SelectProd_OPLListing</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProd OPLListing</shortDescription>
+        <value>a3B1Q000004bBQO</value>
+    </labels>
+    <labels>
+        <fullName>SelectProd_OPLMassTexting</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProd_OPLMassTexting</shortDescription>
+        <value>a3B1Q000004bBUrUAM</value>
+    </labels>
+    <labels>
+        <fullName>SelectProd_OPLPayment</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProd_OPLPayment</shortDescription>
+        <value>a3B5b000003jgPbEAI</value>
+    </labels>
+    <labels>
+        <fullName>SelectProd_OPLPaymentACH</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProd_OPLPaymentACH</shortDescription>
+        <value>a3B5b000003fHKAEA2</value>
+    </labels>
+    <labels>
+        <fullName>SelectProd_OPLPaymentChargeBack</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProd_OPLPaymentChargeBack</shortDescription>
+        <value>a3B5b000003fHK0EAM</value>
+    </labels>
+    <labels>
+        <fullName>SelectProd_OPLPaymentIntegration</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProd_OPLPaymentIntegration</shortDescription>
+        <value>a3B5b000003fHK5EAM</value>
+    </labels>
+    <labels>
+        <fullName>SelectProd_OPLPaymentReader</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProd_OPLPaymentReader</shortDescription>
+        <value>a3B5b000003fHJvEAM</value>
+    </labels>
+    <labels>
+        <fullName>SelectProd_OPLProfServices</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProd OPLProfServices</shortDescription>
+        <value>a3B1Q000004bBQJ</value>
+    </labels>
+    <labels>
+        <fullName>SelectProd_OPLReferrals</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProd_OPLReferrals</shortDescription>
+        <value>a3B1Q000004bBhl</value>
+    </labels>
+    <labels>
+        <fullName>SelectProd_OPLSocial</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProd_OPLSocial</shortDescription>
+        <value>a3B1Q000004bBQj</value>
+    </labels>
+    <labels>
+        <fullName>SelectProd_OPLSurveys</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProd OPLSurveys</shortDescription>
+        <value>a3B1Q000004bBQN</value>
+    </labels>
+    <labels>
+        <fullName>SelectProd_OPLTicketing</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProd OPLTicketing</shortDescription>
+        <value>a3B1Q000004bBQf</value>
+    </labels>
+    <labels>
+        <fullName>SelectProd_OPLWebChat</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProd OPLWebChat</shortDescription>
+        <value>a3B1Q000004bBQM</value>
+    </labels>
+    <labels>
+        <fullName>SelectProd_OppDefaultFeatures</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProd_OppDefaultFeatures</shortDescription>
+        <value>a3B1Q000004bBQd</value>
+    </labels>
+    <labels>
+        <fullName>SelectProd_OppDefaultProds</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProd_OppDefaultProds</shortDescription>
+        <value>a3B1Q000004bBQd</value>
+    </labels>
+    <labels>
+        <fullName>SelectProd_OppLineItems</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProd_OppLineItems</shortDescription>
+        <value>a3B1Q000004bBQG</value>
+    </labels>
+    <labels>
+        <fullName>SelectProd_OppSpecialTerms</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProd_OppSpecialTerms</shortDescription>
+        <value>a3B1Q000004bBQh</value>
+    </labels>
+    <labels>
+        <fullName>SelectProd_OpportunityFeatures</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProd OpportunityFeatures</shortDescription>
+        <value>a3B1Q000004bBQS</value>
+    </labels>
+    <labels>
+        <fullName>SelectProd_OpportunityProducts</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProd OpportunityProducts</shortDescription>
+        <value>a3B1Q000004bBQP</value>
+    </labels>
+    <labels>
+        <fullName>SelectProd_ServiceContractLines</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProd_ServiceContractLines</shortDescription>
+        <value>a3B1Q000004bBQV</value>
+    </labels>
+    <labels>
+        <fullName>SelectProdopportunityproductsupsell</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SelectProdopportunityproductsupsell</shortDescription>
+        <value>a3B5b0000083cwpEAA</value>
+    </labels>
+    <labels>
+        <fullName>ShowYelpProdDiscounted</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>ShowYelpProdDiscounted</shortDescription>
+        <value>a3BPA0000015K8n2AE</value>
+    </labels>
+    <labels>
+        <fullName>Sikka_Cases_Queue</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Sikka Cases Queue</shortDescription>
+        <value>00G1Q0000032PBOUA2</value>
+    </labels>
+    <labels>
+        <fullName>StopContactCreation</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>StopContactCreation</shortDescription>
+        <value>false</value>
+    </labels>
+    <labels>
+        <fullName>Super_Admin_User_Id</fullName>
+        <categories>No Translation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Super Admin User Id</shortDescription>
+        <value>005360000021APuAAM</value>
+    </labels>
+    <labels>
+        <fullName>SupportTeamAustralia</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SupportTeamAustralia</shortDescription>
+        <value>01m5b000000sYy9AAE</value>
+    </labels>
+    <labels>
+        <fullName>Support_Team</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Support_Team</shortDescription>
+        <value>01m36000000XcYRAA0</value>
+    </labels>
+    <labels>
+        <fullName>System_Admin_Profile</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>System_Admin_Profile</shortDescription>
+        <value>00e36000000kKVrAAM</value>
+    </labels>
+    <labels>
+        <fullName>TYPE_OPTION_NOT_SELECTED</fullName>
+        <categories>CMT</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Please choose a valid custom metadata type.</shortDescription>
+        <value>Please choose a valid custom metadata type.</value>
+    </labels>
+    <labels>
+        <fullName>TalkdeskUsername</fullName>
+        <categories>Do not Translate</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>TalkdeskUsername</shortDescription>
+        <value>talkdesk.integration@birdeye.com</value>
+    </labels>
+    <labels>
+        <fullName>Technical_Support</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Technical Support</shortDescription>
+        <value>TechSupport</value>
+    </labels>
+    <labels>
+        <fullName>Three_Week_Checkin_Case_Description</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Three_Week_Checkin_Case_Description</shortDescription>
+        <value>1) Were you able to speak to the client? YES/NO
+
+2) Has customer achieved their stated goal of reviews received? YES/NO
+
+3) Goals for the next 30-90 days
+
+4) Social Media and Website Widget Implemented?
+
+Google:
+Facebook:
+LinkedIn:
+Twitter:
+Website Widget:
+
+5) Any issues/requests/comments from the customer?</value>
+    </labels>
+    <labels>
+        <fullName>Three_Week_Jeopardy_Onboard_Adoption_Review</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Three - Week Jeopardy Onboard Adoption Review</shortDescription>
+        <value>Three - Week Jeopardy Onboard Adoption Review</value>
+    </labels>
+    <labels>
+        <fullName>Trigger_Lead_Run</fullName>
+        <categories>Do not Translate Values (true,false)</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Trigger_Lead_Run</shortDescription>
+        <value>true</value>
+    </labels>
+    <labels>
+        <fullName>UpdateCaseStatusToInSupport</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>UpdateCaseStatusToInSupport</shortDescription>
+        <value>Awaiting Confirmation,Awaiting Customer,In Development,Awaiting Vendor,Resolved,On Hold,With Product,Duplicate,Monitoring</value>
+    </labels>
+    <labels>
+        <fullName>Upsell_Case_Subject</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Upsell Case Subject</shortDescription>
+        <value>Please complete Setup for upsell win</value>
+    </labels>
+    <labels>
+        <fullName>Upsell_MRR_error_message</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Upsell MRR error message</shortDescription>
+        <value>MRR on Service Contract should be greater than 0</value>
+    </labels>
+    <labels>
+        <fullName>Upsell_Next_Qty_error_message</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Upsell Next Qty error message</shortDescription>
+        <value>Next Qty price on Service Contract should be greater than 0</value>
+    </labels>
+    <labels>
+        <fullName>Upsell_PaymentMode_error_message</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Upsell PaymentMode error message</shortDescription>
+        <value>Please enter Payment Mode on service contract</value>
+    </labels>
+    <labels>
+        <fullName>Upsell_PaymentTerm_error_message</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Upsell PaymentTerm error message</shortDescription>
+        <value>Please enter Payment Term on service contract</value>
+    </labels>
+    <labels>
+        <fullName>UrlTolaunch_Make_Payment</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>UrlTolaunch_Make_Payment</shortDescription>
+        <value>https://demo13billingui.birdeye.com/billing/bizapp/payments?opportunityId=</value>
+    </labels>
+    <labels>
+        <fullName>UrlTolaunch_Schedule_Onboard</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>UrlTolaunch_Schedule_Onboard</shortDescription>
+        <value>https://demo13billingui.birdeye.com/billing/bizapp/onboarding?opportunityId=</value>
+    </labels>
+    <labels>
+        <fullName>UserTriggerActive</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>UserTriggerActive</shortDescription>
+        <value>True</value>
+    </labels>
+    <labels>
+        <fullName>User_Profile_Sys_Admin</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>User Profile Sys Admin</shortDescription>
+        <value>System Administrator</value>
+    </labels>
+    <labels>
+        <fullName>User_Role_AE</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>User Role AE</shortDescription>
+        <value>Sales</value>
+    </labels>
+    <labels>
+        <fullName>User_Role_BDR</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>User Role BDR</shortDescription>
+        <value>BDR</value>
+    </labels>
+    <labels>
+        <fullName>User_Role_Executive</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>User Role Executive</shortDescription>
+        <value>Executive</value>
+    </labels>
+    <labels>
+        <fullName>Username</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Username</shortDescription>
+        <value>admin@birdeye.com</value>
+    </labels>
+    <labels>
+        <fullName>VA_Team_Account_Setup</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>VA Team - Account Setup</shortDescription>
+        <value>00G36000002icdgEAA</value>
+    </labels>
+    <labels>
+        <fullName>VA_Team_India</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>VA Team India</shortDescription>
+        <value>00536000001lcXrAAI</value>
+    </labels>
+    <labels>
+        <fullName>Web_Form_User</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Web Form User</shortDescription>
+        <value>00536000006DRoXAAW</value>
+    </labels>
+    <labels>
+        <fullName>accountDeleteErrorMessage</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>accountDeleteErrorMessage</shortDescription>
+        <value>merge/delete is not allowed while an active Recurly Account is associated. Please cancel or deactivate the Recurly Account before proceeding.</value>
+    </labels>
+    <labels>
+        <fullName>emailOff</fullName>
+        <categories>Do not Translate</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>emailOff</shortDescription>
+        <value>true</value>
+    </labels>
+    <labels>
+        <fullName>purchasedLocationAddons</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>purchasedLocationAddons</shortDescription>
+        <value>Ticketing,Insights,Benchmarking,Listings Healthcare,Listings Hospitality,Social AI,Appointments,Appointments Pro,Chatbot AI,Referrals,Surveys AI,Standard Integrations,Premium Integrations,Enterprise Integrations,Reviews Core,Reviews,Messaging AI,Listings Core AI,Listings AI,Insights AI,Reviews AI,Reviews Core AI,Search AI</value>
+    </labels>
+    <labels>
+        <fullName>restrictActiveAccountDeletion</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>restrictActiveAccountDeletion</shortDescription>
+        <value>TRUE</value>
+    </labels>
+    <labels>
+        <fullName>runDocusignStatusMethod</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>runDocusignStatusMethod</shortDescription>
+        <value>true</value>
+    </labels>
+</CustomLabels>

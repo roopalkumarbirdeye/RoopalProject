@@ -1,0 +1,19 @@
+<apex:page standardController="Opportunity" extensions="ResellerFlowCtrl" showHeader="false">
+    <apex:includeLightning />    
+    <div id="LightningComponentid" />    
+    <script>
+    //Launch Aura Flow
+    
+    $Lightning.use("c:ResellerUpsellFlowApp", function() {
+        $Lightning.createComponent("c:ResellerUpsellMasterFlow",
+                                   {
+                                       OpportunityId: '{!OpportunityId}'
+                                   },
+                                   "LightningComponentid",
+                                   function(cmp) {
+                                       console.log('LWC Componenet added in VF page');
+                                   });
+    });
+    
+    </script>
+</apex:page>

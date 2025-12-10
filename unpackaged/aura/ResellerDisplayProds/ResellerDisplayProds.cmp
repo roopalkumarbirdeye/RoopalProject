@@ -1,0 +1,178 @@
+<aura:component controller="ResellerFlowCtrl">
+    
+    <!-- ************* Default initiliazer  doInit ***************************** -->
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:registerEvent name="SelectProdNavigator" type="c:SelectProdNavigator"/>
+    
+    <!-- *************************** Aura object attributes *************************** -->
+    <aura:attribute name="objOpportunity" type="Opportunity" default=""/>
+    <aura:attribute name="resellerWrapper" type="ResellerFlowCtrl.ResellerFlowWrapper" default=""/>
+    <aura:attribute name="resellerPlans" type="ResellerFlowCtrl.ResellerPlans[]" default=""/>
+    <aura:attribute name="resellerSelectedPlan" type="ResellerFlowCtrl.ResellerSelectedPlans[]" default=""/>
+    <aura:attribute name="resellerProds" type="ResellerFlowCtrl.ResellerProducts[]" />
+    
+    
+    <aura:attribute name="listSelectedProd" type="SelectProdCtrl.SelectedBundleWrapper[]" default=""/>
+    <aura:attribute name="listAvailablePlans" type="SelectProdCtrl.AvailableBundleWrapper[]" default=""/>
+    <aura:attribute name="listAvailableAddOns" type="SelectProdCtrl.AvailableBundleWrapper[]" default=""/>
+    <aura:attribute name="listSelectedAddOnProd" type="SelectProdCtrl.SelectedBundleWrapper[]" default=""/>
+    <aura:attribute name="prevAvailablePlans" type="SelectProdCtrl.AvailableBundleWrapper[]" default=""/>
+    <aura:attribute name="prevAvailableAddOns" type="SelectProdCtrl.AvailableBundleWrapper[]" default=""/>
+    <aura:attribute name="subscriptionMonths" type="Integer" default="12"/>
+    <aura:attribute name="defaultLoad" type="String" default="init"/>
+    
+    
+    <!-- *************************** Aura String attributes *************************** -->
+    <aura:attribute name="googleSrvc" type="String"/>
+    <aura:attribute name="professionalSrvc" type="String"/>
+    <aura:attribute name="managedSrvc" type="String"/>
+    <aura:attribute name="OpportunityId" type="String"/>
+    <aura:attribute name="selectProdId" type="String"/>
+    <aura:attribute name="selectProdName" type="String"/>
+    <aura:attribute name="existingLineItems" type="String" default="No"/>
+    
+    <aura:attribute name="billFrequency" type="String" default="Annual"/>
+    
+    <aura:attribute name="approver" type="String"/>
+    <aura:attribute name="subscriptionDate" type="String"/>
+    <aura:attribute name="promoCode" type="String"/>
+    <aura:attribute name="promoDiscount" type="Decimal" default="0"/>
+    <aura:attribute name="isPromoApplied" type="Boolean" default="false"/>
+    <aura:attribute name="specialTerms" type="String"/>
+    <aura:attribute name="discount" type="Decimal"/>
+    <aura:attribute name="discountReason" type="String"/>
+    <!-- BIRDEYE-90722-Capture Reasons for 12 month agreements -->
+    <aura:attribute name="ReasonYear" type="String"/>
+    <aura:attribute name="payment" type="String"/>
+    <aura:attribute name="invoicTerm" type="String"/>
+    <aura:attribute name="paymentType" type="String"/>
+    <aura:attribute name="invoice" type="String"/>
+    
+    <aura:attribute name="noofinvoices" type="Integer" default="0"/>
+    <aura:attribute name="paidDate" type="String"/>
+    <aura:attribute name="setupFeesCharged" type="String" default=""/>
+    <aura:attribute name="freeMonths" type="String" default="No"/>
+    <aura:attribute name="monthlyInvoice" type="String" default=""/>
+
+    
+    <!-- *************************** Aura Boolean attributes *************************** -->
+    <aura:attribute name="enable" type="Boolean" default="true"/>
+    <aura:attribute name="isProfsPlan" type="Boolean" default="false"/>
+    <aura:attribute name="isManagedPlan" type="Boolean" default="false"/>
+    <aura:attribute name="showSpinner" type="Boolean" default="false"/>
+    <aura:attribute name="isSetupFeeChanged" type="Boolean" default=""/>
+    <aura:attribute name="countryCode" type="String" default="USA"/>
+    <aura:attribute name="currencyListData" type="LIST" default="[]"/>
+    <aura:attribute name="currencyCode" type="String" default="USD"/>
+    
+    <aura:attribute name="appointmentProFeatures" type="List" default="[]"/>
+    <aura:attribute name="showHideMessage" type="Boolean" default="false"/>
+    <aura:attribute name="toastType" type="String" default="error"/>
+    <aura:attribute name="toastmsg" type="String" default=""/>
+    <aura:attribute name="billingfrequencybooleanpilot" type="Boolean" default="true"/>
+    <aura:attribute name="pilotcheck" type="Boolean" default="false"/>
+    
+    
+    <!--BIRD-75140-->
+    <aura:attribute name="setupFeeDiscountReason" type="String"/>
+    
+    <aura:if isTrue="{!v.showHideMessage}">
+        <c:VFToast toastType="{!v.toastType}" toastmsg="{!v.toastmsg}" showToast="true"/>
+    </aura:if>
+    
+    <html>
+        <body>
+            <div class="dataContainer clearfix">
+                
+                <aura:if isTrue="{!v.showSpinner}">
+                    <div class="exampleHolder">
+                        <lightning:spinner variant="brand" alternativeText="Loading" size="large" />
+                    </div>
+                </aura:if>
+                
+                <br></br>
+                <div class="selectCont">                    
+                    <div class="formContainer" style="display: flex;"> 
+                        <div class="inputCont" style="width: 250px;">
+                            <label><strong>Billing Frequency</strong></label>
+                            <div class="selectBox" >
+                                <lightning:select aura:id="bill" name="selectItem" label="" onchange="{!c.onChangeFrequency}" value="{!v.objOpportunity.Billing_Frequency__c}">
+                                   <aura:if isTrue="{! v.billingfrequencybooleanpilot}">
+                                    <option value="Annual">Annual</option>   
+                                    </aura:if>
+                                    <option value="Monthly">Monthly</option>
+                                      <aura:if isTrue="{! v.billingfrequencybooleanpilot}">
+                                    <option value="Quarterly">Quarterly</option>
+                                    </aura:if>
+                                </lightning:select>
+                            </div>
+                        </div>
+                        <div class="inputCont" style="padding-left: 25px;">
+                            <label><strong>Currency</strong></label>
+                            <div class="selectBox" style="width: 250px;">
+                                <lightning:select name="select" aura:id="currency" variant="label-hidden" value="{!v.currencyCode}" onchange="{!c.onChangeUpdateCurrency}">
+                                     <aura:iteration items="{!v.currencyListData}" var="cur">
+                                        <!--aura:if isTrue="{!cur.value=='USD'}">
+                                            <option value="{!cur.value}" selected="{!v.currencyCode==cur.value}">{!cur.label} ({!cur.value})</option>
+                                        </aura:if-->
+                                        <aura:if isTrue="{!v.countryCode==cur.value}">
+                                            <option value="{!cur.value}" selected="{!v.currencyCode==cur.value}">{!cur.label} ({!cur.value})</option>
+                                        </aura:if>
+                                        <aura:if isTrue="{!and(v.countryCode=='CAD',cur.value=='USD')}">
+                                            <option value="{!cur.value}" selected="{!v.currencyCode==cur.value}">{!cur.label} ({!cur.value})</option>
+                                        </aura:if>
+                                    </aura:iteration>
+                                </lightning:select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <br></br>
+                <!-- aura:if isTrue="{!v.listAvailablePlans.length > 0}" -->
+                <div class="selectList">
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                        <thead>
+                            <tr>
+                                <th style="background-color: rgb(0, 112, 210);color: rgb(255, 255, 255);">Select Plan</th>
+                                <th style="background-color: rgb(0, 112, 210);color: rgb(255, 255, 255);">Plans</th>
+                                <!-- <th>PRODUCT FAMILY</th>
+                                <th>BILLING FREQUENCY</th>
+                               -->
+                                <th style="background-color: rgb(0, 112, 210);color: rgb(255, 255, 255);">Included Products</th>
+                            </tr>
+                        </thead>  
+                        <tbody> 
+                            <aura:iteration items="{!v.resellerPlans}" var="prod" indexVar="index">
+                                <tr>
+                                    <td style="width:10%;">
+                                        <div style="padding-left: 1.5rem;">
+                                            <ui:inputRadio text="{!prod.prod2.Id}" name="{!prod.prod2.Name}" change="{!c.onChangeRadio}" value="{!(v.selectProdId == prod.prod2.Id)}"/><br/>
+                                        </div>
+                                    </td>
+                                    
+                                    <td style="width:20%;">
+                                        {!prod.prod2.Name}
+                                    </td>
+                                    <td style="width:50%;">
+                                        {!prod.prod2.Description}
+                                    </td>
+                                </tr>         
+                            </aura:iteration>
+                        </tbody>       
+                    </table>
+                </div>
+                <!-- /aura:if -->                
+                <br></br>
+                <!--- *************************** Displaying AddOns ************************* -->
+                <aura:if isTrue="{!!empty(v.resellerProds)}">
+                    <c:ResellerOptionalProducts countryCode="{!v.countryCode}" resellerProds="{!v.resellerProds}" defaultLoad="{!v.defaultLoad}"
+                                                appointmentProFeatures = "{!v.appointmentProFeatures}" objOpportunity ="{!v.objOpportunity}"/>
+                </aura:if>
+                <div class="slds-docked-form-footer">
+                    <lightning:button label="Cancel" variant="brand" onclick="{!c.goBackToOpp}" />
+                    <lightning:button label="Next" variant="brand" onclick="{!c.goToNext}" />
+                </div>
+            </div>
+        </body>
+    </html>
+</aura:component>

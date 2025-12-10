@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <description>BIRD-145997</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>DiscountSchedule</name>
+        <dataType>String</dataType>
+        <expression>IF(
+NOT(ISPICKVAL({!$Record.SBQQ__Quote__r.SBQQ__Opportunity2__r.Opportunity_Sales_Segment__c},&apos;Channel&apos;)),
+{!$Record.SBQQ__Product__r.Direct_DiscountSchedule__c},
+IF(
+AND(
+ISPICKVAL({!$Record.SBQQ__Quote__r.SBQQ__Opportunity2__r.Opportunity_Sales_Segment__c},&apos;Channel&apos;),
+{!$Record.Minimum_monthly_spend__c}!=null
+),
+{!$Record.SBQQ__Product__r.Agnostic_DiscountSchedule__c},
+{!$Record.SBQQ__Product__r.Channel_DiscountSchedule__c}
+)
+)</expression>
+    </formulas>
+    <interviewLabel>Quote Line - Update Quote Line List Price for Migrated Amendments {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Quote Line - Update Quote Line List Price for Migrated Amendments</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_List_Price</name>
+        <label>Get List Price</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Update_Quote_Line</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.SBQQ__PricebookEntryId__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>PricebookEntry</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_Quote_Line</name>
+        <label>Update Quote Line</label>
+        <locationX>176</locationX>
+        <locationY>395</locationY>
+        <inputAssignments>
+            <field>SBQQ__DiscountScheduleType__c</field>
+            <value>
+                <elementReference>$Record.SBQQ__Product__r.Direct_DiscountSchedule__r.SBQQ__Type__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SBQQ__DiscountSchedule__c</field>
+            <value>
+                <elementReference>DiscountSchedule</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SBQQ__ListPrice__c</field>
+            <value>
+                <elementReference>Get_List_Price.UnitPrice</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_List_Price</targetReference>
+        </connector>
+        <filterFormula>AND(
+OR(
+{!$Record.SBQQ__Quote__r.SBQQ__MasterContract__r.Migrated_Contract__c},
+{!$Record.SBQQ__DiscountSchedule__c}=null
+),
+{!$Record.SBQQ__Quote__r.Downsell__c},
+ISPICKVAL({!$Record.SBQQ__Quote__r.SBQQ__Type__c},&apos;Amendment&apos;),
+{!$Record.SBQQ__Existing__c}==false
+)</filterFormula>
+        <object>SBQQ__QuoteLine__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

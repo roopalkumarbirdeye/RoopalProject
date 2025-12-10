@@ -1,0 +1,305 @@
+<apex:component access="global" controller="ReportvfTemController">
+<apex:attribute name="rid" description="id" type="string" assignTo="{!reportids}"/>
+<p style='font-weight: bold;'>Total</p>
+<table border="1" cellpadding="2" cellspacing="2" style="border-collapse: collapse;table-layout:auto;text-align:left;" width="525px;">
+<tr>
+<apex:repeat value="{!tbr.reportfields}" var="fld">
+<th style="text-align:left;{!IF(fld.fieldLabel=='Grand Total','background-color:#818290;color:white;','background-color:#dbf2f9;')}">{!fld.fieldlabel}</th>
+</apex:repeat>
+</tr>
+<apex:variable var="rCount" value="{!0}"/>
+<apex:repeat value="{!tbr.fieldDataList}" var="fld">
+<tr>
+<apex:repeat value="{!fld}" var="fld1">
+<apex:repeat value="{!fld1}" var="fld2">
+<td style="{!IF(ISNUMBER(fld2.fieldlabel),'text-align:center;',IF((fld2.fieldlabel=='Grand Total'),'font-weight:bold;background-color:#818290;color:white;',''))}" >
+<apex:outputText value="{!IF(fld2.fieldLabel=='','-',fld2.fieldLabel)}"></apex:outputText>
+</td>
+
+</apex:repeat>
+</apex:repeat>
+<apex:variable var="rCount" value="{!rCount+1}"/>
+</tr>
+</apex:repeat>
+</table>
+
+<p style='font-weight: bold;'>Total Critical</p>
+
+<table border="1" cellpadding="2" cellspacing="2" style="border-collapse: collapse;table-layout:auto;text-align:left;" width="525px;">
+<tr>
+<apex:repeat value="{!tbr1.reportfields}" var="fld">
+<th style="text-align:left;{!IF(fld.fieldLabel=='Grand Total','background-color:#818290;color:white;','background-color:#dbf2f9;')}">{!fld.fieldlabel}</th>
+</apex:repeat>
+</tr>
+<apex:variable var="rCount" value="{!0}"/>
+<apex:repeat value="{!tbr1.fieldDataList}" var="fld">
+<tr>
+<apex:repeat value="{!fld}" var="fld1">
+<apex:repeat value="{!fld1}" var="fld2">
+<td style="{!IF(ISNUMBER(fld2.fieldlabel),'text-align:center;',IF((fld2.fieldlabel=='Grand Total'),'font-weight:bold;background-color:#818290;color:white;',''))}" >
+<apex:outputText value="{!IF(fld2.fieldLabel=='','-',fld2.fieldLabel)}"></apex:outputText>
+</td>
+
+</apex:repeat>
+</apex:repeat>
+<apex:variable var="rCount" value="{!rCount+1}"/>
+</tr>
+</apex:repeat>
+</table>
+
+<p style='font-weight: bold;'>Total High</p>
+
+<table border="1" cellpadding="2" cellspacing="2" style="border-collapse: collapse;table-layout:auto;text-align:left;" width="525px;">
+<tr>
+<apex:repeat value="{!tbr2.reportfields}" var="fld">
+<th style="text-align:left;{!IF(fld.fieldLabel=='Grand Total','background-color:#818290;color:white;','background-color:#dbf2f9;')}">{!fld.fieldlabel}</th>
+</apex:repeat>
+</tr>
+<apex:variable var="rCount" value="{!0}"/>
+<apex:repeat value="{!tbr2.fieldDataList}" var="fld">
+<tr>
+<apex:repeat value="{!fld}" var="fld1">
+<apex:repeat value="{!fld1}" var="fld2">
+<td style="{!IF(ISNUMBER(fld2.fieldlabel),'text-align:center;',IF((fld2.fieldlabel=='Grand Total'),'font-weight:bold;background-color:#818290;color:white;',''))}" >
+<apex:outputText value="{!IF(fld2.fieldLabel=='','-',fld2.fieldLabel)}"></apex:outputText>
+</td>
+
+</apex:repeat>
+</apex:repeat>
+<apex:variable var="rCount" value="{!rCount+1}"/>
+</tr>
+</apex:repeat>
+</table>
+
+<p style='font-weight: bold;'>Total Medium</p>
+
+<table border="1" cellpadding="2" cellspacing="2" style="border-collapse: collapse;table-layout:auto;text-align:left;" width="525px;">
+<tr>
+<apex:repeat value="{!tbr3.reportfields}" var="fld">
+<th style="text-align:left;{!IF(fld.fieldLabel=='Grand Total','background-color:#818290;color:white;','background-color:#dbf2f9;')}">{!fld.fieldlabel}</th>
+</apex:repeat>
+</tr>
+<apex:variable var="rCount" value="{!0}"/>
+<apex:repeat value="{!tbr3.fieldDataList}" var="fld">
+<tr>
+<apex:repeat value="{!fld}" var="fld1">
+<apex:repeat value="{!fld1}" var="fld2">
+<td style="{!IF(ISNUMBER(fld2.fieldlabel),'text-align:center;',IF((fld2.fieldlabel=='Grand Total'),'font-weight:bold;background-color:#818290;color:white;',''))}" >
+<apex:outputText value="{!IF(fld2.fieldLabel=='','-',fld2.fieldLabel)}"></apex:outputText>
+</td>
+
+</apex:repeat>
+</apex:repeat>
+<apex:variable var="rCount" value="{!rCount+1}"/>
+</tr>
+</apex:repeat>
+</table>
+
+
+
+<p style='font-weight: bold;'>Without ETAs</p>
+
+<table border="1" cellpadding="2" cellspacing="2" style="border-collapse: collapse;table-layout:auto;text-align:left;" width="525px;">
+
+<tr>
+<apex:repeat value="{!tbr8.reportfields}" var="fld">
+<apex:outputText rendered="{!IF(fld.fieldlabel=='Case ID',false,true)}">
+<th style="text-align:left;background-color:#dbf2f9;">{!fld.fieldlabel}</th>
+</apex:outputText>
+</apex:repeat>
+</tr>
+<apex:repeat value="{!tbr8.fieldDataList}" var="fld">
+<tr>
+<apex:variable var="i" value="{!0}"/>
+<apex:repeat value="{!fld}" var="fld1">
+<apex:repeat value="{!fld1}" var="fld2">
+
+<apex:outputText rendered="{!IF((i==0||i==1),false,true)}"><td style="{!IF(ISNUMBER(fld2.fieldlabel),'text-align:center;','')}">{!fld2.fieldlabel}</td></apex:outputText>
+<apex:outputText rendered="{!IF(i==0,true,false)}">
+<td >
+<apex:outputLink id="link" rendered="{!IF(i==0,true,false)}" value="{!LEFT($Api.Partner_Server_URL_260, FIND( '/services', $Api.Partner_Server_URL_260))}{!fld[i+1].fieldlabel}">{!fld2.fieldlabel}</apex:outputLink>
+</td>
+</apex:outputText>
+<apex:variable var="i" value="{!i+1}"/>
+</apex:repeat>
+</apex:repeat>
+</tr>
+</apex:repeat>
+<tr>
+<th colspan="{!tbr8.reportfields.size}" style="background-color:#818290;color:white;">
+GrandTotal ({!tbr8.grandtotal})
+</th>
+</tr>
+</table>
+
+
+
+<p style='font-weight: bold;'>Missed ETAs</p>
+
+<table border="1" cellpadding="2" cellspacing="2" style="border-collapse: collapse;table-layout:auto;text-align:left;" width="525px;">
+
+<tr>
+<apex:repeat value="{!tbr9.reportfields}" var="fld">
+<apex:outputText rendered="{!IF(fld.fieldlabel=='Case ID',false,true)}">
+<th style="text-align:left;background-color:#dbf2f9;">{!fld.fieldlabel}</th>
+</apex:outputText>
+</apex:repeat>
+</tr>
+<apex:repeat value="{!tbr9.fieldDataList}" var="fld">
+<tr>
+<apex:variable var="i" value="{!0}"/>
+<apex:repeat value="{!fld}" var="fld1">
+<apex:repeat value="{!fld1}" var="fld2">
+
+<apex:outputText rendered="{!IF((i==0||i==1),false,true)}"><td style="{!IF(ISNUMBER(fld2.fieldlabel),'text-align:center;','')}">{!fld2.fieldlabel}</td></apex:outputText>
+<apex:outputText rendered="{!IF(i==0,true,false)}">
+<td >
+<apex:outputLink id="link" rendered="{!IF(i==0,true,false)}" value="{!LEFT($Api.Partner_Server_URL_260, FIND( '/services', $Api.Partner_Server_URL_260))}{!fld[i+1].fieldlabel}">{!fld2.fieldlabel}</apex:outputLink>
+</td>
+</apex:outputText>
+<apex:variable var="i" value="{!i+1}"/>
+</apex:repeat>
+</apex:repeat>
+</tr>
+</apex:repeat>
+<tr>
+<th colspan="{!tbr9.reportfields.size}" style="background-color:#818290;color:white;">
+GrandTotal ({!tbr9.grandtotal})
+</th>
+</tr>
+</table>
+
+<!--
+<p style='font-weight: bold;'>Total Low</p>
+
+<table border="1" cellpadding="2" cellspacing="2" style="border-collapse: collapse;table-layout:auto;text-align:left;" width="525px;">
+<tr>
+<apex:repeat value="{!tbr4.reportfields}" var="fld">
+<th style="text-align:left;{!IF(fld.fieldLabel=='Grand Total','background-color:#818290;color:white;','background-color:#dbf2f9;')}">{!fld.fieldlabel}</th>
+</apex:repeat>
+</tr>
+<apex:variable var="rCount" value="{!0}"/>
+<apex:repeat value="{!tbr4.fieldDataList}" var="fld">
+<tr>
+<apex:repeat value="{!fld}" var="fld1">
+<apex:repeat value="{!fld1}" var="fld2">
+<td style="{!IF(ISNUMBER(fld2.fieldlabel),'text-align:center;',IF((fld2.fieldlabel=='Grand Total'),'font-weight:bold;background-color:#818290;color:white;',''))}" >
+<apex:outputText value="{!IF(fld2.fieldLabel=='','-',fld2.fieldLabel)}"></apex:outputText>
+</td>
+
+</apex:repeat>
+</apex:repeat>
+<apex:variable var="rCount" value="{!rCount+1}"/>
+</tr>
+</apex:repeat>
+</table>
+-->
+<p style='font-weight: bold;'>Total Critical ETAs</p>
+
+
+<table border="1" cellpadding="2" cellspacing="2" style="border-collapse: collapse;table-layout:auto;text-align:left;" width="525px;">
+
+<tr>
+<apex:repeat value="{!tbr5.reportfields}" var="fld">
+<apex:outputText rendered="{!IF(fld.fieldlabel=='Case ID',false,true)}">
+<th style="text-align:left;background-color:#dbf2f9;">{!fld.fieldlabel}</th>
+</apex:outputText>
+</apex:repeat>
+</tr>
+<apex:repeat value="{!tbr5.fieldDataList}" var="fld">
+<tr>
+<apex:variable var="i" value="{!0}"/>
+<apex:repeat value="{!fld}" var="fld1">
+<apex:repeat value="{!fld1}" var="fld2">
+
+<apex:outputText rendered="{!IF((i==0||i==1),false,true)}"><td style="{!IF(ISNUMBER(fld2.fieldlabel),'text-align:center;','')}">{!fld2.fieldlabel}</td></apex:outputText>
+<apex:outputText rendered="{!IF(i==0,true,false)}">
+<td >
+<apex:outputLink id="link" rendered="{!IF(i==0,true,false)}" value="{!LEFT($Api.Partner_Server_URL_260, FIND( '/services', $Api.Partner_Server_URL_260))}{!fld[i+1].fieldlabel}">{!fld2.fieldlabel}</apex:outputLink>
+</td>
+</apex:outputText>
+<apex:variable var="i" value="{!i+1}"/>
+</apex:repeat>
+</apex:repeat>
+</tr>
+</apex:repeat>
+<tr>
+<th colspan="{!tbr5.reportfields.size}" style="background-color:#818290;color:white;">
+GrandTotal ({!tbr5.grandtotal})
+</th>
+</tr>
+</table>
+
+
+<p style='font-weight: bold;'>Total High Bugs (ETAs)</p>
+
+<table border="1" cellpadding="2" cellspacing="2" style="border-collapse: collapse;table-layout:auto;text-align:left;" width="525px;">
+
+<tr>
+<apex:repeat value="{!tbr6.reportfields}" var="fld">
+<apex:outputText rendered="{!IF(fld.fieldlabel=='Case ID',false,true)}">
+<th style="text-align:left;background-color:#dbf2f9;">{!fld.fieldlabel}</th>
+</apex:outputText>
+</apex:repeat>
+</tr>
+<apex:repeat value="{!tbr6.fieldDataList}" var="fld">
+<tr>
+<apex:variable var="i" value="{!0}"/>
+<apex:repeat value="{!fld}" var="fld1">
+<apex:repeat value="{!fld1}" var="fld2">
+
+<apex:outputText rendered="{!IF((i==0||i==1),false,true)}"><td style="{!IF(ISNUMBER(fld2.fieldlabel),'text-align:center;','')}">{!fld2.fieldlabel}</td></apex:outputText>
+<apex:outputText rendered="{!IF(i==0,true,false)}">
+<td >
+<apex:outputLink id="link" rendered="{!IF(i==0,true,false)}" value="{!LEFT($Api.Partner_Server_URL_260, FIND( '/services', $Api.Partner_Server_URL_260))}{!fld[i+1].fieldlabel}">{!fld2.fieldlabel}</apex:outputLink>
+</td>
+</apex:outputText>
+<apex:variable var="i" value="{!i+1}"/>
+</apex:repeat>
+</apex:repeat>
+</tr>
+</apex:repeat>
+<tr>
+<th colspan="{!tbr6.reportfields.size}" style="background-color:#818290;color:white;">
+GrandTotal ({!tbr6.grandtotal})
+</th>
+</tr>
+</table>
+
+
+<p style='font-weight: bold;'>Total High Feature Request (ETAs)</p>
+
+<table border="1" cellpadding="2" cellspacing="2" style="border-collapse: collapse;table-layout:auto;text-align:left;" width="525px;">
+
+<tr>
+<apex:repeat value="{!tbr7.reportfields}" var="fld">
+<apex:outputText rendered="{!IF(fld.fieldlabel=='Case ID',false,true)}">
+<th style="text-align:left;background-color:#dbf2f9;">{!fld.fieldlabel}</th>
+</apex:outputText>
+</apex:repeat>
+</tr>
+<apex:repeat value="{!tbr7.fieldDataList}" var="fld">
+<tr>
+<apex:variable var="i" value="{!0}"/>
+<apex:repeat value="{!fld}" var="fld1">
+<apex:repeat value="{!fld1}" var="fld2">
+
+<apex:outputText rendered="{!IF((i==0||i==1),false,true)}"><td style="{!IF(ISNUMBER(fld2.fieldlabel),'text-align:center;','')}">{!fld2.fieldlabel}</td></apex:outputText>
+<apex:outputText rendered="{!IF(i==0,true,false)}">
+<td >
+<apex:outputLink id="link" rendered="{!IF(i==0,true,false)}" value="{!LEFT($Api.Partner_Server_URL_260, FIND( '/services', $Api.Partner_Server_URL_260))}{!fld[i+1].fieldlabel}">{!fld2.fieldlabel}</apex:outputLink>
+</td>
+</apex:outputText>
+<apex:variable var="i" value="{!i+1}"/>
+</apex:repeat>
+</apex:repeat>
+</tr>
+</apex:repeat>
+<tr>
+<th colspan="{!tbr7.reportfields.size}" style="background-color:#818290;color:white;">
+GrandTotal ({!tbr7.grandtotal})
+</th>
+</tr>
+</table>
+
+</apex:component>

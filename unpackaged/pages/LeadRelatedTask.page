@@ -1,0 +1,5 @@
+<apex:page standardController="Lead"  sidebar="false" showHeader="false" lightningStylesheets="true">     
+
+ <c:customTaskList recId="{!Lead.Id}" />
+
+</apex:page>

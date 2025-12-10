@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Retention_Score_Webhook_Call</name>
+        <label>Retention Score Webhook Call</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <actionName>Lead.Retention_Score_Lead_Webhook</actionName>
+        <actionType>outboundMessage</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <nameSegment>Lead.Retention_Score_Lead_Webhook</nameSegment>
+    </actionCalls>
+    <apiVersion>58.0</apiVersion>
+    <environments>Default</environments>
+    <interviewLabel>Retention Score Webhook Call Flow {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Retention Score Webhook Call Flow</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Retention_Score_Webhook_Call</targetReference>
+        </connector>
+        <filterFormula> AND(
+ISPICKVAL({!$Record.Segment__c}, &apos;Small Business&apos;),
+OR(ISNEW(),
+ ISCHANGED({!$Record.Segment__c}),
+ ISCHANGED({!$Record.Industry__c}),
+ ISCHANGED({!$Record.Google_URL__c}),
+ ISCHANGED({!$Record.Google_Review_Count__c}),
+ ISCHANGED({!$Record.CRM_Detail__c})
+ )
+)</filterFormula>
+        <object>Lead</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Obsolete</status>
+</Flow>

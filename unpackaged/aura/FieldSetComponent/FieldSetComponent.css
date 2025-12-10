@@ -1,0 +1,163 @@
+.THIS {
+    
+    background:white; 
+    
+}
+.THIS.toggle {
+    display: none;
+}
+.THIS .runtime_sales_pathassistantPathAssistant {
+    width: 82%;
+    float: left;
+}
+.THIS .runtime_sales_pathassistantPathAssistant .slds-card {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+.THIS .exampleHolder{
+    position: relative;
+    display: inline-block;
+ }
+.THIS .c-container-button-first .slds-button {
+    line-height: 1;
+    vertical-align: middle;
+    color: rgb(112, 110, 107);
+    border: 1px solid rgb(221, 219, 218);
+    transition: border .15s linear;
+    border-color: rgb(221, 219, 218);
+    padding: 5px;
+    margin: 12px;
+}
+.THIS .dealPoints{background:#fff; border-radius: .25rem; box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.1);}
+.THIS .dealPoints .slds-grid{display:block; overflow:hidden;}
+.THIS .dealPoints .slds-grid .uiInput--default{width:48%; margin-right:1.5%; float:left; display:inline-block;}
+.THIS.c-container {
+    border: 1px solid #d8dde6;
+    margin: 10px 0 20px 0;
+}
+.THIS .header-column {
+    padding: 0 2rem;
+}
+.THIS .field-title {
+    font-size: .75rem;
+    line-height: 1.25;
+    color: #54698d;
+    margin-bottom: .25rem;
+}
+.THIS .labelContainer {
+    width: calc(100% - 30px);
+    padding: 0 15px 5px;
+}
+.THIS .labelContainer span {
+    display: block;
+}
+.THIS .labelContainer button {
+    float: right;
+    margin: 0;
+    opacity: 0.5;
+}
+.THIS .labelContainer i {
+    display: block;
+    min-height: 20px;
+    border-bottom: 1px solid #ccc;
+    overflow: auto;
+    font-style: normal;
+}
+.THIS .labelContainer:hover button{
+    opacity: 1;
+}
+
+.THIS .inputContainer {
+    width: 100%;
+    paddin-bottom: 10px;
+}
+
+.THIS .inputContainer div{
+    width: 100%;
+    position: relative;
+}
+
+.THIS .inputContainer > div{
+    padding: 0 15px;
+}
+
+.THIS .inputContainer .labelName{
+    margin: 6px 10px 5px 0;
+    float:left;
+    min-width: 27%;
+}
+
+.THIS .inputContainer lightning-combobox {
+    display: block;
+    position: relative;
+    margin-top: 8px;
+}
+
+.THIS .inputContainer lightning-combobox div{
+    position: static;
+}
+.THIS .inputContainer lightning-combobox .slds-listbox {
+    position: absolute;
+    z-index: 9000;
+    left: -1px;
+    right: auto;
+    top: 40px;
+}
+.THIS .inputContainer label {
+    position: absolute;
+    right: 0;
+    top: 5px;
+}
+.THIS .btnContainer {
+    text-align: center;
+    padding-top: 15px;
+}
+.THIS .modal_header {
+    border-top : solid 3px grey;
+    border-left : solid 3px grey;
+    border-right : solid 3px grey;
+}
+.THIS .modal_body {
+    border-bottom : solid 3px grey;
+    border-left : solid 3px grey;
+    border-right : solid 3px grey;
+}
+
+
+.THIS .svpoverlay {
+ position:fixed;
+ z-index:9999;
+ background-color:rgba(0,0,0,0.5);
+ text-align:center;
+ width:100%;
+ height:100%;
+ top:0px;
+ left:0px;
+}
+
+.THIS .svpdialog {
+ height:500px;
+}
+
+.THIS .svpdialog-container {
+  posiiton: relative;
+  width:50%;
+  overflow-y: scroll;
+  height: 200px;  
+  margin:0;
+  position:absolute;
+  top:50%;
+  left:50%;
+  -ms-transform:translate(-50%, -50%);
+  transform:translate(-50%, -50%);
+  background:#fff;
+}
+
+.THIS .Approved{
+    background: green;
+}
+
+.THIS .Rejected{
+    background: red;
+}

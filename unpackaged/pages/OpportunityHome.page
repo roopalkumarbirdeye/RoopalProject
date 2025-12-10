@@ -1,0 +1,4 @@
+<apex:page showHeader="true" tabstyle="Opportunity" lightningStylesheets="true">
+<apex:sectionheader title="Opportunities" subtitle="Home"></apex:sectionheader>
+    <apex:ListViews type="Opportunity" />
+</apex:page>

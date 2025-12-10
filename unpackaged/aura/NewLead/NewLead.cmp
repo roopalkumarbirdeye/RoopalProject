@@ -1,0 +1,617 @@
+<!-- NewLead --> 
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickAction,lightning:actionOverride" access="global" controller="NewLeadCompController" >
+    
+    
+    <aura:handler name="init" value="{!this}" action="{!c.onInit}"/>
+    <aura:attribute name="options" type="List" />
+    <!--<aura:attribute name="options" type="List" default="[
+    {'label': 'Inbound Call', 'value': 'Inbound Call'},
+    {'label': 'Live Chat', 'value': 'Live Chat'},
+    {'label': 'Web Lead', 'value': 'Web Lead'}                                                    
+    ]"/>-->
+    <aura:attribute name="value" type="String"/>
+    <aura:attribute name="showDetails" type="Boolean" default="false"/>
+    <aura:attribute name="channels" type="List"/>
+    <aura:attribute name="leadfields" type="String[]" />
+    <aura:attribute name="activeSections" type="List" default="['Channel','LeadDetails','SectionRefer']" />
+    
+    <aura:attribute name="activeSectionsOld" type="List" default="['Channel','LeadDetails']" />
+    <aura:attribute name="activeSectionsNew" type="List" default="['Channel','SectionRefer','SectionCussRefer']" />
+    
+    <aura:attribute name="activeSectionsInboundAndChat" type="List" default="['Channel','SectionRefer','SectionCussRefer']" />
+    <aura:attribute name="activeSectionsWebCussReff" type="List" default="['Channel','SectionRefer','SectionCussRefer']" />
+    <aura:attribute name="activeSectionsWebPaidFieldMar" type="List" default="['Channel','LeadDetailsWebLead']" />
+    
+    <aura:attribute name="channelValue" type="String"/>
+    <aura:attribute name="showSpinner" type="Boolean" default="false"/>
+    <aura:attribute name="correctUser" type="Boolean" default="true"/>  
+    
+    <aura:attribute name="reloadForm" type="boolean" default="true" />
+    
+    <aura:attribute name="bName" type="String" />
+    <aura:attribute name="bContName" type="String" />
+    <aura:attribute name="bEmail" type="String" />
+    
+    <aura:attribute name="refBName" type="String" />
+    <aura:attribute name="refFName" type="String" />
+    <aura:attribute name="refPNum"  type="Integer" />
+    <aura:attribute name="refInd"   type="String" />
+    <aura:attribute name="refLoc"   type="Integer" default="" />
+    <aura:attribute name="refLName" type="String" />
+    <aura:attribute name="refEmail" type="String" />   
+    
+    <aura:attribute name="countryValue" type="String"/>
+    
+    <!--<aura:handler name="cmpEvent" event="c:contactDetailEvent" action="{!c.handleEvent}"/>-->
+    
+    <aura:if isTrue="{!v.showSpinner}">
+        <div class="demo-only" style="height:6rem;position:relative">
+            <div class="slds-spinner_container">
+                <div role="status" class="slds-spinner slds-spinner_medium slds-spinner_brand">
+                    <span class="slds-assistive-text">Loading</span>
+                    <div class="slds-spinner__dot-a"></div>
+                    <div class="slds-spinner__dot-b"></div>
+                </div>
+            </div>
+        </div>
+    <aura:set attribute="else">
+    <aura:if isTrue="{!v.correctUser}" >
+    <div class="slds-p-bottom_xx-large cardLook">
+        
+        <lightning:card footer="" >
+            <lightning:accordion aura:id="accordion" allowMultipleSectionsOpen="true" activeSectionName="Lead Source" class="background" >
+                <lightning:accordionSection name="Lead Source" label="Lead Source" class= "underlineRemove">
+                    <div class="slds-grid slds-gutters">
+                        <div class="slds-col slds-size_1-of-5 slds-text-align_right slds-m-top_x-small" >
+                            Lead Source
+                        </div>
+                        <div class="radio slds-col slds-size_1-of-3">
+                            <lightning:radioGroup name="Lead Source" 
+                                                  label="Lead Source"
+                                                  variant="label-hidden"
+                                                  options="{! v.options }"
+                                                  value="{! v.value }"
+                                                  onchange="{!c.handleRadioChange}"
+                                                  type="radio"
+                                                  />
+                        </div>
+                      <!--  <div class="slds-col slds-size_3-of-5">
+                        </div> -->
+                    </div>
+                </lightning:accordionSection>
+            </lightning:accordion>
+            <!--<div class="slds-align_absolute-center" style="height:5rem">
+                <lightning:button label="Submit" onclick="{!c.doSave}"/>
+                <lightning:button label="Cancel"/>
+            </div>-->
+            <aura:if isTrue="{!v.showDetails}">                
+                <lightning:accordion aura:id="accordionDetails" allowMultipleSectionsOpen="true" activeSectionName="{!v.activeSections}">
+                    <lightning:accordionSection name="Channel" label="Channel" class= "underlineRemove">
+                        <div class="slds-grid slds-gutters slds-m-bottom_x-small slds-m-top_x-small">
+                            <div class="slds-col slds-size_1-of-12">
+                                
+                            </div>
+                            <div class="slds-col slds-size_5-of-12">
+                               <!-- <div class="slds-grid">-->
+                                 <!--   <div class="slds-col">
+                                    </div> -->
+                                     <!-- <div class="slds-colasdas"> -->
+                                
+                                <div class="slds-grid">
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="leadDetail" style="font-size: 90%;padding-right:10px">Channel</label>
+                                            </div>
+                                            <div style="padding-left: 0;margin-top:2px" class="slds-col slds-m-top_x-small slds-m-bottom_xx-small slds-size_4-of-6 ">
+                                             <!--   <lightning:inputField aura:id="leadDetail" fieldName="FirstName" required= "true" variant="label-hidden"/>-->
+                                                <lightning:select aura:id="selectChannel" value="{!v.channelValue}" name="selectChannel" label="Channel" required="true" class="slds-form_inline setAbbrStyle channelCompNew" onchange="{!c.getChannel}" variant="label-hidden">
+                                                    <aura:iteration items="{!v.channels}" var="opt">
+                                                        <option value="{!opt.value}">{!opt.label}</option>
+                                                    </aura:iteration>
+                                            	</lightning:select>
+                                            </div>
+                                        </div>
+                                
+                          <!--      <lightning:select aura:id="selectChannel" name="selectChannel" label="Channel" required="true" class="slds-form_inline givePadding channelComp" onchange="{!c.getChannel}" variant="label-inline">
+                                    <aura:iteration items="{!v.channels}" var="opt">
+                                        <option value="{!opt.value}">{!opt.label}</option>
+                                    </aura:iteration>
+                                </lightning:select> -->
+                                
+                                    
+                                    <!-- </div> -->
+                                <!--</div> -->
+                            </div>
+                         <!--   <div class="slds-col slds-size_3-of-5">
+                            </div>-->
+                        </div>
+                    </lightning:accordionSection>
+                    <aura:if isTrue="{!and(v.value != 'Web Lead', v.channelValue == 'Customer Referrals') }">
+                    <!-- Referrer Information -->
+                    <lightning:accordionSection name="SectionCussRefer" label="Referrer Information" class= "underlineRemove">
+                        	<lightning:messages />
+                                <div class="slds-grid slds-gutters">
+                                    <div class="slds-col slds-size_1-of-12">
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <div class="slds-grid">
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="ReferralBusiness" style="font-size: 90%;">Business Contact Name<span style="color:red;"> *</span></label>
+                                            </div>
+                                            <div style="padding-left: 2px;" class="slds-col slds-m-top_x-small slds-size_4-of-6">
+                                                <lightning:input aura:id="bContNameBE" variant="label-hidden" required= "true"  />
+                                            </div>
+                                        </div>
+                                        <div class="slds-grid">
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="referralEmail" style="font-size: 90%;">Business Email<span style="color:red;"> *</span></label>
+                                            </div>
+                                            <div style="padding-left: 2px;" class="slds-col slds-m-top_x-small slds-size_4-of-6">
+                                                <lightning:input aura:id="bEmailBE" variant="label-hidden" fieldName="Email" required= "true" />
+                                            </div>
+                                        </div>
+                                                                               
+                                    </div>
+                                                                 
+                                    <div class="slds-col slds-size_5-of-12">                                        
+                                        <div class="slds-grid">
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="firstName" style="font-size: 90%;">Business Name<span style="color:red;"> *</span></label>
+                                            </div>
+                                            <div style="padding-left: 2px;" class="slds-col slds-m-top_x-small slds-size_4-of-6">
+                                                <lightning:input aura:id="bNameBE" variant="label-hidden"  required= "true" />
+                                            </div>
+                                        </div>
+                                        
+                                        
+                                    </div>
+                                    <!--<div class="slds-col slds-size_1-of-7">
+                                    </div>-->
+                                </div>
+                        </lightning:accordionSection>
+                    <!-- Referrer Information -->
+                    </aura:if>
+                    <aura:if isTrue="{!v.value != 'Web Lead'}">  <!-- {!and(v.channelValue == 'Paid Field Marketing', v.value != 'Web Lead')} -->                      
+                        <lightning:accordionSection name="LeadDetails" label="Lead Details" class= "underlineRemove">
+                            <aura:if isTrue="{!v.reloadForm}"> 
+                            	<lightning:recordEditForm objectApiName="Lead">
+                                <lightning:messages />
+                                <div class="slds-grid slds-gutters">
+                                    <div class="slds-col slds-size_1-of-12">
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <div class="slds-grid">
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="leadDetail" style="font-size: 90%;">First Name<span style="color:red;" class= "spanClass"> *</span> </label>
+                                            </div>
+                                            <div style="padding-left: 2px;" class="slds-col slds-m-top_x-small slds-m-bottom_xx-small slds-size_4-of-6 ">
+                                                <lightning:inputField aura:id="leadDetail" fieldName="FirstName" required= "true" variant="label-hidden"/>
+                                            </div>
+                                        </div>
+                                        <div class="slds-grid">
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="leadDetail" style="font-size: 90%;">Company<span style="color:red;"> *</span></label>
+                                            </div>
+                                            <div style="padding-left: 2px;" class="slds-col slds-m-top_x-small slds-m-bottom_xx-small slds-size_4-of-6 ">
+                                                <lightning:inputField aura:id="leadDetail" fieldName="Company" required= "true" variant="label-hidden"/>
+                                            </div>
+                                        </div>
+                                        <div class="slds-grid">
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="leadDetail" style="font-size: 90%;">Phone<span style="color:red;"> *</span></label>
+                                            </div>
+                                            <div style="padding-left: 2px;" class="slds-col slds-m-top_x-small slds-m-bottom_xx-small slds-size_4-of-6 ">
+                                                <lightning:inputField aura:id="leadDetail" fieldName="Phone" required= "true" variant="label-hidden"/>
+                                            </div>
+                                        </div>
+                                        <div class="slds-grid">
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="leadDetail" style="font-size: 90%;">Business Locations<span style="color:red;"> *</span></label>
+                                            </div>
+                                            <div style="padding-left: 2px;" class="slds-col slds-m-top_x-small slds-m-bottom_xx-small slds-size_4-of-6 ">
+                                                <lightning:inputField aura:id="leadDetail" fieldName="Business_Location__c" required= "true" variant="label-hidden" value=""/>
+                                            </div>
+                                        </div>
+                                        <div class="slds-grid">
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="leadDetail" style="font-size: 90%;padding-right:10px">Country</label>
+                                            </div>
+                                            <div style="padding-left: 0;margin-top:2px" class="slds-col slds-m-top_x-small slds-m-bottom_xx-small slds-size_4-of-6 ">
+                                                <lightning:select aura:id="selectCountry" label="Country" required="true" class="slds-form_inline setAbbrStyle channelCompNew" onchange="{!c.getCountry}" variant="label-hidden">
+                                                    <option value="--None--">--None--</option>
+                                                    <option value="United States">United States</option>
+                                                    <option value="Canada">Canada</option>
+                                                    <option value="Australia">Australia</option>
+                                                    <option value="United Kingdom">United Kingdom</option>
+                                                    <option value="New Zealand">New Zealand</option>
+                                                </lightning:select>
+                                            </div>
+                                        </div>
+                                        
+                                        
+                                        <!--<lightning:inputField aura:id="leadDetail" fieldName="FirstName" required= "true" variant="label-inline"/>
+                                        <lightning:inputField aura:id="leadDetail" fieldName="Company" required= "true" variant="label-inline"/>
+                                        <lightning:inputField aura:id="leadDetail" fieldName="Phone" required= "true" variant="label-inline"/>
+                                        <lightning:inputField aura:id="leadDetail" fieldName="Business_Location__c" required= "true" variant="label-inline" value=""/>-->
+                                        <aura:if isTrue="{!v.value == 'Web Lead'}">
+                                            <div class="slds-grid campaignTermContainer">
+                                                <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                    <label for="leadDetail" style="font-size: 90%;margin-right: 20px;">Campaign Term<span style="color:red;"> *</span></label>
+                                                </div>
+                                                <div style="padding-left: 2px;" class="slds-col slds-m-top_x-small slds-m-bottom_xx-small slds-size_4-of-6 ">
+                                                    <lightning:inputField aura:id="leadDetail" fieldName="Lead_Campaign_KW__c" required= "true" variant="label-hidden"/>
+                                                </div>
+                                            </div>
+                                            <!--<lightning:inputField aura:id="leadDetail" fieldName="Lead_Campaign_KW__c" required= "true" variant="label-inline"/>-->
+                                        </aura:if>
+                                    </div>
+                              <!--      <div class="slds-col slds-size_1-of-6">
+                                    </div> -->
+                               <!--     <div class="slds-col slds-size_1-of-12">
+                                    </div>-->
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <!--<lightning:inputField aura:id="leadDetail" fieldName="LastName" required= "true" variant="label-inline"/>
+                                        <lightning:inputField aura:id="leadDetail" fieldName="Email" required= "true" variant="label-inline"/>-->
+                                        
+                                    <!--    <div class="slds-col slds-size_2-of-6">
+                                            <label for="leadDetail">your custom label</label>
+                                        </div>
+                                        <div class="slds-col slds-size_4-of-6">
+                                            <lightning:inputField aura:id="leadDetail" fieldName="Industry__c" required= "true" variant="label-hidden"/>
+                                        </div> -->
+                                        <div class="slds-grid">
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="leadDetail" style="font-size: 90%;">Last Name<span style="color:red;"> *</span></label>
+                                            </div>
+                                            <div style="padding-left: 2px;" class="slds-col slds-m-top_x-small slds-m-bottom_xx-small slds-size_4-of-6 ">
+                                                <lightning:inputField aura:id="leadDetail" fieldName="LastName" required= "true" variant="label-hidden"/>
+                                            </div>
+                                        </div>
+                                        <div class="slds-grid">
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="leadDetail" style="font-size: 90%;">Email<span style="color:red;"> *</span></label>
+                                            </div>
+                                            <div style="padding-left: 2px;" class="slds-col slds-m-top_x-small slds-m-bottom_xx-small slds-size_4-of-6 ">
+                                                <lightning:inputField aura:id="leadDetail" fieldName="Email" required= "true" variant="label-hidden"/>
+                                            </div>
+                                        </div>
+                                        <div class="slds-grid">
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="leadDetail" style="font-size: 90%;">Industry<span style="color:red;"> *</span></label>
+                                            </div>
+                                            <div style="padding-left: 2px;" class="slds-col slds-m-top_x-small slds-m-bottom_xx-small slds-size_4-of-6 ">
+                                                <lightning:inputField aura:id="leadDetail" fieldName="Industry__c" required= "true" variant="label-hidden"/>
+                                            </div>
+                                        </div>
+                                        <div class="slds-grid">
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="leadDetail" style="font-size: 90%;">Description</label>
+                                            </div>
+                                            <div style="padding-left: 2px;" class="slds-col slds-m-top_x-small slds-m-bottom_xx-small slds-size_4-of-6 ">
+                                                <lightning:inputField aura:id="leadDetail" fieldName="Description" variant="label-hidden"/>
+                                            </div>
+                                        </div>                                        
+                                        <!--<lightning:inputField aura:id="leadDetail" fieldName="Description" variant="label-inline"/>-->
+                                        <!--
+                                        <aura:if isTrue="{!v.value == 'Web Lead'}">
+                                            <div class="slds-grid">
+                                                <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                    <label for="leadDetail" style="font-size: 90%;">Tradeshow Name<span style="color:red;"> *</span></label>
+                                                </div>
+                                                <div style="padding-left: 2px;" class="slds-col slds-m-top_x-small slds-m-bottom_xx-small slds-size_4-of-6 ">
+                                                    <lightning:inputField aura:id="leadDetail" fieldName="TradeshowName__c" required= "true" variant="label-hidden"/>
+                                                </div>
+                                            </div>
+                                            <lightning:inputField aura:id="leadDetail" fieldName="TradeshowName__c" required= "true" variant="label-inline"/>
+                                         </aura:if> -->
+                                    
+                                    </div>
+                                    <!--<div class="slds-col slds-size_1-of-5">
+                                    </div>-->
+                                </div>
+                            </lightning:recordEditForm>
+                            </aura:if>
+                        </lightning:accordionSection>
+                    </aura:if>
+                    
+                    <aura:if isTrue="{!and(v.value == 'Web Lead', v.channelValue == 'Customer Referrals') }">                                                
+                        <lightning:accordionSection name="SectionCussRefer" label="Referrer Information" class= "underlineRemove">
+                        	<lightning:messages />
+                                <div class="slds-grid slds-gutters">
+                                    <div class="slds-col slds-size_1-of-12">
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <div class="slds-grid">
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="ReferralBusiness" style="font-size: 90%;">Business Contact Name<span style="color:red;"> *</span></label>
+                                            </div>
+                                            <div style="padding-left: 2px;" class="slds-col slds-m-top_x-small slds-size_4-of-6">
+                                                <c:CustomLookupParent aura:id="bContName" objectName="Contact" fieldName="Name,Email" label="Contact Name" iconName="standard:contact" value="{!v.bContName}" email="{!v.bEmail}" filter="{!v.bName}" />
+                                            	<!--<lightning:input aura:id="bContName" variant="label-hidden" required= "true" value="{!v.bContName}"  />-->
+                                            </div>
+                                        </div>
+                                        <div class="slds-grid">
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="referralEmail" style="font-size: 90%;">Business Email<span style="color:red;"> *</span></label>
+                                            </div>
+                                            <div style="padding-left: 2px;" class="slds-col slds-m-top_x-small slds-size_4-of-6">
+                                                <lightning:input aura:id="contEmail" variant="label-hidden" fieldName="Email" required= "true" value="{!v.bEmail}" onchange="{!c.checkValues}" />
+                                            </div>
+                                        </div>
+                                                                               
+                                    </div>
+                                                                 
+                                    <div class="slds-col slds-size_5-of-12">                                        
+                                        <div class="slds-grid">
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="firstName" style="font-size: 90%;">Business Name<span style="color:red;"> *</span></label>
+                                            </div>
+                                            <div style="padding-left: 2px;" class="slds-col slds-m-top_x-small slds-size_4-of-6">
+                                                <c:CustomLookupParent aura:id="bName" objectName="Account" fieldName="Name" label="Account Name" iconName="standard:account" value="{!v.bName}" filter="{!v.bContName}"/>
+                                            	<!--<lightning:input aura:id="bName" variant="label-hidden"  required= "true" value="{!v.bName}" />-->
+                                            </div>
+                                        </div>
+                                        
+                                        
+                                    </div>
+                                    <!--<div class="slds-col slds-size_1-of-7">
+                                    </div>-->
+                                </div>
+                        </lightning:accordionSection>
+                        <lightning:accordionSection name="SectionRefer" label="Who do you want to refer?" class= "underlineRemove">
+                            <aura:if isTrue="{!v.reloadForm}">
+                            	<lightning:recordEditForm objectApiName="Lead">
+                                <lightning:messages />
+                                <div class="slds-grid slds-gutters">
+                                    <div class="slds-col slds-size_1-of-12">
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <div class="slds-grid">
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="ReferralBusiness" style="font-size: 90%;">Referral Business Name<span style="color:red;"> *</span></label>
+                                            </div>
+                                            <div style="padding-left: 2px;" class="slds-col slds-m-top_x-small slds-size_4-of-6">
+                                                <lightning:inputField aura:id="ReferralBusiness" variant="label-hidden" fieldName="Company" required= "true" label="Referral Business Name" value="{!v.refBName}" />
+                                            </div>
+                                        </div>
+                                        <div class="slds-grid">
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="firstName" style="font-size: 90%;">Referral First Name<span style="color:red;"> *</span></label>
+                                            </div>
+                                            <div style="padding-left: 2px;" class="slds-col slds-m-top_x-small slds-size_4-of-6">
+                                                <lightning:inputField aura:id="firstName" variant="label-hidden" fieldName="FirstName" required= "true" value="{!v.refFName}" />
+                                            </div>
+                                        </div>
+                                        <div class="slds-grid">
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="ReferralPhone" style="font-size: 90%;">Referral Phone number<span style="color:red;"> *</span></label>
+                                            </div>
+                                            <div style="padding-left: 2px;" class="slds-col slds-m-top_x-small slds-size_4-of-6">
+                                                <lightning:inputField aura:id="ReferralPhone" variant="label-hidden" fieldName="Phone" required= "true" value="{!v.refPNum}" />
+                                            </div>
+                                        </div>
+                                        <div class="slds-grid">
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="referralIndustry" style="font-size: 90%;">Referral Industry<span style="color:red;"> *</span></label>
+                                            </div>
+                                            <div style="padding-left: 2px;" class="slds-col slds-m-top_x-small slds-size_4-of-6">
+                                                <lightning:inputField aura:id="referralIndustry" variant="label-hidden" fieldName="Industry__c" required= "true" value="{!v.refInd}" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                              <!--      <div class="slds-col slds-size_1-of-14">
+                                    </div> -->
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <div class="slds-grid">
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="location" style="font-size: 90%;">How many locations?<span style="color:red;"> *</span></label>
+                                            </div>
+                                            <div style="padding-left: 2px;" class="slds-col slds-m-top_x-small slds-size_4-of-6">
+                                                <lightning:inputField aura:id="location" variant="label-hidden" fieldName="Business_Location__c" required= "true" value="{!v.refLoc}" />
+                                            </div>
+                                        </div>
+                                        <div class="slds-grid">
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="lastName" style="font-size: 90%;">Referral Last Name<span style="color:red;"> *</span></label>
+                                            </div>
+                                            <div style="padding-left: 2px;" class="slds-col slds-m-top_x-small slds-size_4-of-6">
+                                                <lightning:inputField aura:id="lastName" variant="label-hidden" fieldName="LastName" required= "true" value="{!v.refLName}" />
+                                            </div>
+                                        </div>
+                                        <div class="slds-grid">
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="referralEmail" style="font-size: 90%;">Referral Email<span style="color:red;"> *</span></label>
+                                            </div>
+                                            <div style="padding-left: 2px;" class="slds-col slds-m-top_x-small slds-size_4-of-6">
+                                                <lightning:inputField aura:id="referralEmail" variant="label-hidden" fieldName="Email" required= "true" value="{!v.refEmail}" />
+                                            </div>
+                                        </div>
+                                        <div class="slds-grid">
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="leadDetail" style="font-size: 90%;padding-right:10px">Referral Business Country</label>
+                                            </div>
+                                            <div style="padding-left: 0;margin-top:2px" class="slds-col slds-m-top_x-small slds-m-bottom_xx-small slds-size_4-of-6 ">
+                                                <lightning:select aura:id="selectCountry" label="Country" required="true" class="slds-form_inline setAbbrStyle channelCompNew" onchange="{!c.getCountry}" variant="label-hidden">
+                                                    <option value="--None--">--None--</option>
+                                                    <option value="United States">United States</option>
+                                                    <option value="Canada">Canada</option>
+                                                    <option value="Australia">Australia</option>
+                                                    <option value="United Kingdom">United Kingdom</option>
+                                                    <option value="New Zealand">New Zealand</option>
+                                                </lightning:select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--<div class="slds-col slds-size_1-of-7">
+                                    </div>-->
+                                </div>
+                            </lightning:recordEditForm>
+                            </aura:if>
+                        </lightning:accordionSection>                         
+                    </aura:if>
+                    
+                    <aura:if isTrue="{!and(v.value == 'Web Lead', v.channelValue == 'Paid Field Marketing') }">                                                                    	
+                        <lightning:accordionSection name="LeadDetailsWebLead" label="Lead Details" class= "underlineRemove">
+                            <aura:if isTrue="{!v.reloadForm}"> 
+                            	<lightning:recordEditForm objectApiName="Lead">
+                                <lightning:messages />
+                                <div class="slds-grid slds-gutters">
+                                    <div class="slds-col slds-size_1-of-12">
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <div class="slds-grid">
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="leadDetail" style="font-size: 90%;">First Name<span style="color:red;" class= "spanClass"> *</span> </label>
+                                            </div>
+                                            <div style="padding-left: 2px;" class="slds-col slds-m-top_x-small slds-m-bottom_xx-small slds-size_4-of-6 ">
+                                                <lightning:inputField aura:id="leadDetail" fieldName="FirstName" required= "true" variant="label-hidden"/>
+                                            </div>
+                                        </div>
+                                        <div class="slds-grid">
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="leadDetail" style="font-size: 90%;">Company<span style="color:red;"> *</span></label>
+                                            </div>
+                                            <div style="padding-left: 2px;" class="slds-col slds-m-top_x-small slds-m-bottom_xx-small slds-size_4-of-6 ">
+                                                <lightning:inputField aura:id="leadDetail" fieldName="Company" required= "true" variant="label-hidden"/>
+                                            </div>
+                                        </div>
+                                        <div class="slds-grid">
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="leadDetail" style="font-size: 90%;">Phone<span style="color:red;"> *</span></label>
+                                            </div>
+                                            <div style="padding-left: 2px;" class="slds-col slds-m-top_x-small slds-m-bottom_xx-small slds-size_4-of-6 ">
+                                                <lightning:inputField aura:id="leadDetail" fieldName="Phone" required= "true" variant="label-hidden"/>
+                                            </div>
+                                        </div>
+                                        <div class="slds-grid">
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="leadDetail" style="font-size: 90%;">Business Locations<span style="color:red;"> *</span></label>
+                                            </div>
+                                            <div style="padding-left: 2px;" class="slds-col slds-m-top_x-small slds-m-bottom_xx-small slds-size_4-of-6 ">
+                                                <lightning:inputField aura:id="leadDetail" fieldName="Business_Location__c" required= "true" variant="label-hidden" value=""/>
+                                            </div>
+                                        </div>
+										<div class="slds-grid">
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="leadDetail" style="font-size: 90%;padding-right:10px">Country</label>
+                                            </div>
+                                            <div style="padding-left: 0;margin-top:2px" class="slds-col slds-m-top_x-small slds-m-bottom_xx-small slds-size_4-of-6 ">
+                                                <lightning:select aura:id="selectCountry" label="Country" required="true" class="slds-form_inline setAbbrStyle channelCompNew" onchange="{!c.getCountry}" variant="label-hidden">
+                                                    <option value="--None--">--None--</option>
+                                                    <option value="United States">United States</option>
+                                                    <option value="Canada">Canada</option>
+                                                    <option value="Australia">Australia</option>
+                                                    <option value="United Kingdom">United Kingdom</option>
+                                                    <option value="New Zealand">New Zealand</option>
+                                                </lightning:select>
+                                            </div>
+                                        </div>                                        
+                                        <div class="slds-grid campaignTermContainer">
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="leadDetail" style="font-size: 90%;margin-right: 20px;">Campaign Term<span style="color:red;"> *</span></label>
+                                            </div>
+                                            <div style="padding-left: 2px;" class="slds-col slds-m-top_x-small slds-m-bottom_xx-small slds-size_4-of-6 ">
+                                                <lightning:inputField aura:id="leadDetail" fieldName="Lead_Campaign_KW__c" required= "true" variant="label-hidden"/>
+                                            </div>
+                                        </div>
+                                        <div class="slds-grid">
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="leadDetail" style="font-size: 90%;">Tradeshow Name<span style="color:red;"> *</span></label>
+                                            </div>
+                                            <div style="padding-left: 2px;" class="slds-col slds-m-top_x-small slds-m-bottom_xx-small slds-size_4-of-6 ">
+                                                <lightning:inputField aura:id="leadDetail" fieldName="TradeshowName__c" required= "true" variant="label-hidden"/>
+                                            </div>
+                                        </div>
+                                        <div class="slds-grid campaignTermContainer">
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="leadDetail" style="font-size: 90%;margin-right: 20px;">Lead Campaign KW<span style="color:red;"> *</span></label>
+                                            </div>
+                                            <div style="padding-left: 2px;" class="slds-col slds-m-top_x-small slds-m-bottom_xx-small slds-size_4-of-6 ">
+                                                <lightning:inputField aura:id="leadDetail" fieldName="Lead_Campaign_KW__c" required= "true" variant="label-hidden"/>
+                                            </div>
+                                        </div>
+                                           
+
+                                    </div>
+                             
+                                    <div class="slds-col slds-size_5-of-12">
+                                        
+                                        <div class="slds-grid">
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="leadDetail" style="font-size: 90%;">Last Name<span style="color:red;"> *</span></label>
+                                            </div>
+                                            <div style="padding-left: 2px;" class="slds-col slds-m-top_x-small slds-m-bottom_xx-small slds-size_4-of-6 ">
+                                                <lightning:inputField aura:id="leadDetail" fieldName="LastName" required= "true" variant="label-hidden"/>
+                                            </div>
+                                        </div>
+                                        <div class="slds-grid">
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="leadDetail" style="font-size: 90%;">Email<span style="color:red;"> *</span></label>
+                                            </div>
+                                            <div style="padding-left: 2px;" class="slds-col slds-m-top_x-small slds-m-bottom_xx-small slds-size_4-of-6 ">
+                                                <lightning:inputField aura:id="leadDetail" fieldName="Email" required= "true" variant="label-hidden"/>
+                                            </div>
+                                        </div>
+                                        <div class="slds-grid">
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="leadDetail" style="font-size: 90%;">Industry<span style="color:red;"> *</span></label>
+                                            </div>
+                                            <div style="padding-left: 2px;" class="slds-col slds-m-top_x-small slds-m-bottom_xx-small slds-size_4-of-6 ">
+                                                <lightning:inputField aura:id="leadDetail" fieldName="Industry__c" required= "true" variant="label-hidden"/>
+                                            </div>
+                                        </div>
+                                        <div class="slds-grid">
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="leadDetail" style="font-size: 90%;">Description</label>
+                                            </div>
+                                            <div style="padding-left: 2px;" class="slds-col slds-m-top_x-small slds-m-bottom_xx-small slds-size_4-of-6 ">
+                                                <lightning:inputField aura:id="leadDetail" fieldName="Description" variant="label-hidden"/>
+                                            </div>
+                                        </div> 
+                                        <div class="slds-grid campaignTermContainer"> 
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="leadDetail" style="font-size: 90%; margin-right: 20px;">Lead Sub Campaign<span style="color:red;"> *</span></label>
+                                            </div>
+                                            <div style="padding-left: 2px;" class="slds-col slds-m-top_x-small slds-m-bottom_xx-small slds-size_4-of-6 ">
+                                                <lightning:inputField aura:id="leadDetail" fieldName="Lead_Sub_Campaign__c" required= "true" variant="label-hidden"/>
+                                            </div>
+                                        </div>
+                                        <div class="slds-grid campaignTermContainer" >
+                                            <div style="padding-right: 0;" class="slds-col slds-m-top_x-small slds-size_2-of-6 slds-text-align_right">
+                                                <label for="leadDetail" style="font-size: 90%;margin-right: 20px;">Campaign_Id<span style="color:red;"> *</span></label>
+                                            </div>
+                                            <div style="padding-left: 2px;" class="slds-col slds-m-top_x-small slds-m-bottom_xx-small slds-size_4-of-6 ">
+                                                <lightning:inputField aura:id="leadDetail" fieldName="Campaign_Id__c" required= "true" variant="label-hidden"/>
+                                            </div>
+                                        </div>
+                                                                                                                        
+                                    </div>
+                                    
+                                </div>
+                            </lightning:recordEditForm>
+                            </aura:if>
+                        </lightning:accordionSection>    
+                    </aura:if>
+                </lightning:accordion> 
+            </aura:if>      
+            <div class="slds-align_absolute-center slds-m-top_x-small">
+                <div class="slds-p-right_x-small">
+                	<lightning:button  label="Submit" onclick="{!c.doSave}"/>
+                </div>
+                <div class="slds-p-left_x-small">
+                	<lightning:button  label="Cancel" onclick="{!c.cancel}"/>
+                </div>
+            </div>
+    	</lightning:card>
+    </div>
+        <aura:set attribute="else">
+            <lightning:card footer="" >
+                <div style = "font-weight: bold;" class="slds-align_absolute-center slds-text-color_error"> 
+                    {!$Label.c.ManualLeadOnlyBySDR}
+                </div>
+            </lightning:card>
+        </aura:set>
+    </aura:if>
+    </aura:set>
+    </aura:if>
+</aura:component>

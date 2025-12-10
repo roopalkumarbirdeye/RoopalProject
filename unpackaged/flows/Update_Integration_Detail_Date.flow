@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <decisions>
+        <name>Set_30_Days_on_Integration_Detail</name>
+        <label>Set 30 Days on Integration Detail</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>Update_Integration_Detail_to_blank</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Set_30_days</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Updated_Integration_value</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Integration_Detail</targetReference>
+            </connector>
+            <label>Set 30 days</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>Today_plus30</name>
+        <dataType>Date</dataType>
+        <expression>TODAY()+30</expression>
+    </formulas>
+    <formulas>
+        <name>Updated_Integration_value</name>
+        <dataType>Boolean</dataType>
+        <expression>ISPICKVAL({!$Record.Updated_Integration_Status__c}, &apos;Ongoing Cancellation&apos;) || ISPICKVAL({!$Record.Updated_Integration_Status__c}, &apos;Ongoing Onboarding&apos;) || ISPICKVAL({!$Record.Updated_Integration_Status__c}, &apos;POC Unavailable&apos;)</expression>
+    </formulas>
+    <interviewLabel>Update Integration Detail Date {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Update Integration Detail Date</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Integration_Detail</name>
+        <label>Update Integration Detail</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <inputAssignments>
+            <field>Updated_Integration_Status_30_days__c</field>
+            <value>
+                <elementReference>Today_plus30</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.Integration_Details__r</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Integration_Detail_to_blank</name>
+        <label>Update Integration Detail to blank</label>
+        <locationX>314</locationX>
+        <locationY>431</locationY>
+        <inputAssignments>
+            <field>Updated_Integration_Status_30_days__c</field>
+        </inputAssignments>
+        <inputReference>$Record.Integration_Details__r</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Set_30_Days_on_Integration_Detail</targetReference>
+        </connector>
+        <filterFormula>ISCHANGED({!$Record.Updated_Integration_Status__c}) &amp;&amp; (     (ISPICKVAL({!$Record.Updated_Integration_Status__c}, &apos;Ongoing Cancellation&apos;) || ISPICKVAL({!$Record.Updated_Integration_Status__c}, &apos;Ongoing Onboarding&apos;) || ISPICKVAL({!$Record.Updated_Integration_Status__c}, &apos;POC Unavailable&apos;)   || NOT((ISPICKVAL({!$Record.Updated_Integration_Status__c}, &apos;Ongoing Cancellation&apos;) || ISPICKVAL({!$Record.Updated_Integration_Status__c}, &apos;Ongoing Onboarding&apos;) || ISPICKVAL({!$Record.Updated_Integration_Status__c}, &apos;POC Unavailable&apos;) ))))</filterFormula>
+        <object>Account</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

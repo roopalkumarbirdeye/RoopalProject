@@ -1,0 +1,480 @@
+<aura:component controller="OpportunityContacts" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickActionWithoutHeader" access="global" >
+	<aura:attribute name="recordId" type="String" />
+    <aura:attribute name="accountName" type="String" />
+    <aura:attribute name="stageName" type="String" default=""/>
+    <aura:attribute name="opportunityContactWrap" type="List" default="[]"/>
+    <aura:attribute name="listContactWrap" type="List" default="[]"/>
+    <aura:attribute name="contactList" type="List" default="[]"/>
+    <aura:attribute name="textFields" type="List" default="[]"/>    
+    <aura:attribute name="rolePicklist" type="List" default="[]"/>
+    <aura:attribute name="mapPicklist" type="Object" default="{}"/>
+    <aura:attribute name="isModalOpen" type="boolean" default="false"/>
+    <aura:attribute name="isExistingModalOpen" type="boolean" default="false"/>  
+    <aura:attribute name="loader" type="boolean" default="false"/>
+    <aura:attribute name="addcontactDisable" type="boolean" default="true"/>
+    <aura:attribute name="showSeniorityMatrix" type="boolean" default="false"/>
+    <aura:attribute name="contactObj" type="Contact" default="{}"/>
+    <aura:attribute name="setMeetingDate" type="Date"/>
+    <aura:attribute name="selectedContacts" type="List" default="[]"/>
+    <aura:attribute name="oppContactRoleObj" type="OpportunityContactRole" default="{Role:''}"/>
+    <aura:attribute name="OppRec" type="opportunity" default="{}"/>
+    <aura:attribute name="listNonMeetingContactWrap" type="List" default="[]"/>
+    <aura:attribute name="isNonMeetingModalOpen" type="boolean" default="false"/>
+    <aura:attribute name="isChecked" type="boolean" default="false" />
+    
+    <aura:attribute name="SolutionEngineerId" type="String" />
+    <aura:attribute name="SolutionEngineername" type="String" default="" />
+    <!-- Register to listen to the event from UserLookup -->
+    <aura:handler name="selectedUserEvent" event="c:selectedUserEvent" action="{!c.handleUserSelection}" />
+    
+    <aura:registerEvent name="Opportunity_ContactsEvnt" type="c:Opportunity_ContactsEvnt"/>
+    <aura:attribute name="options" type="List" default="[
+        { label: 'Demo', value: 'Demo' },
+        { label: 'Discovery', value: 'Discovery' }]"/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    
+    <aura:attribute name="lostStage" type="String" default=""/>
+    
+    <aura:html tag="style">
+        .modal-container {
+            margin-left: 5%!important;
+            margin-right: 5%!important;
+        }
+        .slds-modal__container {
+            width : 90%!important;
+        	max-width : 90rem!important;
+        
+        }
+        
+        .hideLabel label {
+            display: none;
+        }
+        
+        /*.slds-p-around--medium {
+            padding: 0rem !important;
+        }       
+        .slds-modal__content{
+            overflow-y:hidden !important;
+            height:unset !important;
+            max-height:unset !important;
+        }*/
+    </aura:html>
+    <!--<lightning:button variant="brand" label="Add Existing Contact" title="Add Existing Contact" onclick="{!c.addExistingContact}"/>-->
+    <div style="width: 100%;display: flex;">
+    	<div style="width: 15%;">
+        	<lightning:button variant="brand" label="Add Contact" title="Add Contact" onclick="{!c.addExistingContact}"/>
+        </div>
+        <div style="width: 85%;">
+            <aura:if isTrue="{!or(v.stageName=='Discovery',v.stageName=='Align')}">                
+                <ul style="list-style: disc;font-size: initial;">
+                    <li>Please use the check box to indicate who attended the demo.</li>
+                    <li>If the Decision Maker or the Economic Buyer did not attend the demo, please add them here and leave the checkbox unchecked.</li>              
+                </ul>
+            </aura:if>
+        </div>
+    </div>
+    <!--lightning:button variant="brand" label="Add Decision Maker / Economic Buyer" title="Add Decision Maker / Economic Buyer" onclick="{!c.addNonMeetingContact}"/-->
+    <br/>
+    <br/>
+    
+    <aura:if isTrue="{!and(v.stageName=='Qualify')}" >
+        <th scope="col"> <div class="slds-truncate" title="Discovery">Discovery Meeting Held On : &nbsp;</div></th>
+    </aura:if>
+    <aura:if isTrue="{!OR(v.stageName=='Discovery',OR(v.stageName=='Align',OR(v.stageName=='Acceptance',v.stageName=='Negotiate')))}" >
+        <th scope="col"> <div class="slds-truncate" title="Demo">Demo Meeting Held On : &nbsp;</div></th>
+    </aura:if>
+    <th scope="col"> <lightning:input name="inputDate" label="" variant = "label-hidden" aura:id="meetingDate" type="date" value="{!v.setMeetingDate}" onchange="{!c.updateMeetingDate}"/></th>
+    <br/>
+    <aura:if isTrue="{!OR(v.stageName=='Discovery',OR(v.stageName=='Align',OR(v.stageName=='Acceptance',v.stageName=='Negotiate')))}" >
+        <th scope="col"> <div class="slds-truncate" title="Demo">Birdeye Solution Engineer : &nbsp;</div></th>
+        <th scope="col"> <c:UserLookup searchKey="{!v.SolutionEngineername}"/> </th>
+    </aura:if>
+    <br/>
+    <aura:if isTrue="{!v.loader}" >
+        <div class="exampleHolder" style="z-index: 10000;position: fixed;margin-left: 50%;">
+            <lightning:spinner alternativeText="Loading" size="large" />
+        </div>
+    </aura:if>
+    
+    <table style="border: 1px solid rgb(217, 219, 221);margin-top: 10px;margin-bottom: 10px;" class="slds-table slds-no-row-hover slds-table_bordered slds-table_col-bordered" >
+        <thead>
+            <tr class="slds-line-height_reset" >
+                <th scope="col"> <div class="slds-truncate" title="">Attended(Yes/No)</div></th>
+                <th scope="col"> <div class="slds-truncate" title="">Contact Name</div></th>
+                <th scope="col"> <div class="slds-truncate" title="">Title</div></th>
+				<!--<th scope="col"> <div class="slds-truncate" title="">Email</div></th>-->
+                <th scope="col"> <div class="slds-truncate" title="">Seniority</div></th>
+                <th scope="col"> <div class="slds-truncate" title="">Department</div></th>
+                <th scope="col"> <div class="slds-truncate" title="">Role</div></th>
+                <!--<th scope="col"> <div class="slds-truncate" title=""><abbr class="slds-required" title="required">* </abbr> Meeting Held On</div></th>-->
+                <!--<aura:iteration items="{!v.textFields}" var="prod" indexVar="index">
+                    <aura:if isTrue="{!and(v.stageName=='Discovery',prod=='Discovery')}" >
+                    	<th scope="col"> <div class="slds-truncate" title="{!prod}">{!prod}</div></th>
+                    </aura:if>
+                    <aura:if isTrue="{!and(v.stageName=='Align',prod=='Demo')}" >
+                        <th scope="col"> <div class="slds-truncate" title="Discovery">Discovery</div></th>
+                    	<th scope="col"> <div class="slds-truncate" title="{!prod}">{!prod}</div></th>
+                    </aura:if>
+                </aura:iteration>--> 
+                <!--th scope="col"></th-->
+            </tr>
+        </thead>
+    	<tbody>
+            <br/>
+            <tr class="slds-hint-parent">
+                From {!v.accountName}
+            </tr><br/>
+            <aura:iteration items="{!v.opportunityContactWrap}" var="prod" indexVar="index">
+                 <tr class="slds-hint-parent">
+                     <td>
+                         <lightning:input type="checkbox" onchange="{!c.saveSelectedContactRole}" label="" name="input1" checked="{!prod.isContactSelected}" value="{!prod.isContactSelected}"/>
+                     </td>
+                     <td >
+                         <strong>{!prod.oppContactRole.Contact.Name}</strong>
+                     </td>
+                     <td >                        
+                         <lightning:input name="input2" label="" variant = "label-hidden" value="{!prod.oppContactRole.Title__c}"/>
+                     </td>
+                     <!--<td >
+                         {!prod.oppContactRole.Contact.Email}
+                     </td>-->                     
+                     <td >                         
+                         <lightning:select name="{!prod.oppContactRole.ContactId}" value="{!prod.oppContactRole.Seniority_Level__c}" aura:id="tableSelectId" required="true" class="hideLabel" variant = "label-hidden">
+                             <option value="">None</option>                                        
+                             <aura:iteration items="{!v.mapPicklist.Seniority_level__c}" var="picklist">
+                                 <option value="{!picklist}">{!picklist}</option>
+                             </aura:iteration>
+                         </lightning:select>
+                     </td>
+                     <td>
+                         <lightning:select name="{!prod.oppContactRole.ContactId}" value="{!prod.oppContactRole.Department__c}" aura:id="tableSelectId" required="true" class="hideLabel" variant = "label-hidden">
+                             <option value="">None</option>                                        
+                             <aura:iteration items="{!v.mapPicklist.Department__c}" var="picklist">
+                                 <option value="{!picklist}">{!picklist}</option>
+                             </aura:iteration>
+                         </lightning:select>
+                     </td>
+                     <td>
+                         <lightning:select name="{!prod.oppContactRole.ContactId}" value="{!prod.oppContactRole.Role}" aura:id="tableSelectId" required="true" class="hideLabel" variant = "label-hidden">
+                             <option value="">None</option>                                        
+                             <aura:iteration items="{!v.mapPicklist.Role}" var="picklist">
+                                 <option value="{!picklist}">{!picklist}</option>
+                             </aura:iteration>
+                         </lightning:select>
+                     </td>
+                 </tr>
+            </aura:iteration>
+        </tbody>
+    </table>
+    <aura:if isTrue="{!v.isModalOpen}">             
+            <!-- Modal/Popup Box starts here-->
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <!-- Modal/Popup Box Header Starts here-->
+                    <header class="slds-modal__header">
+                        <lightning:buttonIcon iconName="utility:close"
+                                              onclick="{! c.closeCreateModel }"
+                                              alternativeText="close"
+                                              variant="bare-inverse"
+                                              class="slds-modal__close"/>
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Create Contact</h2>
+                    </header>
+                    <!--Modal/Popup Box Body Starts here-->
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <p><b>
+                            <table style="border: 1px solid rgb(217, 219, 221);margin-top: 10px;margin-bottom: 10px;" class="slds-table slds-no-row-hover slds-table_bordered slds-table_col-bordered" >
+        						<thead>
+                                    <tr>
+                                        <td style="width:50%"><lightning:input name="fName" required="true" aura:id="inputId" label="First Name" value="{!v.contactObj.FirstName}" placeholder="Enter Contact Name"/></td>
+                                        <td style="width:50%"><lightning:input name="LName" required="true" aura:id="inputId" label="Last Name" value="{!v.contactObj.LastName}" placeholder="Enter Contact Name"/></td>
+                                    </tr>
+                                    <tr>
+                                       <td style="width:50%"><lightning:input name="Title" required="true" aura:id="inputId" label="Title" value="{!v.contactObj.Title}" placeholder=""/></td>
+                                       <td style="width:50%"><lightning:input type="email" required="true" aura:id="inputId" name="Email" value="{!v.contactObj.Email}" label="Email" placeholder="Enter Contact Email" /></td>
+                                    </tr>
+                                    <tr>                                        
+                                        <td style="width:50%">
+                                        	<lightning:select required="true" aura:id="selectId" value="{!v.contactObj.Seniority_Level__c}" label="Seniority">
+                                                <option value="">None</option>                                        
+                                                <aura:iteration items="{!v.mapPicklist.Seniority_level__c}" var="picklist">
+                                                    <option value="{!picklist}">{!picklist}</option>
+                                            	</aura:iteration>
+                                            </lightning:select>
+                                        </td>
+                                        <td style="width:50%">
+                                       		<lightning:select required="true" aura:id="selectId" value="{!v.contactObj.Department__c}" label="Department">
+                                                <option value="">None</option>                                        
+                                                <aura:iteration items="{!v.mapPicklist.Department__c}" var="picklist">
+                                                    <option value="{!picklist}">{!picklist}</option>
+                                            	</aura:iteration>
+                                            </lightning:select>
+                                        </td>
+                                    </tr>   
+                                    <tr>
+                                       <td style="width:50%">
+                                           <lightning:select required="true" aura:id="selectId" value="{!v.oppContactRoleObj.Role}" label="Role">
+                                                <option value="">None</option>                                        
+                                                <aura:iteration items="{!v.mapPicklist.Role}" var="picklist">
+                                                    <option value="{!picklist}">{!picklist}</option>
+                                            	</aura:iteration>
+                                            </lightning:select></td>
+                                       <td style="width:50%"></td>
+                                    </tr>
+                                </thead>
+                            </table>
+							</b>
+                        </p>
+                    </div>
+                    <!--Modal/Popup Box Footer Starts here-->
+                    <footer class="slds-modal__footer">
+                        <lightning:button variant="neutral"
+                                          label="Cancel"
+                                          title="Cancel"
+                                          onclick="{! c.closeCreateModel }"/>
+                        <lightning:button variant="brand"
+                                          label="Submit"
+                                          title="Submit"
+                                          onclick="{!c.submitDetails}"/>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </aura:if>
+    	<aura:if isTrue="{!v.isExistingModalOpen}">             
+            <!-- Modal/Popup Box starts here-->            
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <!-- Modal/Popup Box Header Starts here-->
+                    <header class="slds-modal__header">
+                        <lightning:buttonIcon iconName="utility:close"
+                                              onclick="{! c.closeModel }"
+                                              alternativeText="close"
+                                              variant="bare-inverse"
+                                              class="slds-modal__close"/>
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Add Existing Contact</h2>
+                    </header>
+                    <!--Modal/Popup Box Body Starts here-->
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1" style="text-align: center;">
+                        <p><b>
+                            <aura:if isTrue="{!v.listContactWrap.length>0}">                            
+                            <table style="border: 1px solid rgb(217, 219, 221);margin-top: 10px;margin-bottom: 10px;" class="slds-table slds-no-row-hover slds-table_bordered slds-table_col-bordered" >
+                                <thead>
+                                    <tr class="slds-line-height_reset" >
+                                        <th scope="col"> <div class="slds-truncate" title=""></div></th>
+                                        <th scope="col"> <div class="slds-truncate" title="">Contact Name</div></th>
+                                        <th scope="col"> <div class="slds-truncate" title="">Title</div></th>
+                                        <th scope="col"> <div class="slds-truncate" title="">Email</div></th>                
+                                        <th scope="col"> <div class="slds-truncate" title="">Seniority</div></th>
+                						<th scope="col"> <div class="slds-truncate" title="">Department</div></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+            						<aura:iteration items="{!v.listContactWrap}" var="prod" indexVar="index">
+                                         <tr class="slds-hint-parent">
+                                             <td >
+                                                 <lightning:input type="checkbox-button" onchange="{!c.validateAddContact}" label="check" name="input1" checked="{!prod.isChecked}"/>
+                                             </td>
+                                             <td >
+                                                 <strong>{!prod.objContact.Name}</strong>
+                                             </td>
+                                             <td >
+                                                 {!prod.objContact.Title}
+                                             </td>
+                                             <td >
+                                                 {!prod.objContact.Email}
+                                             </td>
+                                             <td >
+                                                {!prod.objContact.Seniority_Level__c}
+                                             </td>
+                                             <td >
+                                                {!prod.objContact.Department__c}
+                                             </td>
+                                        </tr>
+                                    </aura:iteration>
+                                </tbody>
+                            </table>
+                                <aura:set attribute="else">
+                                    Contacts are not available.
+                                </aura:set>
+                            </aura:if>
+                            </b>
+                        </p>
+                    </div>
+                    <!--Modal/Popup Box Footer Starts here-->
+                    <footer class="slds-modal__footer">
+                        <lightning:button variant="neutral"
+                                          label="Cancel"
+                                          title="Cancel"
+                                          onclick="{! c.closeModel }"/>
+                        <lightning:button variant="brand"  disabled="{!v.addcontactDisable}"
+                                          label="Add Contact"
+                                          title="Add Contact"
+                                          onclick="{!c.addContacts}"/>
+                        <lightning:button variant="brand" label="Create New Contact" title="Create New Contact" onclick="{!c.createNewContact}"/>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </aura:if>
+    <aura:if isTrue="{!v.showSeniorityMatrix}">
+         <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <!-- Modal/Popup Box Header Starts here-->
+                    <header class="slds-modal__header">                       
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">There should be atleast one contact in the meeting which will meet the below matrix.</h2>
+                    </header>
+                    <!--Modal/Popup Box Body Starts here-->
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <p><b>
+                            <table style="border: 1px solid rgb(217, 219, 221);margin-top: 10px;margin-bottom: 10px;" class="slds-table slds-no-row-hover slds-table_bordered slds-table_col-bordered" >
+                                <thead>
+                                    <tr class="slds-line-height_reset" >                                                       
+                                        <th scope="col"> <div class="slds-truncate" title="">Seniority</div></th>
+                						<th scope="col"> <div class="slds-truncate" title="">Department</div></th>
+                                        <th scope="col"> <div class="slds-truncate" title="">Call Attended</div></th>
+                                    </tr>
+                                </thead>
+                                <tbody>            						
+                                    <tr class="slds-hint-parent">  
+                                        <td >Founder/Owner</td>
+                                        <td >Executive</td>
+                                        <td >Yes</td>
+                                    </tr>
+                                    <tr class="slds-hint-parent">  
+                                        <td >Executive</td>
+                                        <td >Executive</td>
+                                        <td >Yes</td>
+                                    </tr>
+                                    <tr class="slds-hint-parent">  
+                                        <td >Executive</td>
+                                        <td >Marketing</td>
+                                        <td >Yes</td>
+                                    </tr>                                    
+                                    <tr class="slds-hint-parent">  
+                                        <td >Executive</td>
+                                        <td >Sales</td>
+                                        <td >Yes</td>
+                                    </tr><tr class="slds-hint-parent">  
+                                        <td >Executive</td>
+                                        <td >Operations</td>
+                                        <td >Yes</td>
+                                    </tr>
+                                    <tr class="slds-hint-parent">  
+                                        <td >Vice President</td>
+                                        <td >Marketing</td>
+                                        <td >Yes</td>
+                                    </tr>
+                                    <tr class="slds-hint-parent">  
+                                        <td >Vice President</td>
+                                        <td >Operations</td>
+                                        <td >Yes</td>
+                                    </tr>
+                                    <tr class="slds-hint-parent">  
+                                        <td >Director/Head</td>
+                                        <td >Marketing</td>
+                                        <td >Yes</td>
+                                    </tr>
+                                    <tr class="slds-hint-parent">  
+                                        <td >Manager</td>
+                                        <td >Any</td>
+                                        <td >Yes</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            </b>
+                        </p>
+                    </div>
+                    <!--Modal/Popup Box Footer Starts here-->
+                    <footer class="slds-modal__footer">
+                        <lightning:button variant="neutral"
+                                          label="Close"
+                                          title="Close"
+                                          onclick="{! c.closeMatrix }"/>                        
+                    </footer>
+                </div>
+            </section>    
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </aura:if>
+    
+    <aura:if isTrue="{!v.isNonMeetingModalOpen}">            
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <lightning:buttonIcon iconName="utility:close"
+                                          onclick="{! c.closeModel }"
+                                          alternativeText="close"
+                                          variant="bare-inverse"
+                                          class="slds-modal__close"/>
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Decision Maker / Economic Buyer</h2>
+                </header>
+                <!--Modal/Popup Box Body Starts here-->
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1" style="text-align: center;">
+                    <p><b>
+                        <aura:if isTrue="{!v.listNonMeetingContactWrap.length>0}">                            
+                            <table style="border: 1px solid rgb(217, 219, 221);margin-top: 10px;margin-bottom: 10px;" class="slds-table slds-no-row-hover slds-table_bordered slds-table_col-bordered" >
+                                <thead>
+                                    <tr class="slds-line-height_reset" >                                       
+                                        <th scope="col"> <div class="slds-truncate" title="">Contact Name</div></th>
+                                        <th scope="col"> <div class="slds-truncate" title="">Title</div></th>
+                                        <th scope="col"> <div class="slds-truncate" title="">Role</div></th>
+                                        <th scope="col"> <div class="slds-truncate" title=""></div></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <aura:iteration items="{!v.listNonMeetingContactWrap}" var="prod" indexVar="index">
+                                        <tr class="slds-hint-parent">
+                                            <td >
+                                                <lightning:input name="input3" aura:id="fieldValidate" label="" required="true" variant = "label-hidden" value="{!prod.Name}"/>
+                                            </td>
+                                            <td >
+                                                <lightning:input name="input3" aura:id="fieldValidate" label="" required="true" variant = "label-hidden" value="{!prod.Title}"/>
+                                            </td>
+                                            <td >
+											<lightning:select name="input3" value="{!prod.Role}" aura:id="input3" required="true" class="hideLabel" variant = "label-hidden">
+                             					<option value="Decision Maker">Decision Maker</option>                                        
+                                 				<option value="Economic Buyer">Economic Buyer</option>
+                         					</lightning:select>                                            
+                                            </td>
+                                            <td >
+                                                <aura:if isTrue="{!v.listNonMeetingContactWrap.length>1}">
+                                                    <button class="slds-button slds-button_icon slds-button_icon-border-filled" id="{!index}" onclick="{!c.removeMeetingContacts}" title="Delete Condition 1">
+                                                        <lightning:icon iconName="utility:delete" alternativeText="Delete" title="Delete" size="x-small" />
+                                                        <span class="slds-assistive-text">Delete Condition 1</span>
+                                                    </button>
+                                                </aura:if>
+                                                
+                                            </td>
+                                            
+                                        </tr>
+                                    </aura:iteration>
+                                    <div class="slds-expression__buttons" style="text-align: left;margin: 7px;">
+                                        <lightning:button variant="neutral" label="+ Add More" class="comment-post-btn" title="Add More" onclick="{!c.addMoreMeetingContacts}" />
+                                    </div>
+                                </tbody>
+                            </table>
+                            <aura:set attribute="else">
+                                Contacts are not available.
+                            </aura:set>
+                        </aura:if>
+                        </b>
+                    </p>
+                </div>
+                <!--Modal/Popup Box Footer Starts here-->
+                <footer class="slds-modal__footer">
+                    <lightning:button variant="neutral"
+                                      label="Cancel"
+                                      title="Cancel"
+                                      onclick="{! c.closeModel }"/>
+                    <lightning:button variant="brand" label="Save Contact"
+                                      title="Add Contact"
+                                      onclick="{!c.saveNonMeetingContacts}"/>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </aura:if>
+
+    <aura:method name="oppContactComponentMethod" action="{!c.saveContractRole}" access="public">
+        <aura:attribute name="childPersonNameParam" type="String" default="World"/> 
+    </aura:method>
+</aura:component>

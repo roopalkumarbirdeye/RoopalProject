@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Notify_Legal_SOW_resolved</name>
+        <label>Notify Legal - SOW resolved</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <actionName>Deal_Support__c.SOW_Deal_support_is_Resolved</actionName>
+        <actionType>emailAlert</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Deal_Support__c.SOW_Deal_support_is_Resolved</nameSegment>
+    </actionCalls>
+    <apiVersion>63.0</apiVersion>
+    <environments>Default</environments>
+    <interviewLabel>SOW resolved notification {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>SOW resolved notification</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Notify_Legal_SOW_resolved</targetReference>
+        </connector>
+        <filterFormula>{!$Record.Opportunity__r.Manual_Contract__c} == true &amp;&amp; ISCHANGED({!$Record.Status__c}) &amp;&amp; ISPICKVAL({!$Record.DSR_Category__c}, &apos;Statement of Work (SOW) Assistance&apos;) &amp;&amp; ISPICKVAL({!$Record.Status__c}, &apos;Resolved&apos;)</filterFormula>
+        <object>Deal_Support__c</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

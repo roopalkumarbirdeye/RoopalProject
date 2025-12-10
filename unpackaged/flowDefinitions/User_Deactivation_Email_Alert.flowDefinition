@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlowDefinition xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionNumber>5</activeVersionNumber>
+    <description>Migrated from the: User Deactivation Email Alert workflow rule
+Workflow rule description: User Deactivation Email Alert&quot;
+
+BIRDEYE-106676</description>
+    <masterLabel>User- User Deactivation Email Alert</masterLabel>
+</FlowDefinition>

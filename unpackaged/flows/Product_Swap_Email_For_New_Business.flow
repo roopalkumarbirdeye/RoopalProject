@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Product_Swap_New_Business_Alert</name>
+        <label>Product Swap New Business Alert</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <actionName>Opportunity.Product_Swap_New_Business</actionName>
+        <actionType>emailAlert</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Opportunity.Product_Swap_New_Business</nameSegment>
+    </actionCalls>
+    <apiVersion>61.0</apiVersion>
+    <environments>Default</environments>
+    <interviewLabel>Product Swap Email For New Business {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Product Swap Email For New Business</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Product_Swap_New_Business_Alert</targetReference>
+        </connector>
+        <filterFormula>AND(
+ISCHANGED({!$Record.Contract_Approval_Status__c}),
+ISPICKVAL({!$Record.Contract_Approval_Status__c}, &apos;Approved&apos;),
+ISPICKVAL({!$Record.Upsell_Type__c}, &apos;Product Swap&apos;),
+ISPICKVAL({!$Record.Opportunity_Sales_Segment__c}, &apos;Small Business&apos;),
+ISPICKVAL({!$Record.Type}, &apos;Existing Business&apos;)
+)</filterFormula>
+        <object>Opportunity</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <decisions>
+        <name>Check_CRM_Integration_Status_Last_5_days</name>
+        <label>Check CRM Integration Status (Last 5 days)</label>
+        <locationX>607</locationX>
+        <locationY>305</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>CRM_Integration_Status_Last_5_days_Not_Equals_Not_Working</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Integration_Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Not Working</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Updated_Integration_Status</targetReference>
+            </connector>
+            <label>CRM Integration Status (Last 5 days) Not Equals Not Working</label>
+        </rules>
+        <rules>
+            <name>CRM_Integration_Status_Last_5_days_Equals_Not_Working</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Integration_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Not Working</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Updated_Integration_Status__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Updated_Integration_Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Business workflow / False Positives</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Updated_Integration_Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Ongoing Cancellation</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Updated_Integration_Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Ongoing Onboarding</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Updated_Integration_Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>POC Unavailable</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Integration_Status_blank</targetReference>
+            </connector>
+            <label>CRM Integration Status (Last 5 days) Equals Not Working</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <interviewLabel>Account- To Update Integration Status {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Account- To Update Integration Status</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Integration_Status_blank</name>
+        <label>Update Integration Status blank</label>
+        <locationX>877</locationX>
+        <locationY>391</locationY>
+        <inputAssignments>
+            <field>Updated_Integration_Status__c</field>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Updated_Integration_Status</name>
+        <label>Update &quot;Updated - Integration Status&quot;</label>
+        <locationX>322</locationX>
+        <locationY>372</locationY>
+        <inputAssignments>
+            <field>Updated_Integration_Status__c</field>
+            <value>
+                <elementReference>$Record.Integration_Status__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>490</locationX>
+        <locationY>48</locationY>
+        <connector>
+            <targetReference>Check_CRM_Integration_Status_Last_5_days</targetReference>
+        </connector>
+        <object>Account</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>59.0</apiVersion>
+    <description>https://birdeye.atlassian.net/browse/BIRD-10309</description>
+    <environments>Default</environments>
+    <interviewLabel>Case - Leandata duplicate account case creation {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Case - Leandata duplicate account case creation</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>Case fields update</description>
+        <name>Case_Fields_Update</name>
+        <label>Case Fields Update</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <inputAssignments>
+            <field>Issue_Category__c</field>
+            <value>
+                <stringValue>Merge Accounts</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Issue_Type__c</field>
+            <value>
+                <stringValue>Account Management</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Requestor__c</field>
+            <value>
+                <stringValue>0055b00000RqyjY</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Case_Fields_Update</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SuppliedEmail</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>sfdcadmin+leandata@birdeye.com</stringValue>
+            </value>
+        </filters>
+        <object>Case</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

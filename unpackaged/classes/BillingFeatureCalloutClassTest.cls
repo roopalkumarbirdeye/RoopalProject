@@ -1,0 +1,6 @@
+@isTest
+Public Class BillingFeatureCalloutClassTest
+{
+
+
+}

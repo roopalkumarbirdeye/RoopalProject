@@ -1,0 +1,4 @@
+<apex:component access="global" controller="BigDealAlertQuantityCntr">
+<apex:attribute name="optyId" type="Id" description="id of Opportunity" assignTo="{!objId}"/> 
+<apex:outputText value="{!PlanQuantity}" escape="false"></apex:outputText>  
+</apex:component>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlowDefinition xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionNumber>2</activeVersionNumber>
+    <description>Migrated from the: Update CaseType/Category/Module for Origin Email on creation- Biz Apps Queue workflow rule
+Workflow rule description: &quot;
+
+BIRDEYE-111580</description>
+    <masterLabel>Case- Update CaseType/Category/Module for Origin Email on creation- Biz Apps Queue</masterLabel>
+</FlowDefinition>

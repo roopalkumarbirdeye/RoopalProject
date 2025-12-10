@@ -1,0 +1,5 @@
+<design:component>
+    <design:attribute name="Label" label="Section Label" />
+    <design:attribute name="Height" label="iFrame Height in pixels" />
+    <design:attribute name="KomikoPath" label="The specific Komiko Service to include in the path" datasource="timeline,external/activitycharts, external/timeline"/>
+</design:component>

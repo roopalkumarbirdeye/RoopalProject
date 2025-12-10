@@ -1,0 +1,4 @@
+<aura:component >
+     <aura:attribute name="objOpportunity" type="Opportunity"/>
+    
+</aura:component>

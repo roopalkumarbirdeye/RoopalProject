@@ -1,0 +1,72 @@
+<apex:component access="global" controller="RetentionReportvfTemController">
+<apex:attribute name="rid" description="id" type="string" assignTo="{!reportids}"/>
+
+<p style='font-weight: bold;'>Closed Saved</p>
+<table border="1" cellpadding="2" cellspacing="2" style="border-collapse: collapse;table-layout:auto;text-align:left;" width="525px;">
+
+<tr>
+<apex:repeat value="{!tbr1.reportfields}" var="fld">
+<apex:outputText rendered="{!IF(fld.fieldlabel=='Account ID',false,true)}">
+<th style="text-align:left;background-color:#dbf2f9;">{!fld.fieldlabel}</th>
+</apex:outputText>
+</apex:repeat>
+</tr>
+<apex:repeat value="{!tbr1.fieldDataList}" var="fld">
+<tr>
+<apex:variable var="i" value="{!0}"/>
+<apex:repeat value="{!fld}" var="fld1">
+<apex:repeat value="{!fld1}" var="fld2">
+
+<apex:outputText rendered="{!IF((i==0||i==1),false,true)}"><td style="{!IF(ISNUMBER(fld2.fieldlabel),'text-align:center;','')}">{!SUBSTITUTE(fld2.fieldlabel,'<br>','')}</td></apex:outputText>
+<apex:outputText rendered="{!IF(i==0,true,false)}">
+<td >
+<apex:outputLink id="link" rendered="{!IF(i==0,true,false)}" value="{!LEFT($Api.Partner_Server_URL_260, FIND( '/services', $Api.Partner_Server_URL_260))}{!fld[i+1].fieldlabel}">{!fld2.fieldlabel}</apex:outputLink>
+</td>
+</apex:outputText>
+<apex:variable var="i" value="{!i+1}"/>
+</apex:repeat>
+</apex:repeat>
+</tr>
+</apex:repeat>
+<tr>
+<th colspan="{!tbr1.reportfields.size}" style="background-color:#818290;color:white;">
+GrandTotal ({!tbr1.grandtotal})
+</th>
+</tr>
+</table>
+
+<p style='font-weight: bold;'>Closed Lost</p>
+<table border="1" cellpadding="2" cellspacing="2" style="border-collapse: collapse;table-layout:auto;text-align:left;" width="525px;">
+
+<tr>
+<apex:repeat value="{!tbr.reportfields}" var="fld">
+<apex:outputText rendered="{!IF(fld.fieldlabel=='Account ID',false,true)}">
+<th style="text-align:left;background-color:#dbf2f9;">{!fld.fieldlabel}</th>
+</apex:outputText>
+</apex:repeat>
+</tr>
+<apex:repeat value="{!tbr.fieldDataList}" var="fld">
+<tr>
+<apex:variable var="i" value="{!0}"/>
+<apex:repeat value="{!fld}" var="fld1">
+<apex:repeat value="{!fld1}" var="fld2">
+
+<apex:outputText rendered="{!IF((i==0||i==1),false,true)}"><td style="{!IF(ISNUMBER(fld2.fieldlabel),'text-align:center;','')}">{!fld2.fieldlabel}</td></apex:outputText>
+<apex:outputText rendered="{!IF(i==0,true,false)}">
+<td >
+<apex:outputLink id="link" rendered="{!IF(i==0,true,false)}" value="{!LEFT($Api.Partner_Server_URL_260, FIND( '/services', $Api.Partner_Server_URL_260))}{!fld[i+1].fieldlabel}">{!fld2.fieldlabel}</apex:outputLink>
+</td>
+</apex:outputText>
+<apex:variable var="i" value="{!i+1}"/>
+</apex:repeat>
+</apex:repeat>
+</tr>
+</apex:repeat>
+<tr>
+<th colspan="{!tbr.reportfields.size}" style="background-color:#818290;color:white;">
+GrandTotal ({!tbr.grandtotal})
+</th>
+</tr>
+</table>
+
+</apex:component>

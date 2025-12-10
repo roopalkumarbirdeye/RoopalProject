@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Webhook_for_google_URL</name>
+        <label>Webhook for google URL</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <actionName>Lead.Webhook_for_google_URL</actionName>
+        <actionType>outboundMessage</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <nameSegment>Lead.Webhook_for_google_URL</nameSegment>
+    </actionCalls>
+    <apiVersion>61.0</apiVersion>
+    <description>BIRD-81719</description>
+    <environments>Default</environments>
+    <interviewLabel>Lead Webhook for blank Google URL {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Lead Webhook for blank Google URL</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Webhook_for_google_URL</targetReference>
+        </connector>
+        <filterFormula>OR(
+AND(ISNEW(),ISBLANK({!$Record.Google_URL__c}) ),
+ISCHANGED({!$Record.PostalCode}),
+ISCHANGED({!$Record.Country}),
+AND(ISCHANGED({!$Record.Google_URL__c}),ISBLANK({!$Record.Google_URL__c}) ))</filterFormula>
+        <object>Lead</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Obsolete</status>
+</Flow>

@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Opportunity_Closed_Won_Glip_Notification</name>
+        <label>Opportunity Closed Won Glip Notification</label>
+        <locationX>1219</locationX>
+        <locationY>663</locationY>
+        <actionName>Opportunity.Opportunity_Closed_Won_Glip_Notification</actionName>
+        <actionType>outboundMessage</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <nameSegment>Opportunity.Opportunity_Closed_Won_Glip_Notification</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>Upsell_Alert</name>
+        <label>Upsell Alert</label>
+        <locationX>923</locationX>
+        <locationY>592</locationY>
+        <actionName>Opportunity.Upsell_Alert</actionName>
+        <actionType>emailAlert</actionType>
+        <connector>
+            <targetReference>Opportunity_Closed_Won_Glip_Notification</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Opportunity.Upsell_Alert</nameSegment>
+    </actionCalls>
+    <apiVersion>55.0</apiVersion>
+    <decisions>
+        <name>Renewal_Notification</name>
+        <label>Renewal Notification</label>
+        <locationX>676</locationX>
+        <locationY>424</locationY>
+        <defaultConnector>
+            <targetReference>Upsell_notification</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>OppType_Renewal</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Renewal</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Upsell_Alert</targetReference>
+            </connector>
+            <label>OppType=Renewal</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Upsell_notification</name>
+        <label>Upsell notification</label>
+        <locationX>674</locationX>
+        <locationY>641</locationY>
+        <defaultConnector>
+            <targetReference>Win_Alert_On_Opportunity_New_Reactivation_Business</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Upsellnotification</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Account.Account_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Active</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Existing Business</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Finalize</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Upsell_Alert</targetReference>
+            </connector>
+            <label>Upsell notification</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Win_Alert_On_Opportunity_New_Reactivation_Business</name>
+        <label>Win Alert On Opportunity(New &amp; Reactivation Business)</label>
+        <locationX>668</locationX>
+        <locationY>839</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Win_Alert_On_Opportunity_New_ReactivationBusiness</name>
+            <conditionLogic>(1 OR 2) AND 3 AND (4 OR 5)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Account.Account_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Active</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Account.Account_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Demo</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>New Business</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.StageName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Finalize</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Web_Order__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Upsell_Alert</targetReference>
+            </connector>
+            <label>Win Alert On Opportunity(New &amp; Reactivation Business)</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <interviewLabel>Opportunity- Win alerts {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Opportunity- Win alerts</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>490</locationX>
+        <locationY>49</locationY>
+        <connector>
+            <targetReference>Renewal_Notification</targetReference>
+        </connector>
+        <filterFormula>AND (
+ISCHANGED({!$Record.StageName}), 
+ISPICKVAL({!$Record.StageName},&apos;Closed Won&apos;),
+NOT {!$Record.Account.Test_Account__c},
+NOT(ISPICKVAL({!$Record.Upsell_Type__c}, &apos;Product Swap&apos;))
+)</filterFormula>
+        <object>Opportunity</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

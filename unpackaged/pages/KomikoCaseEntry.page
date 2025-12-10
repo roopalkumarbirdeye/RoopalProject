@@ -1,0 +1,3 @@
+<apex:page standardController="Case" tabStyle="case" >
+  <apex:iframe src="https://www.getkomiko.com/external/c2f18841-5f47-4c70-941b-87e371e3e572?q=Y2kiRbY8HeSNs04CJuBZpxXMxyuhDwQqS6VDZtywGChAk7VWbFbdQ3xp5eHbv%2fRjzcDxnWJyfLp9KTWadeLPgYD4QDBKGrabGGA4CmW5DxLVpz2X3LYrGkC0r8eU%2fQeUWrD%2fzBeeGGPP6EQlZ1sz1k9EEhpmsYwQyNxcs2uJaHAPWumbIlxZBAA8wFEq%2fXdA5mdBXc0keJaCqDK1FeIWv0xZvb4TBL7shiVm0DErGTwlT52AzBqVWQa6%2f9112Lvc&UserId={!$User.Email}&EntityId={!Case.Id}" height="0px" width="100%" scrolling="false" />
+</apex:page>

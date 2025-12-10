@@ -1,0 +1,3 @@
+<apex:page standardController="case"  title="Close Recurly Account"  >
+
+</apex:page>

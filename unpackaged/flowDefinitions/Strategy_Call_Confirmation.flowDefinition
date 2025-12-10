@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlowDefinition xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionNumber>3</activeVersionNumber>
+    <description>Migrated from the: Strategy Call Confirmation workflow rule
+Workflow rule description: &quot;
+
+BIRDEYE-104967</description>
+    <masterLabel>Account- Onboard Call Confirmation</masterLabel>
+</FlowDefinition>

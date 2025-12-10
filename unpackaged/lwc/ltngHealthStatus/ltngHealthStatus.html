@@ -1,0 +1,22 @@
+<template>
+    <lightning-card title="Account Health Score " icon-name="standard:account">
+        <a target="_self" class="slds-button"  onclick={handleClick}  
+        style="margin-left: 80%;">Export Data</a>
+        <!--
+        <a target="_self" class="slds-button"   onclick={handleClick}  
+        style="margin-left: 80%;">Export Data1</a>
+        -->
+        </lightning-card>
+        <template if:true={data}>
+            <lightning-datatable key-field="id" columns={columns} data={data} hide-checkbox-column min-column-width="60"
+                default-sort-direction={defaultSortDirection} sorted-direction={sortDirection} sorted-by={sortedBy}
+                onsort={onHandleSort} onheaderaction={handleHeaderAction}>
+            </lightning-datatable>
+        </template>
+        <template if:true={error}>
+            <div><p>No Data to Show.</p></div>
+        </template>
+        
+    
+
+</template>

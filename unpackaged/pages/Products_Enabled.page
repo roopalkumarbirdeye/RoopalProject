@@ -1,0 +1,66 @@
+<apex:page standardController="Account" extensions="ShowProductsEnabledController" sidebar="false" showHeader="false">
+    <apex:form id="form">
+        <apex:pageMessages id="pageMessages"/>
+        <!-- removed as part of BIRDEYE-73239
+        <apex:pageBlock id="ChannelTable" rendered="{!IF(AND(productItemList.size==0,accountObj<>null,showDefault), true, false)}" >
+            <apex:pageBlockSection columns="2" >
+                <apex:outputField value="{!Account.Listings_Enabled__c}" />
+                <apex:outputField value="{!Account.Social_Ticketing_Enabled__c}"/>
+                <apex:outputField value="{!Account.Reviews_Enabled__c}"/>
+                <apex:outputField value="{!Account.Insights_Enabled__c}"/>
+                <apex:outputField value="{!Account.Social_Enabled__c}" />
+                <apex:outputField value="{!Account.Competitive_Benchmarking_Enabled__c  }"/>
+                <apex:outputField value="{!Account.Social_Listening_Enabled__c}"/>
+                <apex:outputField value="{!Account.Messenger_Enabled__c}"/>
+                <apex:outputField value="{!Account.Survey_Enabled__c}"/>
+                <apex:outputField value="{!Account.Web_Chat_Enabled__c}"/>
+                <apex:outputField value="{!Account.Google_Seller_Ratings_Enabled__c}"/>
+                <apex:outputField value="{!Account.Interactions_Enabled__c}"/>
+                <apex:outputField value="{!Account.Referrals__c }"/>
+                <apex:outputField value="{!Account.Mass_Texting__c}"/>
+            </apex:pageBlockSection>
+        </apex:pageBlock>-->
+        <apex:pageBlock id="productItemTable" rendered="{!IF(showFiveColumn, true, false)}"  >
+            <apex:pageBlockSection columns="1" >
+                <apex:pageBlockTable value="{!productItemList}" var="o"  rendered="{!IF(AND(productItemList.size>0,showFiveColumn), true, false)}">
+                    <apex:column headerValue="Product Name">
+                        <apex:outputField value="{!o.Product_Name__c}"/>
+                    </apex:column>
+                    
+                    <apex:column headerValue="Purchased">
+                        <apex:outputField value="{!o.Purchased__c}"/>
+                    </apex:column>
+                    <apex:column headerValue="Purchased Quantity">
+                        <apex:outputField value="{!o.Purchased_Quantity__c}"/>
+                    </apex:column>
+                    <apex:column headerValue="Enabled">
+                        <apex:outputField value="{!o.Enabled__c}"/>
+                    </apex:column>
+                    
+                    <apex:column headerValue="Enabled Quantity">
+                        <apex:outputField value="{!o.Enabled_Quantity__c}"/>
+                    </apex:column>
+                </apex:pageBlockTable>
+                <apex:outputLabel value="No records to display" rendered="{!IF(productItemList.size==0, true, false)}" ></apex:outputLabel> 
+            </apex:pageBlockSection>
+        </apex:pageBlock>
+        
+        <apex:pageBlock id="productsItemTable" rendered="{!IF(showTwoColumn, true, false)}" >
+            <apex:pageBlockSection columns="1" >
+                <apex:pageBlockTable value="{!productItemList}" var="o" rendered="{!IF(AND(productItemList.size>0,showTwoColumn), true, false)}">
+                    <apex:column headerValue="Product Name">
+                        <apex:outputField value="{!o.Product_Name__c}"/>
+                    </apex:column>
+                    
+                    
+                    <apex:column headerValue="Enabled">
+                        <apex:outputField value="{!o.Enabled__c}"/>
+                    </apex:column>
+                    
+                    
+                </apex:pageBlockTable>
+                <apex:outputLabel value="No records to display" rendered="{!IF(productItemList.size==0, true, false)}" ></apex:outputLabel> 
+            </apex:pageBlockSection>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

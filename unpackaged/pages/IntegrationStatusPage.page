@@ -1,0 +1,51 @@
+<apex:page standardcontroller="Account" extensions="IntegrationStatusController" lightningStylesheets="true" readOnly="true">   
+    
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.19/css/jquery.dataTables.min.css"/>
+    <script src="https://code.jquery.com/jquery-3.3.1.js"></script>
+    <script src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.19/js/dataTables.bootstrap.min.js"></script>
+
+    <apex:messages style="{font-size: 50px}"/>
+        <script>
+
+        $(document).ready(function () {
+            $('#statusTable').DataTable( {
+        columnDefs: [ {
+            targets: [ 0 ],
+            orderData: [ 0, 1 ]
+        }, {
+            targets: [ 1 ],
+            orderData: [ 1, 0 ]
+        }, {
+            targets: [ 2 ],
+            orderData: [ 2, 0 ]
+        } ]
+    } );
+        });
+        
+        </script>
+
+    <apex:pageBlock rendered="{!NOT(ISNULL(allChildAccount))}" >
+
+        <table id="statusTable"   cellpadding="1" cellspacing="1"  border="0" class="list" style="width:100%;margin-top:10px;font-family: Arial,Helvetica,sans-serif;">
+                <thead>
+                    <tr>
+                        <th>Account Number</th>
+                        <th>Name</th>
+                        <th>{!displayname}</th>
+                    </tr>
+                </thead>
+            
+                <tbody>
+                <apex:repeat value="{!allChildAccount}" var="a" rendered="{!NOT(ISNULL(allChildAccount))}">
+                    <tr>
+                        <td><apex:outputText >{!a.accNumber}</apex:outputText></td>
+                        <td><apex:outputlink value="/{!a.Id}">{!a.Name}</apex:outputlink></td>
+                        <td>{!a.status}</td>
+                    </tr>
+                    </apex:repeat>
+                </tbody>
+            
+        </table>
+    </apex:pageBlock>
+</apex:page>

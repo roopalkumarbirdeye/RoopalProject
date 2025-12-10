@@ -1,0 +1,57 @@
+<aura:component controller="CaseTriggerHandler" implements="flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickAction" access="global">
+    
+    <!--Attributes-->
+    <aura:handler name="init" action="{!c.doInit}" value="{!this}"/> 
+    <aura:attribute name="recordId" type="string" />
+    <aura:attribute name="wrapperObj" type="CaseTriggerHandler.wrapperClass" />
+    <aura:attribute name="returnMessage" type="String" />
+    <aura:attribute name="showConfirmDialog" type="boolean" default="false"/> 
+    <aura:attribute name="confirm" type="boolean" default="false"/> 
+    
+    <!--Component Start-->
+    <div class="slds-m-around_xx-large">
+        <aura:if isTrue="{!v.showConfirmDialog}">
+            <!--Modal Box Start-->
+            <div role="dialog" class="slds-modal slds-fade-in-open " >
+                <div class="slds-modal__container">
+                    <!--Modal Box Header Start-->
+                    <header class="slds-modal__header">
+                        <h1 class="slds-text-heading--medium">Confirmation</h1>
+                    </header>
+                    <!--Modal Box Header End-->
+                    
+                    <!--Modal Box Content Start-->
+                    <div class="slds-modal__content slds-p-around--medium">
+                        <center><b>We sent a request recently, want to proceed?</b></center>
+                    </div>
+                    <!--Modal Box Content End-->
+                    
+                    <!--Modal Box Button Start-->
+                    <footer class="slds-modal__footer">
+                        <lightning:button name='No' label='No' onclick='{!c.handleConfirmDialogNo}'/>
+                        <lightning:button variant="brand" name='Yes' label='Yes' onclick='{!c.handleConfirmDialogYes}'/>
+                    </footer>
+                    <!--Modal Box Button End-->
+                </div>
+            </div>
+            <div class="slds-backdrop slds-backdrop--open"></div>            
+        </aura:if>
+    </div>
+    <!--Component End-->
+    
+    
+    <aura:if isTrue="{!v.confirm}">
+        <aura:if isTrue="{!empty(v.returnMessage)}">
+            <div class="exampleHolder">
+                <lightning:spinner alternativeText="Loading" size="small" />
+            </div>
+            <aura:set attribute="else">
+                <div style="margin-top:5%;margin-left:35%;">
+                    <lightning:icon iconName="utility:warning" alternativeText="Warning!" variant="warning"/>
+                    <ui:outputtext value="{!v.returnMessage}"></ui:outputtext>
+                </div>   
+            </aura:set>
+        </aura:if>  
+    </aura:if>
+    
+</aura:component>

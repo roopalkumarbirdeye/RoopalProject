@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Add_User_active_status_update</name>
+        <label>Add User active status update</label>
+        <locationX>176</locationX>
+        <locationY>455</locationY>
+        <actionName>User.Add_User_active_status_update</actionName>
+        <actionType>outboundMessage</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <nameSegment>User.Add_User_active_status_update</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>User_Activation_Email_Notification</name>
+        <label>User.User_Activation_Email_Notification</label>
+        <locationX>176</locationX>
+        <locationY>335</locationY>
+        <actionName>User.User_Activation_Email_Notification</actionName>
+        <actionType>emailAlert</actionType>
+        <connector>
+            <targetReference>Add_User_active_status_update</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>User.User_Activation_Email_Notification</nameSegment>
+    </actionCalls>
+    <apiVersion>55.0</apiVersion>
+    <description>Migrated from the: User Activation Email Alert workflow rule
+Workflow rule description: User Activation Email Alert&quot;</description>
+    <environments>Default</environments>
+    <interviewLabel>User- User Activation Email Alert {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>User- User Activation Email Alert</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>User_Activation_Email_Notification</targetReference>
+        </connector>
+        <filterFormula>AND({!$Record.IsActive}, NOT(CONTAINS({!$Record.Username}, &apos;integration&apos;)), NOT(CONTAINS({!$Record.Email}, &apos;sfdcadmin&apos;)), OR( ISNEW(),ISCHANGED({!$Record.UserRoleId}),ISCHANGED({!$Record.Phone}),ISCHANGED({!$Record.Extension}),ISCHANGED({!$Record.Fax}),ISCHANGED({!$Record.MobilePhone}),ISCHANGED({!$Record.Title}),ISCHANGED({!$Record.Department}),ISCHANGED({!$Record.IsActive})))</filterFormula>
+        <object>User</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

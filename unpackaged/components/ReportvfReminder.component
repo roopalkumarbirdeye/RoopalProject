@@ -1,0 +1,29 @@
+<apex:component access="global" controller="ReportvfReminderController">
+<apex:attribute name="rid" description="id" type="string" assignTo="{!reportids}"/>
+
+
+<p style='font-weight: bold;'><a href="{!LEFT($Api.Partner_Server_URL_260, FIND( '/services', $Api.Partner_Server_URL_260))}00O1Q000007h70n">Total Open</a></p>
+
+<table border="1" cellpadding="2" cellspacing="2" style="border-collapse: collapse;table-layout:auto;text-align:left;" width="525px;">
+<tr>
+<apex:repeat value="{!tbr1.reportfields}" var="fld">
+<th style="text-align:left;{!IF(fld.fieldLabel=='Grand Total','background-color:#818290;color:white;','background-color:#dbf2f9;')}">{!fld.fieldlabel}</th>
+</apex:repeat>
+</tr>
+<apex:variable var="rCount" value="{!0}"/>
+<apex:repeat value="{!tbr1.fieldDataList}" var="fld">
+<tr>
+<apex:repeat value="{!fld}" var="fld1">
+<apex:repeat value="{!fld1}" var="fld2">
+<td style="{!IF(ISNUMBER(fld2.fieldlabel),'text-align:center;',IF((fld2.fieldlabel=='Grand Total'),'font-weight:bold;background-color:#818290;color:white;',''))}" >
+<apex:outputText value="{!IF(fld2.fieldLabel=='','-',fld2.fieldLabel)}"></apex:outputText>
+</td>
+
+</apex:repeat>
+</apex:repeat>
+<apex:variable var="rCount" value="{!rCount+1}"/>
+</tr>
+</apex:repeat>
+</table>
+
+</apex:component>

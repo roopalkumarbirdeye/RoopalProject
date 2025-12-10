@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Outbound_to_backend_on_Payment_Paid</name>
+        <label>Outbound to backend on Payment Paid</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <actionName>Opportunity.Send_Notification_on_Opportunity_Paid</actionName>
+        <actionType>outboundMessage</actionType>
+        <connector>
+            <targetReference>Update_Account_Onboard_Status</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <nameSegment>Opportunity.Send_Notification_on_Opportunity_Paid</nameSegment>
+    </actionCalls>
+    <apiVersion>63.0</apiVersion>
+    <description>BIRD-151927</description>
+    <environments>Default</environments>
+    <interviewLabel>Opportunity - Update Onboard Status on WebCheckout Paid Opp for Birdeye US {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Opportunity - Update Onboard Status on Account and Send Outbound for US Webcheckout Paid</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Account_Onboard_Status</name>
+        <label>Update Account Onboard Status</label>
+        <locationX>176</locationX>
+        <locationY>431</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Onboard_Status__c</field>
+            <value>
+                <stringValue>Not scheduled</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Outbound_to_backend_on_Payment_Paid</targetReference>
+        </connector>
+        <filterFormula>AND(
+ISCHANGED({!$Record.Payment_Status__c}),
+ISPICKVAL({!$Record.Payment_Status__c},&apos;Paid&apos;),
+{!$Record.SMB_Self_Serve_Flow__c},
+ISPICKVAL({!$Record.Account.Birdeye_Entity__c},&apos;Birdeye US&apos;)
+)</filterFormula>
+        <object>Opportunity</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>
